@@ -15,7 +15,7 @@ not require English output.
 ## Location and resources
 
 - Follow repository conventions. By default, use
-  `docs/issues/<identifier>/README.md` from the repository root. If there is no
+  `docs/stories/<identifier>/README.md` from the repository root. If there is no
   identifier, agree on a name before creating a permanent folder; do not invent numbers.
 - Read [the template](assets/issue-plan.md) to build the document.
   Adapt the number of steps and omit optional sections that add no value.

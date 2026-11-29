@@ -10,6 +10,7 @@ Personal tools for AI-assisted development: a local HTTP gateway to Claude Code,
 | DevFlow | Uses LangGraph to propose Git branches from work items and commit messages from pending changes, with human review. | [Installation, commands, and workflow diagrams](DevFlow/README.md) |
 | MCPs | Contains independently installed local MCP servers for AI clients. | [Integration index](MCPs/README.md) |
 | Azure DevOps MCP | Connects an MCP client to Azure DevOps projects, work items, and wikis. | [Installation and PAT configuration](MCPs/AzureDevOps/README.md) |
+| skills | Claude Code skills that take a feature from refinement to planning and implementation with reviewed pull requests. | [Skill index and workflow](skills/README.md) |
 
 ## Where to start
 
