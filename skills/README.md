@@ -30,22 +30,22 @@ Stories and plans are saved in the repository where you work, under `docs/storie
 
 ```text
 docs/stories/
-└── <name>/                       # one folder per story
-    ├── <name>.<lang>.md          # story written by refine-feature (one file per language)
+└── <id>/                         # one folder per story, named after the work item number
+    ├── story.<lang>.md           # story written by refine-feature (one file per language)
     ├── README.md                 # plan and closing record from plan-feature
     └── implementation/           # run artifacts from implement-feature
 ```
 
-For plan-feature and implement-feature, `<name>` is the story identifier, such as an Azure DevOps work item or a GitHub issue number. For refine-feature, `<name>` is a short English slug.
+`<id>` is the story identifier, such as an Azure DevOps work item ID or a GitHub issue number (for example `docs/stories/35/`). All three skills use the same folder. Only when a story has no work item yet does refine-feature use a temporary slug, to be renamed later.
 
 ## refine-feature
 
 Turns a feature idea or loose notes into a user story that the business side can check. It acts as a Product Owner: it asks for missing information instead of inventing it.
 
 - **Use it when** you have an idea such as "I want to be able to create a recipe", or you want to resume a story marked "Needs refinement".
-- **How it works:** asks up to five questions per round, with proposals marked pending confirmation. Replying "ok" confirms only the explicit proposals of that round. It saves after each round.
-- **Output:** `docs/stories/<name>/<name>.<lang>.md`, with status **Needs refinement** or **Ready for technical planning**.
-- **Limits:** no technical design, no estimates, no issue creation, and no business rules inferred from code or other stories.
+- **How it works:** reads the work item, its parent epic and, if needed, the wiki and project (read-only) to get context, then asks up to five questions per round, with proposals marked pending confirmation. Replying "ok" confirms only the explicit proposals of that round. It saves after each round.
+- **Output:** `docs/stories/<id>/story.<lang>.md`, with status **Needs refinement** or **Ready for technical planning**.
+- **Limits:** no technical design, no estimates, no tracker writes, and no business rules inferred from code or other stories. Tracker context is proposed, never assumed.
 
 ## plan-feature
 
