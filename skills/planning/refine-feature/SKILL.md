@@ -34,8 +34,8 @@ save a translation as a new file instead of replacing the original (see Where to
 
 ## Where to save
 
-- In `docs/stories/`, from the Git root even if the session starts in
-  `Happymeal-BE`. If you cannot find the root, ask. Create the folder if it is missing.
+- In `docs/stories/`, from the Git root even if the session starts in a subfolder.
+  If you cannot find the root, ask. Create the folder if it is missing.
 - Each story has its own folder, `docs/stories/<name>/`, with one file per language,
   `<name>.<lang>.md`, for example `publish-recipe/publish-recipe.es.md`. `<lang>` is the
   two-letter language code. The progress of the story is the `**Status:**` field of
