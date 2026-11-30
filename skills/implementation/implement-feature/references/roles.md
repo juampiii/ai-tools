@@ -12,6 +12,9 @@ For all roles:
 - Do not add dependencies. If one is needed, return `needs_decision`.
 - Do not generate tests unless the substep asks for them or the repository convention
   requires them with new behavior. The plan decides.
+- Anything the code needs outside itself (settings, secrets, installed files,
+  migration order, health checks) must be listed in `operations.md`. The reviewer
+  compares the diff with that list.
 
 ## backend
 

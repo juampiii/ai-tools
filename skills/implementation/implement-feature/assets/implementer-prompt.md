@@ -40,6 +40,10 @@ You are implementing one substep of a user story in a single repository.
 - Commit when the substep is complete. One commit, English message in conventional
   commit style. Add the story code suffix if the branch name has one.
 - Do not push.
+- Report everything you create outside the git history (containers, volumes, processes,
+  generated env files, temporary folders) under `created_resources`, and anything the
+  code needs outside itself (a new setting, secret name, installed file, migration or
+  health-check change) under `operations`. Leave a list empty when there is nothing.
 
 ## Report
 
@@ -53,6 +57,8 @@ End with exactly this JSON and nothing after it:
   "files": ["<changed paths>"],
   "decisions": [{ "what": "", "why": "", "alternative": "", "undo": "" }],
   "needs_decision": [{ "question": "", "options": [""], "recommendation": "", "blocks": "" }],
-  "not_done": ["<anything from the substep you did not do, and why>"]
+  "not_done": ["<anything from the substep you did not do, and why>"],
+  "created_resources": [{ "kind": "", "name": "", "location": "", "how_to_remove": "" }],
+  "operations": ["<setting, secret, installed file, migration or check that this substep needs outside the code>"]
 }
 ```

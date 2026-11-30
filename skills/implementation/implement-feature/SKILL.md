@@ -1,13 +1,14 @@
 ---
 name: implement-feature
-description: Implement an agreed user story across one or more repositories (backend, frontend, IaC) with subagents. Splits the plan into substeps, runs each substep through an implementer and an independent reviewer, escalates only the decisions that cannot be made safely, and ends with one pull request per repository for the user to review. Needs an agreed plan (see plan-feature). Use when the user asks to implement, build or deliver a story or feature from its plan. The user may write in Spanish.
+description: Implement an agreed user story across one or more repositories (backend, frontend, IaC) with subagents. Splits the plan into substeps, runs each substep through an implementer and an independent reviewer, escalates only the decisions that cannot be made safely, ends with one pull request per repository for the user to review, and then wraps up the story after the merge (verify the release, document, clean up). Needs an agreed plan (see plan-feature). Use when the user asks to implement, build or deliver a story or feature from its plan, or says the pull requests of a story were merged. The user may write in Spanish.
 ---
 
 # Implement a feature from an agreed plan
 
 Turn an agreed plan into reviewed pull requests with as little interruption as
 possible. The user takes part at the start (intake) and when a decision cannot be
-made safely. At the end, the user only reviews the pull requests.
+made safely. At the end, the user reviews and merges the pull requests, and the
+wrap-up phase closes the story.
 
 You are the orchestrator. You coordinate, decide, and talk to the user. You do not
 write production code yourself. Subagents write code and review it.
@@ -31,14 +32,18 @@ document.
 ## Phase 0. Preconditions
 
 1. Find the story folder. Follow repository conventions; the default is
-   `docs/stories/<identifier>/README.md`. If the user gave a path, use it.
+   `docs/stories/<identifier>/README.md`. If the user gave a path, use it. If the
+   repository instructions, the existing folders and this default disagree (for
+   example `docs/issues` and `docs/stories`), say so and agree on one path before you
+   continue. Do not pick silently.
 2. Read the plan. It is ready only if its status says agreed (`Acordado` or `Agreed`)
    and its steps have observable acceptance criteria.
 3. If there is no plan, or it is only proposed, stop. Tell the user that an agreed
    plan is required before implementation and that `plan-feature` creates it. Do not
    write the plan yourself and do not start any work.
 4. If `implementation/state.json` exists in the story folder, this is a resume. Read
-   it and continue from the recorded state instead of starting again.
+   it and continue from the recorded state instead of starting again. If the phase is
+   `wrap-up`, go to Phase 5.
 
 ## Phase 1. Intake (the user is in the loop)
 
@@ -50,27 +55,47 @@ this phase in one conversation, then do not interrupt again unless the
    paths, base branches, hosting (GitHub or Azure DevOps) and build/test/style
    commands. Look for the commands in each repository's `README`, `CLAUDE.md` and
    `AGENTS.md`. Ask about anything you cannot find. The user confirms the manifest.
-2. **Mode.** Propose `parallel` or `sequential` (backend first):
+2. **Preflight.** Before the run starts, check that it can finish:
+   - The tools the commands need are installed and runnable (for example the SDK,
+     Node, Docker). If one is missing, ask now whether to install it or to leave that
+     check to the pull request CI. Record the answer; do not change it later without
+     telling the user.
+   - Data from outside the repository that the local verification needs (for example an
+     OAuth client id, a test account or an API key name). Ask for it or for where to
+     get it now. Never store secret values in the story folder.
+3. **Mode.** Propose `parallel` or `sequential` (backend first):
    - `parallel` when the contract between repositories can be written now.
    - `sequential` when the domain is new and the contract will probably change after
      seeing the real model.
-3. **Contract.** For `parallel`, write the contract before any implementation:
+4. **Contract.** For `parallel`, write the contract before any implementation:
    endpoints and payloads, error codes and parameters, i18n keys when they apply.
    Save it in `implementation/contract.md` (or link an OpenAPI file). It is a
    public contract, so the user approves it here.
-4. **Substeps.** Split the plan steps of each repository into substeps. A substep has
+5. **Operational requirements.** Write `implementation/operations.md` from the
+   [template](assets/operations-template.md). List everything the change needs outside
+   the code: new or changed settings and secrets (names and purpose only), files that
+   an administrator installs by hand on a server (for example a copy of a Compose
+   file), migrations and their order, readiness or health checks that the change
+   affects, ports and scheduled jobs. For each item say who applies it, when (before
+   merge, after merge) and how to check it. Look at how the repository deploys today:
+   a change that makes an existing endpoint fail, or an application refuse to start,
+   breaks the current deployment. This is a deployment decision, so ask the user in
+   the grouped round at the end of this phase. Do not leave it for later.
+6. **Substeps.** Split the plan steps of each repository into substeps. A substep has
    one verifiable outcome and can be reviewed in one pass. Model, mapping and
    migration stay in one substep with one writer. Show the list to the user.
-5. **Open decisions.** Collect all open decisions from the plan and from your reading
+7. **Open decisions.** Collect all open decisions from the plan and from your reading
    of the code. Apply the escalation policy to each one. Ask the ones that need the
    user, in one grouped round with a recommendation per question. Record the rest in
    `decisions.md`.
-6. **Permissions for the run.** Ask once, with defaults:
+8. **Permissions for the run.** Ask once, with defaults:
    - Commit on the feature branches: yes.
    - Push and open pull requests at the end: yes.
    - Run integration and end-to-end tests locally: ask per project. The user may
      allow it for small projects.
-7. Save `implementation/state.json` and `implementation/decisions.md` from the
+   - Clean up at the end: yes for local resources the run created (listed first);
+     ask for remote branches and installed software.
+9. Save `implementation/state.json` and `implementation/decisions.md` from the
    [templates](assets/). Tell the user the run starts now.
 
 ## Phase 2. Execute (autonomous)
@@ -104,21 +129,37 @@ for the other. In `sequential` mode, finish the backend repository before openin
 frontend repository, and use the real backend contract.
 
 When a repository has no substeps left, run one full-branch review against the whole
-specification of that repository. Fix blockers the same way.
+specification of that repository. The review also checks `operations.md` against the
+diff: every setting, file or check that the code needs must be listed. Fix blockers
+the same way.
+
+If the user allowed integration tests, run the ones that the substeps touched as soon
+as a substep changes the request pipeline, authentication, persistence or migrations.
+Do not wait for Phase 3 to learn that they fail.
 
 **Questions.** Do not block the whole run on a queued question. Continue with work
 that does not depend on it. When nothing else can move, or at the end of Phase 2, ask
-the queued questions in one grouped round using `AskUserQuestion`.
+the queued questions in one grouped round using `AskUserQuestion`. A question that
+you could have predicted at intake belongs to intake.
 
 **Contract changes.** If a substep needs a contract change, stop the dependent work.
 This is an irreversible decision. Queue it with a recommendation and update
 `implementation/contract.md` only after the user answers.
 
+**Resource inventory.** Everything you or a subagent create outside the git history
+goes into the `created` list of `state.json` at the moment it is created: containers,
+volumes, images, networks, worktrees, branches (local and remote), background
+processes, generated environment files, installed software, temporary folders. Record
+its kind, name, location, how to remove it, and whether cleanup is `auto` or `ask`.
+Subagents report what they created in their final report; you record it.
+
 ## Phase 3. Integrate
 
 1. Check what is already running before starting anything: containers, databases,
    ports and dev servers. Reuse what matches. Never stop or remove what you did not
-   start. Stop what you started when you finish.
+   start. Record what you start in the inventory. Stop what you started when you
+   finish, unless the user asked to keep it to try the result. Mark what you keep as
+   `kept`; Phase 5 removes it.
 2. If the user allowed it, run integration tests of each repository. Then run the
    end-to-end tests of the frontend against the real backend branch. If it is not
    allowed, list them as not run and say they are left to the pull request CI.
@@ -133,12 +174,34 @@ This is an irreversible decision. Queue it with a recommendation and update
    tell the user.
 2. The description is in English and contains: what changed and why, the plan steps it
    covers, the decisions taken without the user (from `decisions.md`), verification
-   evidence with what was not verified, and links to the pull requests of the other
-   repositories.
-3. Do not edit the agreed plan. Record deviations in `decisions.md`. Suggest running
-   `plan-feature` to close the story.
+   evidence with what was not verified, the items of `operations.md` that must be done
+   before merging, and links to the pull requests of the other repositories.
+3. Do not edit the agreed plan. Record deviations in the table of `decisions.md`; it is
+   the single place for them, and Phase 5 copies it into the closing of the plan.
 4. Report to the user in a few lines: pull request links, decisions taken for them,
-   open risks, and what was not run. Leave the review to the user.
+   what must be done before merging (from `operations.md`), open risks, and what was
+   not run. Tell the user to say when the pull requests are merged, so the wrap-up
+   starts. Set the phase to `wrap-up` in `state.json`. Leave the review to the user.
+
+## Phase 5. Wrap up (after the user says the pull requests are merged)
+
+Run this in a new session when the previous one is long: `state.json` has everything
+needed. Never merge anything yourself.
+
+1. **Verify the release.** Invoke the `verify-release` skill. It checks the items of
+   `operations.md`, waits for the deployment that the merge triggers, checks that the
+   application answers as expected and, if the deployment failed, guides the recovery.
+2. **Document.** Invoke the `document-feature` skill. It fills the closing of the plan
+   with the evidence of the run and the deployment, updates the stale guides, and
+   updates the tracker after confirmation.
+3. **Clean.** Invoke the `clean-feature` skill. It removes what the inventory lists,
+   asking only for what is marked `ask`.
+4. Set the phase to `closed` and report in a few lines what was verified, documented
+   and removed, and what remains open. If a skill is not installed, say so and do
+   that step by hand following the story's plan; do not skip it silently.
+
+The user may ask for one of these steps alone, or skip one. Record it in `state.json`
+under `wrap_up`.
 
 ## Rules for you
 
@@ -148,5 +211,7 @@ This is an irreversible decision. Queue it with a recommendation and update
   data model or the public contract without the user. See the escalation policy.
 - Keep the story folder as the source of truth. After every substep update
   `state.json`. A new session must be able to resume from it.
+- Register every resource you create in the inventory when you create it. Remove only
+  what the inventory lists.
 - Do not run the style or test commands of one repository in another.
 - If a subagent report is vague, ask it for evidence. Do not infer it.
