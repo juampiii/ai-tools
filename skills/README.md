@@ -9,6 +9,9 @@ Claude Code skills for taking a feature from an idea to reviewed pull requests. 
 | [refine-feature](#refine-feature) | Planning | Turns a feature idea into a user story that is ready for technical planning. | [SKILL.md](planning/refine-feature/SKILL.md) |
 | [plan-feature](#plan-feature) | Planning | Agrees on an implementation plan, guides the work, and documents the outcome. | [SKILL.md](planning/plan-feature/SKILL.md) |
 | [implement-feature](#implement-feature) | Implementation | Implements an agreed plan across one or more repositories and ends with one pull request per repository. | [SKILL.md](implementation/implement-feature/SKILL.md) |
+| [verify-release](#verify-release) | Closing | Checks that the merged story works where it is deployed, and guides the recovery when the deployment fails. | [SKILL.md](closing/verify-release/SKILL.md) |
+| [document-feature](#document-feature) | Closing | Closes the plan with the evidence of the run, fixes stale guides and updates the tracker. | [SKILL.md](closing/document-feature/SKILL.md) |
+| [clean-feature](#clean-feature) | Closing | Removes the temporary resources that the run created, and nothing else. | [SKILL.md](closing/clean-feature/SKILL.md) |
 
 ## Workflow
 
@@ -20,9 +23,14 @@ flowchart LR
     plan --> agreed[(Plan: Agreed)]
     agreed --> implement[implement-feature]
     implement --> prs([One pull request per repository])
+    prs --> merge([You review and merge])
+    merge --> verify[verify-release]
+    verify --> document[document-feature]
+    document --> clean[clean-feature]
+    clean --> closed([Story closed])
 ```
 
-`plan-feature` works on a story, and `refine-feature` produces it. `implement-feature` requires a plan whose status is agreed.
+`plan-feature` works on a story, and `refine-feature` produces it. `implement-feature` requires a plan whose status is agreed. When you say the pull requests are merged, its wrap-up phase runs `verify-release`, `document-feature` and `clean-feature` in that order. Each can also be invoked alone, and `verify-release` is useful before the merge too.
 
 ## Where documents live
 
@@ -68,9 +76,33 @@ Implements an agreed story across repositories. The orchestrator splits the plan
 
 The [escalation policy](implementation/implement-feature/references/escalation-policy.md), [roles](implementation/implement-feature/references/roles.md), and [story manifest](implementation/implement-feature/references/story-manifest.md) explain the rules in more detail.
 
+## verify-release
+
+Checks the part of a story that fails outside the code: the target of the deployment. Before the merge it walks the operational requirements (settings, files installed by hand, migrations) and tells you what to do first. After the merge it follows the deployment that the merge triggers, checks the application with read-only requests, and, if it fails, explains what state was left and gives the administrator the exact commands.
+
+- **Use it when** the pull requests are about to be merged, were merged, or a deployment failed.
+- **Output:** the result in `state.json` (`wrap_up.verify_release`) with the observed status codes and any manual recovery.
+- **Limits:** read-only against the target. It never edits a server, uses your personal keys, merges or prints secrets.
+
+## document-feature
+
+Closes the story from evidence that already exists: the plan, `decisions.md`, `state.json`, the pull requests and the result of `verify-release`. It fills the closing of the plan following `plan-feature`, fixes guides that the change made stale, and updates the tracker after one confirmation of a table of writes.
+
+- **Use it when** the story is merged and verified, or to close an older story.
+- **Output:** the closing sections of the plan (in each language of the document), small corrections to guides, tracker comments and follow-up items, and a small documentation pull request.
+- **Limits:** it never edits the agreed plan, never writes secret values, and never writes to the tracker without your confirmation.
+
+## clean-feature
+
+Removes what the run created: containers, volumes, images, worktrees, branches, processes, generated env files and installed software. It reads the inventory in `state.json`, checks each item, asks only about what needs consent, and reports what it removed and kept.
+
+- **Use it when** the story is merged, or when a run left temporary resources behind.
+- **Output:** the inventory updated (`removed`, `kept`, `failed`) and a short report.
+- **Limits:** only items of the inventory, exact names, no wildcards or prune commands. Remote branches, installed software and anything with data are asked first.
+
 ## Installation
 
-Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Then invoke the skill by name, such as `/refine-feature`.
+The skills are in `planning/`, `implementation/` and `closing/`. Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Then invoke the skill by name, such as `/refine-feature`.
 
 ## Conventions
 
