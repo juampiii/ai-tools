@@ -3,9 +3,15 @@
   "story_doc": "",
   "mode": "parallel",
   "contract": "",
+  "operations": "",
   "permissions": {
     "commit": true,
-    "push_and_open_pr": true
+    "push_and_open_pr": true,
+    "cleanup": "local-auto"
+  },
+  "preflight": {
+    "tools": [{ "name": "", "status": "ok | missing", "decision": "" }],
+    "external_data": [{ "what": "", "where": "", "status": "pending | provided" }]
   },
   "repos": [
     {
@@ -42,6 +48,17 @@
       "pr": null
     }
   ],
+  "created": [
+    {
+      "kind": "container | volume | image | network | worktree | branch | remote-branch | process | env-file | installed-software | folder",
+      "name": "",
+      "location": "",
+      "created_at": "",
+      "how_to_remove": "",
+      "cleanup": "auto | ask",
+      "status": "active | kept | removed"
+    }
+  ],
   "queue": [
     {
       "question": "",
@@ -51,6 +68,11 @@
       "answer": null
     }
   ],
+  "wrap_up": {
+    "verify_release": null,
+    "document": null,
+    "clean": null
+  },
   "phase": "intake",
   "updated": ""
 }

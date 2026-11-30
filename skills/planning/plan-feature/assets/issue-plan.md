@@ -22,6 +22,15 @@ terminar. Eliminar estos comentarios del documento generado. -->
 
 [Qué existe, qué falta y qué condiciona la solución.]
 
+### Impacto sobre lo ya desplegado
+
+<!-- Opcional pero habitual: cómo se despliega y configura hoy la aplicación y qué
+comportamiento existente cambia (por ejemplo, un endpoint que pasa a exigir sesión o
+una aplicación que ya no arranca sin ciertos ajustes). Indicar qué paso lo cubre o quién
+se encarga si queda fuera del alcance. Omitir si no hay impacto. -->
+
+[Qué cambia para lo que ya funciona y qué paso o historia lo resuelve.]
+
 ## 3. Decisiones de partida
 
 | Decisión | Motivo | Alternativa considerada |
@@ -30,7 +39,12 @@ terminar. Eliminar estos comentarios del documento generado. -->
 
 ### Dudas pendientes
 
-<!-- Omitir si no hay dudas. No presentar suposiciones como decisiones confirmadas. -->
+<!-- Omitir si no hay dudas. No presentar suposiciones como decisiones confirmadas.
+Dejar aquí solo lo que depende de algo que se descubra durante el trabajo; lo que se
+pueda resolver preguntando o leyendo el código se decide antes de marcar el plan como
+acordado. -->
+
+
 
 | Duda | Cómo se resolverá | Paso que depende de ella |
 | --- | --- | --- |
