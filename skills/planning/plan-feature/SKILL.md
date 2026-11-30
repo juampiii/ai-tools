@@ -17,6 +17,8 @@ not require English output.
 - Follow repository conventions. By default, use
   `docs/stories/<identifier>/README.md` from the repository root. If there is no
   identifier, agree on a name before creating a permanent folder; do not invent numbers.
+  If the repository instructions, the folders that already exist and this default
+  disagree, say so and agree on one location before you create the document.
 - Read [the template](assets/issue-plan.md) to build the document.
   Adapt the number of steps and omit optional sections that add no value.
 - Consult [the fictional example](references/completed-example.md) when you need
@@ -32,12 +34,21 @@ not require English output.
 2. Clarify the problem, desired outcome, scope, and decisions that affect the approach.
    Present options and their rationale when a meaningful choice exists. Group pending
    questions; avoid asking about details you can infer.
-3. Propose an overview of steps with observable outcomes. Explain the technical
+3. Check the idea against what already exists and is deployed: how the application
+   is built, deployed and configured today, and which of its behavior the change
+   would alter. A change that makes an existing endpoint fail or the application
+   refuse to start affects the running deployment even when deployment is out of
+   scope. Put that impact in the context section and give it a step or an explicit
+   exclusion with the owner of the follow-up.
+4. Propose an overview of steps with observable outcomes. Explain the technical
    concepts the user needs to assess the proposal.
-4. Agree on the approach before implementing. If already agreed, proceed without
+5. Agree on the approach before implementing. If already agreed, proceed without
    asking for confirmation again. Creating the document does not authorize additional
-   external actions.
-5. Save the plan using the template and record the agreement date. Identify proposals
+   external actions. Do not mark the plan as agreed while it carries a doubt that can
+   be resolved now by asking or by reading the code; settle it first. Keep in the
+   pending doubts only what depends on something discovered during the work, and name
+   the step that will answer it.
+6. Save the plan using the template and record the agreement date. Identify proposals
    that are not yet agreed as such. Leave the closing section pending.
 
 Use two short paragraphs for the objective: problem and outcome; scope and expected
@@ -94,6 +105,11 @@ delegation or parallel execution.
 At the end, review the document once against the actual outcome. Preserve the original
 plan and complete the closing section, validation, outstanding work, and technical
 reference. If required work remains, describe the outcome as partial rather than closed.
+
+When the story was delivered with `implement-feature`, take the evidence from the
+story's `implementation/` folder: `decisions.md` (including its table of deviations),
+`state.json`, `operations.md`, the pull requests and the deployment result. Do not
+ask the user to repeat what they hold.
 
 Map deviations to the original steps and explain their reasons. Distinguish verified
 results, user-reported results, and unverified items. Link relevant evidence and do

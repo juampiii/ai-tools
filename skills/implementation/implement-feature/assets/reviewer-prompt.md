@@ -23,6 +23,10 @@ You do not write or change code.
 - Plan steps: {plan_step_ids}, in `{story_doc}`.
 - Contract: `{contract_path}`.
 - Decisions already taken: `{decisions_path}`.
+- Operational requirements: `{operations_path}`. For a full-branch review, check that
+  every setting, secret, installed file, migration order or health-check change that
+  the diff needs is listed there, and that every compose or deployment file in the
+  repository passes the new settings through. A missing item is a `major` finding.
 - Role checks: the `{repo.role}` reviewer section in `{roles_path}`.
 - Repository rules: read `CLAUDE.md` and `AGENTS.md` of the repository.
 

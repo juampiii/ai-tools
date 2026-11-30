@@ -11,6 +11,11 @@ The manifest describes which repositories take part in the story. It lives insid
 | `story_doc` | Path of the story document with the agreed plan. |
 | `mode` | `parallel` or `sequential`. |
 | `contract` | Path of `implementation/contract.md` or of an OpenAPI file. Empty in `sequential` mode until the backend is done. |
+| `operations` | Path of `implementation/operations.md`: settings, secrets, installed files, migrations and checks the change needs outside the code. |
+| `permissions.cleanup` | `local-auto` (default): remove local resources the run created; ask for remote branches and installed software. `ask`: ask for everything. |
+| `preflight` | Tools checked at intake with the decision taken for each missing one, and outside data (such as an OAuth client id) still pending. |
+| `created` | Inventory of every resource created outside the git history: `kind`, `name`, `location`, `created_at`, `how_to_remove`, `cleanup` (`auto` or `ask`) and `status` (`active`, `kept`, `removed`). Filled when each resource is created. |
+| `wrap_up` | Result of `verify_release`, `document` and `clean` in Phase 5. |
 | `repos[].id` | Short name, for example `be`, `fe`, `iac`. |
 | `repos[].role` | `backend`, `frontend` or `iac`. |
 | `repos[].path` | Absolute path of the repository. |
