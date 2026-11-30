@@ -61,8 +61,8 @@ Agrees on a readable implementation plan through conversation, helps you follow 
 Implements an agreed story across repositories. The orchestrator splits the plan into substeps and runs each one through an implementer subagent and an independent reviewer subagent. It asks you only for decisions it cannot make safely.
 
 - **Use it when** a story has an agreed plan and touches one or more repositories (backend, frontend, or infrastructure as code).
-- **How it works:** intake (once), autonomous execution with a gate and review per substep, integration tests if you allow them, then one pull request per repository. It never merges.
-- **Output:** `docs/stories/<identifier>/implementation/` with `state.json`, `decisions.md`, and, when needed, `contract.md` and `pr-<repo>.md`.
+- **How it works:** intake (once, including a preflight of tools and outside data and the list of operational requirements), autonomous execution with a gate and review per substep, integration tests if you allow them, then one pull request per repository. It never merges. When you say the pull requests are merged, a wrap-up phase verifies the release, documents the story and cleans up what the run created, using the `verify-release`, `document-feature` and `clean-feature` skills.
+- **Output:** `docs/stories/<identifier>/implementation/` with `state.json` (including the inventory of resources created), `decisions.md`, `operations.md`, and, when needed, `contract.md` and `pr-<repo>.md`.
 - **Requirements:** Git, `gh` for GitHub or `az` for Azure DevOps, and a client that supports subagents.
 - **Scope:** bugs, shared libraries, and test repositories are out of scope for now.
 

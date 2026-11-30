@@ -31,7 +31,10 @@ Ask when any of these is true:
   development or test dependency is a question unless the repository already uses a
   library for that purpose.
 - **Deployment or infrastructure.** How the application is built, packaged, hosted or
-  configured in an environment, including IaC resources.
+  configured in an environment, including IaC resources. This also covers any change
+  that needs something on the target (a setting, a secret, an installed copy of a
+  deployment file) and any change that makes the current deployment or its health
+  checks fail. Ask at intake, with the list in `operations.md`.
 - **Conflict.** The story, the plan and the code disagree.
 - **Low confidence.** You cannot recommend an option and say why.
 
@@ -50,3 +53,5 @@ Ask when any of these is true:
 - Do not merge pull requests.
 - Do not publish, push or open pull requests unless the user allowed it at intake.
 - Do not run destructive commands on data, branches or containers you did not create.
+- Remove only what the `created` inventory lists. Ask before removing remote branches
+  and installed software, or anything that is `kept` for the user to try.
