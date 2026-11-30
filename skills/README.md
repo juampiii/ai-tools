@@ -71,6 +71,7 @@ Implements an agreed story across repositories. The orchestrator splits the plan
 - **Use it when** a story has an agreed plan and touches one or more repositories (backend, frontend, or infrastructure as code).
 - **How it works:** intake (once, including a preflight of tools and outside data and the list of operational requirements), autonomous execution with a gate and review per substep, integration tests if you allow them, then one pull request per repository. It never merges. When you say the pull requests are merged, a wrap-up phase verifies the release, documents the story and cleans up what the run created, using the `verify-release`, `document-feature` and `clean-feature` skills.
 - **Output:** `docs/stories/<identifier>/implementation/` with `state.json` (including the inventory of resources created), `decisions.md`, `operations.md`, and, when needed, `contract.md` and `pr-<repo>.md`.
+- **Measuring a run:** `node implementation/implement-feature/scripts/measure-run.js <main-transcript.jsonl>` prints active time, tool calls and tokens per session and subagent, to compare runs.
 - **Requirements:** Git, `gh` for GitHub or `az` for Azure DevOps, and a client that supports subagents.
 - **Scope:** bugs, shared libraries, and test repositories are out of scope for now.
 
