@@ -27,7 +27,7 @@ language of the story document. Commands are shown as they must be typed.
 
 ## Mode 1. Before the merge
 
-Use it when the pull requests are open. Goal: the user merges with the target ready.
+Use it when the final pull request (story branch into the base branch) is open. Goal: the user merges with the target ready.
 
 1. Read the requirements of `operations.md` marked "Before merge". For each one, say
    what it is, where it applies, who does it and how it is checked.

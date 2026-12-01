@@ -57,6 +57,8 @@ keep.
 2. Containers, then networks, then volumes, then images.
 3. Worktrees, then local branches.
 4. Remote branches, only when their pull request is merged, or the user confirmed.
+   This includes the story branch and the refine, plan and role branches. The story
+   branch is merged by the final pull request.
 5. Generated environment files and temporary folders.
 6. Installed software, only with confirmation.
 

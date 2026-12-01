@@ -1,6 +1,7 @@
 {
   "story": { "id": "", "title": "" },
   "story_doc": "",
+  "story_branch": "",
   "mode": "parallel",
   "contract": "",
   "operations": "",
@@ -28,6 +29,7 @@
         "integration_tests": "",
         "e2e_tests": ""
       },
+      "bootstrap": [],
       "integration_local": "ask",
       "plan_steps": [],
       "branch": "",
@@ -73,6 +75,6 @@
     "document": null,
     "clean": null
   },
-  "phase": "intake",
+  "phase": "intake | execute | integrate | deliver | wrap-up | closed",
   "updated": ""
 }

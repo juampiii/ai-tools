@@ -6,6 +6,7 @@ Claude Code skills for taking a feature from an idea to reviewed pull requests. 
 
 | Skill | Stage | Purpose | Instructions |
 | --- | --- | --- | --- |
+| [start-feature](#start-feature) | Planning | Creates the story branch from the work item and defines the branch and worktree names. | [SKILL.md](planning/start-feature/SKILL.md) |
 | [refine-feature](#refine-feature) | Planning | Turns a feature idea into a user story that is ready for technical planning. | [SKILL.md](planning/refine-feature/SKILL.md) |
 | [plan-feature](#plan-feature) | Planning | Agrees on an implementation plan, guides the work, and documents the outcome. | [SKILL.md](planning/plan-feature/SKILL.md) |
 | [implement-feature](#implement-feature) | Implementation | Implements an agreed plan across one or more repositories and ends with one pull request per repository. | [SKILL.md](implementation/implement-feature/SKILL.md) |
@@ -17,20 +18,55 @@ Claude Code skills for taking a feature from an idea to reviewed pull requests. 
 
 ```mermaid
 flowchart LR
-    idea([Feature idea]) --> refine[refine-feature]
-    refine --> story[(Story: Ready for technical planning)]
-    story --> plan[plan-feature]
-    plan --> agreed[(Plan: Agreed)]
-    agreed --> implement[implement-feature]
-    implement --> prs([One pull request per repository])
-    prs --> merge([You review and merge])
-    merge --> verify[verify-release]
+    idea([Feature idea]) --> start[start-feature]
+    start --> refine[refine-feature]
+    refine --> prstory([You merge the story PR])
+    prstory --> plan[plan-feature]
+    plan --> prplan([You merge the plan PR])
+    prplan --> implement[implement-feature]
+    implement --> prs([You merge the role PRs])
+    prs --> final([You merge the final PR])
+    final --> verify[verify-release]
     verify --> document[document-feature]
     document --> clean[clean-feature]
     clean --> closed([Story closed])
 ```
 
-`plan-feature` works on a story, and `refine-feature` produces it. `implement-feature` requires a plan whose status is agreed. When you say the pull requests are merged, its wrap-up phase runs `verify-release`, `document-feature` and `clean-feature` in that order. Each can also be invoked alone, and `verify-release` is useful before the merge too.
+`start-feature` creates the story branch. `plan-feature` works on a story, and `refine-feature` produces it. `implement-feature` requires a plan whose status is agreed and merged into the story branch. After the final pull request is merged, its wrap-up phase runs `verify-release`, `document-feature` and `clean-feature` in that order. Each can also be invoked alone, and `verify-release` is useful before the final merge too.
+
+## Branches
+
+Each story has a story branch, created by `start-feature` before `refine-feature` starts. Every other branch of the story is cut from it, in its own git worktree, and opens its pull request against it. Your checkout is never touched.
+
+```mermaid
+gitGraph
+    commit id: "base"
+    branch feature/34-recipes
+    branch feature/34-recipes-refine
+    commit id: "story"
+    checkout feature/34-recipes
+    merge feature/34-recipes-refine id: "story PR"
+    branch feature/34-recipes-plan
+    commit id: "plan"
+    checkout feature/34-recipes
+    merge feature/34-recipes-plan id: "plan PR"
+    branch feature/34-recipes-be
+    commit id: "backend"
+    checkout feature/34-recipes
+    branch feature/34-recipes-fe
+    commit id: "frontend"
+    checkout feature/34-recipes
+    merge feature/34-recipes-be id: "backend PR"
+    merge feature/34-recipes-fe id: "frontend PR"
+    checkout main
+    merge feature/34-recipes id: "final PR"
+```
+
+- The story and the plan are reviewed in their own pull requests before any code is written.
+- Roles of one repository, such as backend and frontend, get one branch and one worktree each and can run in parallel when their scopes do not overlap.
+- Derived branches use a hyphen suffix, never a slash: git cannot hold `feature/34-x` and `feature/34-x/be`.
+- Run records in `implementation/` are the only direct commits to the story branch.
+- The closing documentation goes in a small pull request against the base branch, after the final merge.
 
 ## Where documents live
 
@@ -45,6 +81,14 @@ docs/stories/
 ```
 
 `<id>` is the story identifier, such as an Azure DevOps work item ID or a GitHub issue number (for example `docs/stories/35/`). All three skills use the same folder. Only when a story has no work item yet does refine-feature use a temporary slug, to be renamed later.
+
+## start-feature
+
+Creates the branch that holds a story from its first document to the final pull request. It reads the work item, proposes the branch name and the base branch, asks once for permission to push, and creates the branch without touching your checkout. It also defines the names of the derived branches and the location of their worktrees, which the other skills follow.
+
+- **Use it when** you start a new story, before `refine-feature`.
+- **Output:** the story branch, for example `feature/34-manage-recipes`, local and pushed if you allowed it.
+- **Limits:** it never switches branches in your checkout, never merges and never writes to the tracker.
 
 ## refine-feature
 
