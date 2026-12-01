@@ -1,6 +1,6 @@
 ---
 name: implement-feature
-description: Implement an agreed user story across one or more repositories (backend, frontend, IaC) with subagents. Splits the plan into substeps, runs each substep through an implementer and an independent reviewer, escalates only the decisions that cannot be made safely, ends with one pull request per repository for the user to review, and then wraps up the story after the merge (verify the release, document, clean up). Needs an agreed plan (see plan-feature). Use when the user asks to implement, build or deliver a story or feature from its plan, or says the pull requests of a story were merged. The user may write in Spanish.
+description: Implement an agreed user story across one or more repositories (backend, frontend, IaC) with subagents. Splits the plan into substeps, runs each substep through an implementer and an independent reviewer, escalates only the decisions that cannot be made safely, delivers pull requests from the role branches into the story branch and then one final pull request per repository for the user to review, and then wraps up the story after the merge (verify the release, document, clean up). Needs an agreed plan (see plan-feature). Use when the user asks to implement, build or deliver a story or feature from its plan, or says the pull requests of a story were merged. The user may write in Spanish.
 ---
 
 # Implement a feature from an agreed plan
@@ -38,12 +38,17 @@ document.
    continue. Do not pick silently.
 2. Read the plan. It is ready only if its status says agreed (`Acordado` or `Agreed`)
    and its steps have observable acceptance criteria.
+   The plan must be in the story branch created by
+   [start-feature](../../planning/start-feature/SKILL.md). Run `git fetch` and read it
+   from `origin/<story-branch>`: the user merges on the remote, so the local branch can
+   be behind. If the plan is only in an open pull request, stop and ask the user to
+   merge it: that pull request is the review of the plan.
 3. If there is no plan, or it is only proposed, stop. Tell the user that an agreed
    plan is required before implementation and that `plan-feature` creates it. Do not
    write the plan yourself and do not start any work.
 4. If `implementation/state.json` exists in the story folder, this is a resume. Read
    it and continue from the recorded state instead of starting again. If the phase is
-   `wrap-up`, go to Phase 5.
+   `deliver`, go to step 5 of Phase 4. If it is `wrap-up`, go to Phase 5.
 
 ## Phase 1. Intake (the user is in the loop)
 
@@ -55,11 +60,18 @@ this phase in one conversation, then do not interrupt again unless the
    paths, base branches, hosting (GitHub or Azure DevOps) and build/test/style
    commands. Look for the commands in each repository's `README`, `CLAUDE.md` and
    `AGENTS.md`. Ask about anything you cannot find. The user confirms the manifest.
+   Confirm the story branch too. Every branch of the run is cut from it and opens its
+   pull request against it. `base_branch` is the branch the story branch was cut from;
+   the final pull request targets it. Roles that share one git repository (for example
+   `Happymeal-BE` and `Happymeal-FE`) have the same `path` and each its own `scope`.
 2. **Preflight.** Before the run starts, check that it can finish:
    - The tools the commands need are installed and runnable (for example the SDK,
      Node, Docker). If one is missing, ask now whether to install it or to leave that
      check to the pull request CI. Record the answer; do not change it later without
      telling the user.
+   - Conflicts with what is already running: ports, container names and volumes that
+     the local checks need (for example Docker Compose). Check them on the original
+     repository. Do not create worktrees at intake.
    - Data from outside the repository that the local verification needs (for example an
      OAuth client id, a test account or an API key name). Ask for it or for where to
      get it now. Never store secret values in the story folder.
@@ -90,18 +102,41 @@ this phase in one conversation, then do not interrupt again unless the
    `decisions.md`.
 8. **Permissions for the run.** Ask once, with defaults:
    - Commit on the feature branches: yes.
-   - Push and open pull requests at the end: yes.
+   - Push and open pull requests (role branches into the story branch, then the final
+     pull request into the base branch): yes.
    - Run integration and end-to-end tests locally: ask per project. The user may
      allow it for small projects.
    - Clean up at the end: yes for local resources the run created (listed first);
      ask for remote branches and installed software.
 9. Save `implementation/state.json` and `implementation/decisions.md` from the
-   [templates](assets/). Tell the user the run starts now.
+   [templates](assets/). Add to the `created` inventory the story branch, the docs
+   branches and the worktrees that already exist (cleanup `ask` for remote branches).
+   Tell the user the run starts now.
 
 ## Phase 2. Execute (autonomous)
 
-Create one branch and one git worktree per repository, from the base branch. Follow
-the repository's branch naming. One writer per repository at any time.
+Create one branch and one git worktree per role, from the story branch, not from the
+base branch. Name the branch `<story-branch>-<repo.id>`, for example
+`feature/34-manage-recipes-be`. Never put a slash after the story branch name: git
+cannot hold `feature/34-x` and `feature/34-x/be`. Put the worktrees outside the
+repository folder, by default `../<repo>-worktrees/<id>-<repo.id>`, unless the
+repository has another convention. One writer per worktree at any time. Roles that
+share one git repository can run in parallel when their scopes do not overlap;
+otherwise they take turns.
+
+Keep the run records (`implementation/`) in a worktree of the story branch, by default
+`../<repo>-worktrees/<id>-story`. Commit them there at the end of intake, at the end of
+this phase and at delivery. These are the only direct commits to the story branch;
+everything else reaches it through a pull request.
+
+Create and prepare the worktree of a role only now, and only for the roles of the
+manifest. A story without a frontend creates nothing for it. A new worktree has no
+installed dependencies and none of the local configuration that git ignores. Run the
+`bootstrap` of the role in its worktree before the first substep: install the
+dependencies and copy the local files that the checks need (for example `.env` or user
+secrets), never their values into git or into the story folder. If the bootstrap fails,
+fix it or ask the user before starting the substep. Record the worktree in the
+inventory.
 
 For each repository, repeat for every substep:
 
@@ -168,8 +203,8 @@ Subagents report what they created in their final report; you record it.
 
 ## Phase 4. Deliver
 
-1. Push each branch and open one pull request per repository, if the user allowed it.
-   Use `gh` for GitHub. For Azure DevOps use `az repos pr create` if available.
+1. Push each role branch and open one pull request per role against the story branch,
+   if the user allowed it. Use `gh` for GitHub. For Azure DevOps use `az repos pr create` if available.
    If you cannot open it, write the description to `implementation/pr-<repo>.md` and
    tell the user.
 2. The description is in English and contains: what changed and why, the plan steps it
@@ -179,11 +214,19 @@ Subagents report what they created in their final report; you record it.
 3. Do not edit the agreed plan. Record deviations in the table of `decisions.md`; it is
    the single place for them, and Phase 5 copies it into the closing of the plan.
 4. Report to the user in a few lines: pull request links, decisions taken for them,
-   what must be done before merging (from `operations.md`), open risks, and what was
-   not run. Tell the user to say when the pull requests are merged, so the wrap-up
-   starts. Set the phase to `wrap-up` in `state.json`. Leave the review to the user.
+   open risks, and what was not run. Tell the user to say when they are merged into
+   the story branch. Set the phase to `deliver` in `state.json`. Leave the review to
+   the user.
+5. **Final pull request.** When the user says the role pull requests are merged,
+   check that the story branch on the remote has the work. Do not run the tests again
+   unless the merges brought conflicts or changes. Open one pull request per
+   repository from the story branch into the base branch, with the same description
+   rules, the links to the role pull requests and the items of `operations.md` that
+   must be done before merging. Run `verify-release` in its before-merge mode and
+   report what the user must do first. Tell the user to say when the final pull
+   request is merged, so the wrap-up starts. Set the phase to `wrap-up`.
 
-## Phase 5. Wrap up (after the user says the pull requests are merged)
+## Phase 5. Wrap up (after the user says the final pull requests are merged)
 
 Run this in a new session when the previous one is long: `state.json` has everything
 needed. Never merge anything yourself.
