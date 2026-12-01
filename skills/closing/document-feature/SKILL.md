@@ -64,9 +64,18 @@ larger or uncertain, list it in the closing as pending work instead of rewriting
 guide. Add to a guide a lesson from the deployment only if it was missing and a
 reader would hit it again.
 
-## 4. Update the tracker
+## 4. Draft the durable documentation
 
-Prepare a table of every write you propose, with the exact text and the target: a
+Invoke the [draft-docs](../../utilities/draft-docs/SKILL.md) skill. It reads the
+evidence, compares it with the project's wiki or documentation folder, and proposes the
+ADRs, functional pages, operational pages and stale pages that the story needs. It
+drafts the ones the user chooses in `docs-drafts/` of the story folder. It publishes
+nothing here. Add each publication to the table of section 5, so the user confirms it
+with the tracker writes.
+
+## 5. Update the tracker
+
+Prepare a table of every write you propose, including each wiki publication from the drafts of section 4, with the exact text and the target: a
 comment on the story with the pull requests and limits, the state change, comments on
 the items that depend on this one or that receive inputs, follow-up items for pending
 work (title and parent), and a summary on the epic. Ask for one confirmation for the
@@ -77,19 +86,18 @@ connector, `gh` for GitHub issues). Check that links and parents were set, becau
 creating an item does not always link it. Report the links.
 
 If no tracker tool is available, write `implementation/tracker-updates.md` with the text
-of each update and tell the user to paste it. Write to a wiki only when the closing
-names operating documentation that belongs there, and only with the same confirmation.
+of each update and tell the user to paste it. Publish documentation only through `draft-docs`, with the same confirmation.
 
-## 5. Deliver the documents
+## 6. Deliver the documents
 
 If the user allowed it at intake, or when you ask, commit the documentation on its own
 branch, push it and open a small pull request against the base branch of the repository, not the story
 branch, which is already merged. Do not merge it.
 If the files are already tracked on a branch with other work, use that branch.
 
-## 6. Record
+## 7. Record
 
-Write `wrap_up.document` in `state.json`: the files changed, the pull request, the
+Write `wrap_up.document` in `state.json`: the files changed, the documentation drafted and published, the pull request, the
 tracker items written and the follow-up items created.
 
 ## Rules
