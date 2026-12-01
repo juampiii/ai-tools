@@ -19,6 +19,13 @@ not require English output.
   identifier, agree on a name before creating a permanent folder; do not invent numbers.
   If the repository instructions, the folders that already exist and this default
   disagree, say so and agree on one location before you create the document.
+- Branches. Write the plan on its own branch, `<story-branch>-plan`, cut from the story
+  branch in a worktree outside the repository folder (default
+  `../<repo>-worktrees/<id>-plan`). The story branch is created by
+  [start-feature](../start-feature/SKILL.md), which also defines the names and the
+  permission to push. If it does not exist, tell the user to run it first. If the story
+  is still in an open refine pull request, ask the user to merge it first. If the
+  repository does not use story branches, write in the current checkout.
 - Read [the template](assets/issue-plan.md) to build the document.
   Adapt the number of steps and omit optional sections that add no value.
 - Consult [the fictional example](references/completed-example.md) when you need
@@ -44,12 +51,15 @@ not require English output.
    concepts the user needs to assess the proposal.
 5. Agree on the approach before implementing. If already agreed, proceed without
    asking for confirmation again. Creating the document does not authorize additional
-   external actions. Do not mark the plan as agreed while it carries a doubt that can
+   external actions, except the push and the pull request agreed for the story branch. Do not mark the plan as agreed while it carries a doubt that can
    be resolved now by asking or by reading the code; settle it first. Keep in the
    pending doubts only what depends on something discovered during the work, and name
    the step that will answer it.
 6. Save the plan using the template and record the agreement date. Identify proposals
-   that are not yet agreed as such. Leave the closing section pending.
+   that are not yet agreed as such. Leave the closing section pending. Commit the plan
+   on the plan branch. If the user allowed it, push it and open a pull request against
+   the story branch. This pull request is the review of the plan: do not merge it.
+   Implementation starts after the user merges it.
 
 Use two short paragraphs for the objective: problem and outcome; scope and expected
 experience. Preserve important decisions and their rationale, including rejected

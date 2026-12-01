@@ -83,7 +83,8 @@ names operating documentation that belongs there, and only with the same confirm
 ## 5. Deliver the documents
 
 If the user allowed it at intake, or when you ask, commit the documentation on its own
-branch, push it and open a small pull request against the base branch. Do not merge it.
+branch, push it and open a small pull request against the base branch of the repository, not the story
+branch, which is already merged. Do not merge it.
 If the files are already tracked on a branch with other work, use that branch.
 
 ## 6. Record
