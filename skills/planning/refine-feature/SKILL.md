@@ -35,10 +35,26 @@ save a translation as a new file instead of replacing the original (see Where to
 - Do not call a story ready while it has blocking business decisions that are not
   confirmed.
 
+## Story branch and refine branch
+
+The story branch is created by [start-feature](../start-feature/SKILL.md), before this
+skill. Find it by the identifier (`git branch -a --list "*/<id>-*"`). If it does not
+exist, tell the user to run `start-feature` first. Do not create it here.
+
+Write the story on its own refine branch, `<story-branch>-refine`, cut from the story
+branch in a worktree (see "Names and worktrees" in `start-feature`):
+`git worktree add ../<repo>-worktrees/<id>-refine -b <story-branch>-refine <story-branch>`.
+The pull request of this branch is the review of the story. The permission to push and
+open pull requests was asked in `start-feature`; ask again if you do not know it.
+
+If the repository does not use story branches (the user says so), skip this section and
+save in the current checkout.
+
 ## Where to save
 
-- In `docs/stories/`, from the Git root even if the session starts in a subfolder.
-  If you cannot find the root, ask. Create the folder if it is missing.
+- In `docs/stories/` of the refine worktree, from its Git root even if the session
+  starts in a subfolder. If you cannot find the root, ask. Create the folder if it is
+  missing.
 - The folder is named after the work item identifier (the Azure DevOps work item ID or
   the GitHub issue number), never after the title: `docs/stories/<id>/`. This is the
   same identifier that `plan-feature` and `implement-feature` use, so all documents of
@@ -95,7 +111,8 @@ user about what the tracker already says. Before the first round, read what exis
    writes or asks for. Never use another story's content to ask questions or propose
    rules.
 2. **Context.** Run "Gather context" for a new story, and also when resuming if the
-   work item or the epic may have changed.
+   work item or the epic may have changed. Then set up the story branch and the
+   refine worktree (see "Story branch and refine branch") before the first round.
 3. **Summary.** Explain in two or three sentences what you understood, including what
    came from the tracker. When resuming, recall the confirmed decisions, the pending
    proposals and the open questions.
@@ -209,6 +226,12 @@ As a <role>, I want <capability>, so that <benefit>.
   do not mark the story as ready.
 - **A ready story is reopened.** If blockers appear, set it back to "Needs
   refinement". If not, update the same file.
+- **Pull request.** When you deliver or pause, commit the story on the refine branch
+  following the repository's commit rules. If the user allowed it, push the branch and
+  open a pull request against the story branch (`gh pr create --base <story-branch>`
+  for GitHub, `az repos pr create --target-branch <story-branch>` for Azure DevOps).
+  This pull request is the review of the story: do not merge it. Planning starts after
+  the user merges it. If you cannot open it, give the branch name and say why.
 - **What to show.** During the rounds, the summary, the questions and the document
   location are enough. In the final delivery or when pausing, give the path and
   status and show the full document in a single `markdown` code block, ready to copy.
