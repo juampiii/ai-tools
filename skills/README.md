@@ -24,37 +24,37 @@ Agents do the work, automated gates reject what is broken, and a human owns ever
 
 ```mermaid
 flowchart TB
-    idea([💡 Feature idea])
+    idea([💡 Feature<br/>idea])
 
     subgraph define["1 · DEFINE"]
         direction TB
-        start["🤖 start-feature<br/>story branch"] --> refine["🤖 refine-feature<br/>asks business questions"]
-        refine --> g1{{"🧑 GATE 1<br/>review and merge the story PR"}}
-        g1 --> plan["🤖 plan-feature<br/>plan agreed in conversation"]
-        plan --> g2{{"🧑 GATE 2<br/>review and merge the plan PR"}}
+        start["🤖<br/>start-feature<br/>story branch"] --> refine["🤖<br/>refine-feature<br/>business<br/>questions"]
+        refine --> g1{{"🧑 GATE 1<br/>merge the<br/>story PR"}}
+        g1 --> plan["🤖<br/>plan-feature<br/>agree the<br/>plan"]
+        plan --> g2{{"🧑 GATE 2<br/>merge the<br/>plan PR"}}
     end
 
     subgraph build["2 · BUILD"]
         direction TB
-        intake{{"🧑 GATE 3 · intake<br/>contract, open decisions, permissions"}}
-        intake --> be["🤖 Backend lane<br/>implementer + reviewer"]
-        intake --> fe["🤖 Frontend lane<br/>implementer + reviewer"]
-        be --> integrate["⚙️ Integration and E2E tests<br/>if you allowed them"]
+        intake{{"🧑 GATE 3<br/>contract,<br/>decisions,<br/>permissions"}}
+        intake --> be["🤖<br/>Backend<br/>implement<br/>and review"]
+        intake --> fe["🤖<br/>Frontend<br/>implement<br/>and review"]
+        be --> integrate["⚙️<br/>Integration<br/>and E2E tests<br/>if allowed"]
         fe --> integrate
-        integrate --> g4{{"🧑 GATE 4<br/>review and merge the role PRs"}}
-        g4 --> g5{{"🧑 GATE 5<br/>review and merge the final PR"}}
+        integrate --> g4{{"🧑 GATE 4<br/>merge the<br/>role PRs"}}
+        g4 --> g5{{"🧑 GATE 5<br/>merge the<br/>final PR"}}
     end
 
     subgraph close["3 · CLOSE"]
         direction TB
-        verify["⚙️ verify-release<br/>read-only checks on the deployment"] --> document["🤖 document-feature<br/>you confirm tracker writes"]
-        document --> clean["🤖 clean-feature<br/>asks before risky removals"]
+        verify["⚙️<br/>verify-release<br/>read-only<br/>checks"] --> document["🤖 document-<br/>feature<br/>you confirm<br/>tracker<br/>writes"]
+        document --> clean["🤖<br/>clean-feature<br/>asks before<br/>risky<br/>removals"]
     end
 
     idea --> start
     g2 --> intake
     g5 --> verify
-    clean --> done([✅ Story closed])
+    clean --> done([✅ Story<br/>closed])
 
     classDef human fill:#ffe0b2,stroke:#e65100,stroke-width:3px,color:#000
     classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#000
@@ -70,31 +70,31 @@ The orchestrator writes no production code. Each lane has its own branch and git
 
 ```mermaid
 flowchart TB
-    orch["🤖 Orchestrator<br/>splits the plan into substeps"]
+    orch["🤖<br/>Orchestrator<br/>splits plan<br/>into substeps"]
 
     subgraph BE["Backend lane"]
         direction TB
-        bi["🤖 Implementer<br/>one substep, one commit"] --> bg{"⚙️ Gate<br/>build · tests · style"}
+        bi["🤖<br/>Implementer<br/>one substep,<br/>one commit"] --> bg{"⚙️ Gate<br/>build, tests,<br/>style"}
         bg -- red --> bi
-        bg -- green --> br{"🔍 Independent reviewer<br/>read-only"}
-        br -- "fail · max 2 fix rounds" --> bi
-        br -- "pass · next substep" --> bf["🔍 Full-branch review"]
+        bg -- green --> br{"🔍 Reviewer<br/>independent,<br/>read-only"}
+        br -- "fail,<br/>max 2 fixes" --> bi
+        br -- "pass,<br/>next substep" --> bf["🔍<br/>Full-branch<br/>review"]
     end
 
     subgraph FE["Frontend lane"]
         direction TB
-        fi["🤖 Implementer<br/>one substep, one commit"] --> fg{"⚙️ Gate<br/>build · tests · style"}
+        fi["🤖<br/>Implementer<br/>one substep,<br/>one commit"] --> fg{"⚙️ Gate<br/>build, tests,<br/>style"}
         fg -- red --> fi
-        fg -- green --> fr{"🔍 Independent reviewer<br/>read-only"}
-        fr -- "fail · max 2 fix rounds" --> fi
-        fr -- "pass · next substep" --> ff["🔍 Full-branch review"]
+        fg -- green --> fr{"🔍 Reviewer<br/>independent,<br/>read-only"}
+        fr -- "fail,<br/>max 2 fixes" --> fi
+        fr -- "pass,<br/>next substep" --> ff["🔍<br/>Full-branch<br/>review"]
     end
 
     orch ==> bi
     orch ==> fi
-    br -. "still failing or needs a decision" .-> you{{"🧑 You<br/>questions grouped in one round"}}
-    fr -. "still failing or needs a decision" .-> you
-    bf --> pr["Integration tests, then one PR per role"]
+    br -. "stuck or<br/>undecided" .-> you{{"🧑 You<br/>grouped<br/>questions"}}
+    fr -. "stuck or<br/>undecided" .-> you
+    bf --> pr["Integration<br/>tests, then<br/>one PR<br/>per role"]
     ff --> pr
 
     classDef human fill:#ffe0b2,stroke:#e65100,stroke-width:3px,color:#000
