@@ -16,23 +16,179 @@ Claude Code skills for taking a feature from an idea to reviewed pull requests. 
 
 ## Workflow
 
+Agents do the work, automated gates reject what is broken, and a human owns every decision that is expensive to undo.
+
+**Legend:** 🟧 human in the loop · 🟦 agent work · 🟩 automated gate or independent review
+
+### The whole story at a glance
+
 ```mermaid
-flowchart LR
-    idea([Feature idea]) --> start[start-feature]
-    start --> refine[refine-feature]
-    refine --> prstory([You merge the story PR])
-    prstory --> plan[plan-feature]
-    plan --> prplan([You merge the plan PR])
-    prplan --> implement[implement-feature]
-    implement --> prs([You merge the role PRs])
-    prs --> final([You merge the final PR])
-    final --> verify[verify-release]
-    verify --> document[document-feature]
-    document --> clean[clean-feature]
-    clean --> closed([Story closed])
+flowchart TB
+    idea([💡 Feature idea])
+
+    subgraph define["1 · DEFINE"]
+        direction TB
+        start["🤖 start-feature<br/>story branch"] --> refine["🤖 refine-feature<br/>asks business questions"]
+        refine --> g1{{"🧑 GATE 1<br/>review and merge the story PR"}}
+        g1 --> plan["🤖 plan-feature<br/>plan agreed in conversation"]
+        plan --> g2{{"🧑 GATE 2<br/>review and merge the plan PR"}}
+    end
+
+    subgraph build["2 · BUILD"]
+        direction TB
+        intake{{"🧑 GATE 3 · intake<br/>contract, open decisions, permissions"}}
+        intake --> be["🤖 Backend lane<br/>implementer + reviewer"]
+        intake --> fe["🤖 Frontend lane<br/>implementer + reviewer"]
+        be --> integrate["⚙️ Integration and E2E tests<br/>if you allowed them"]
+        fe --> integrate
+        integrate --> g4{{"🧑 GATE 4<br/>review and merge the role PRs"}}
+        g4 --> g5{{"🧑 GATE 5<br/>review and merge the final PR"}}
+    end
+
+    subgraph close["3 · CLOSE"]
+        direction TB
+        verify["⚙️ verify-release<br/>read-only checks on the deployment"] --> document["🤖 document-feature<br/>you confirm tracker writes"]
+        document --> clean["🤖 clean-feature<br/>asks before risky removals"]
+    end
+
+    idea --> start
+    g2 --> intake
+    g5 --> verify
+    clean --> done([✅ Story closed])
+
+    classDef human fill:#ffe0b2,stroke:#e65100,stroke-width:3px,color:#000
+    classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#000
+    classDef auto fill:#dcfce7,stroke:#15803d,color:#000
+    class g1,g2,intake,g4,g5 human
+    class start,refine,plan,be,fe,document,clean agent
+    class integrate,verify auto
 ```
 
-`start-feature` creates the story branch. `plan-feature` works on a story, and `refine-feature` produces it. `implement-feature` requires a plan whose status is agreed and merged into the story branch. After the final pull request is merged, its wrap-up phase runs `verify-release`, `document-feature` and `clean-feature` in that order. Each can also be invoked alone, and `verify-release` is useful before the final merge too.
+### Inside implement-feature: parallel lanes with their own gates
+
+The orchestrator writes no production code. Each lane has its own branch and git worktree. The orchestrator launches subagents in the background, and a lane that finishes a substep gets its gate and review without waiting for the other lane.
+
+```mermaid
+flowchart TB
+    orch["🤖 Orchestrator<br/>splits the plan into substeps"]
+
+    subgraph BE["Backend lane"]
+        direction TB
+        bi["🤖 Implementer<br/>one substep, one commit"] --> bg{"⚙️ Gate<br/>build · tests · style"}
+        bg -- red --> bi
+        bg -- green --> br{"🔍 Independent reviewer<br/>read-only"}
+        br -- "fail · max 2 fix rounds" --> bi
+        br -- "pass · next substep" --> bf["🔍 Full-branch review"]
+    end
+
+    subgraph FE["Frontend lane"]
+        direction TB
+        fi["🤖 Implementer<br/>one substep, one commit"] --> fg{"⚙️ Gate<br/>build · tests · style"}
+        fg -- red --> fi
+        fg -- green --> fr{"🔍 Independent reviewer<br/>read-only"}
+        fr -- "fail · max 2 fix rounds" --> fi
+        fr -- "pass · next substep" --> ff["🔍 Full-branch review"]
+    end
+
+    orch ==> bi
+    orch ==> fi
+    br -. "still failing or needs a decision" .-> you{{"🧑 You<br/>questions grouped in one round"}}
+    fr -. "still failing or needs a decision" .-> you
+    bf --> pr["Integration tests, then one PR per role"]
+    ff --> pr
+
+    classDef human fill:#ffe0b2,stroke:#e65100,stroke-width:3px,color:#000
+    classDef agent fill:#dbeafe,stroke:#1d4ed8,color:#000
+    classDef auto fill:#dcfce7,stroke:#15803d,color:#000
+    class you human
+    class orch,bi,fi agent
+    class bg,br,bf,fg,fr,ff auto
+```
+
+The reviewer receives the specification, the diff and the gate results, never the implementer's reasoning. Lanes run in parallel only when the contract can be written up front and their scopes do not overlap. Otherwise the run is sequential, backend first.
+
+### Example: "Manage recipes", from idea to production
+
+An illustrative walkthrough, not the log of a real run: story 34 of a meal-planning app with a backend and a frontend in one repository.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor You as 🧑 You
+    participant O as 🤖 Main agent
+    participant BE as 🤖 Backend agent
+    participant FE as 🤖 Frontend agent
+    participant R as 🔍 Reviewer agents
+
+    rect rgba(255, 167, 38, 0.18)
+        Note over You,O: DEFINE · human in the loop
+        You->>O: I want to create and edit recipes
+        O->>You: Business questions (can a recipe have no ingredients?)
+        You->>O: Answers, then merge the story PR (gate 1)
+        O->>You: Proposed plan with acceptance criteria
+        You->>O: Agree, then merge the plan PR (gate 2)
+        O->>You: Intake: API contract, DB migration, permissions
+        You->>O: Approved (gate 3)
+    end
+
+    Note over O,R: BUILD · autonomous
+    par Backend lane
+        O->>BE: Recipe model, migration and endpoints
+        BE-->>O: Commit
+        O->>O: Gate: build, tests, style ✅
+        O->>R: Spec + diff + gate results
+        R-->>O: pass
+    and Frontend lane (mocks the contract)
+        O->>FE: Recipe form
+        FE-->>O: Commit
+        O->>O: Gate: build, tests, style ✅
+        O->>R: Spec + diff + gate results
+        R-->>O: fail: double click saves two recipes
+        O->>FE: Fix only this finding
+        FE-->>O: Commit
+        O->>O: Gate ✅
+        O->>R: Review again
+        R-->>O: pass
+    end
+
+    rect rgba(255, 167, 38, 0.18)
+        Note over You,O: ESCALATION · the story does not say
+        O->>You: Are duplicate recipe names allowed? (recommends: no)
+        You->>O: Not allowed
+    end
+
+    O->>BE: Apply the rule (gate and review as above)
+    O->>O: Full-branch reviews, integration and E2E tests
+
+    rect rgba(255, 167, 38, 0.18)
+        Note over You,O: DELIVER · you are the only one who merges
+        O->>You: Backend PR and frontend PR
+        You->>O: Merged (gate 4)
+        O->>You: Final PR + what to configure before merging
+        You->>O: Merged (gate 5)
+    end
+
+    Note over You,O: CLOSE
+    O->>O: Verify the deployment with read-only requests
+    O->>You: Confirm tracker updates and risky cleanup
+    You->>O: Confirmed
+    O->>You: Story closed
+```
+
+### Gates and guardrails
+
+| Checkpoint | Who decides | What cannot happen without it |
+| --- | --- | --- |
+| Story PR | 🧑 You | Planning |
+| Plan PR | 🧑 You | Implementation |
+| Intake | 🧑 You | The autonomous run: contract, data model, permissions |
+| Build, tests, style | ⚙️ Automated | Code review of a substep |
+| Independent review | 🔍 Reviewer agent | Moving to the next substep |
+| Escalation | 🧑 You | New business rules, contract or data model changes, new production dependencies, deployment changes |
+| Role PRs and final PR | 🧑 You | Anything reaching the base branch (agents never merge) |
+| Tracker writes, risky cleanup | 🧑 You | Changes to work items, remote branches or data |
+
+`start-feature` creates the story branch, `refine-feature` produces the story and `plan-feature` agrees the plan on it. `implement-feature` requires that plan to be agreed and merged into the story branch. Its wrap-up phase runs `verify-release`, `document-feature` and `clean-feature` in that order. Each can also be invoked alone, and `verify-release` is useful before the final merge too.
 
 ## Branches
 
