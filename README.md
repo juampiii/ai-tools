@@ -11,6 +11,7 @@ Personal tools for AI-assisted development: a local HTTP gateway to Claude Code,
 | MCPs | Contains independently installed local MCP servers for AI clients. | [Integration index](MCPs/README.md) |
 | Azure DevOps MCP | Connects an MCP client to Azure DevOps projects, work items, and wikis. | [Installation and PAT configuration](MCPs/AzureDevOps/README.md) |
 | [agents](agents/README.md) | Claude Code subagent definitions that the skills launch. | [Agent index and installation](agents/README.md) |
+| [formats](formats/README.md) | Formats of the texts that the skills publish. | [Format index and use](formats/README.md) |
 | skills | Claude Code skills that take a feature from refinement to planning and implementation with reviewed pull requests. | [Skill index and workflow](skills/README.md) |
 
 ## Where to start
