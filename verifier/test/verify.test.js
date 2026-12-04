@@ -35,14 +35,15 @@ const done = (jobs, conclusion = 'success') => ({ status: 'completed', conclusio
 const green = done([job('test', 'success'), job('deploy', 'success')]);
 
 // Fake gh and application; time only moves when the verifier sleeps.
-async function cli(dir, { runs = [{ databaseId: 7, event: 'push', createdAt: '2026-12-04T10:00:00Z' }], views = [green], log = '', statuses = [401], args = [] } = {}) {
+async function cli(dir, { runs = [{ databaseId: 7, event: 'push', createdAt: '2026-12-04T10:00:00Z' }], views = [green], log = '', statuses = [401], args = [], later = [], failures = 0 } = {}) {
   const output = [];
   const commands = [];
   const requests = [];
   let time = 0;
   const gh = command => {
     commands.push(command.join(' '));
-    if (command[1] === 'list') return JSON.stringify(runs);
+    if (failures > 0) { failures -= 1; throw new Error('gh run list failed: no network'); }
+    if (command[1] === 'list') return JSON.stringify(command.includes('--commit') ? runs : later);
     if (command.includes('--log-failed')) return log;
     return JSON.stringify(views.length > 1 ? views.shift() : views[0]);
   };
@@ -110,8 +111,8 @@ test('adds the checks of the story and lists what is left to the user', async ()
   const dir = repository({ ...verify, checks: [] });
   write(dir, 'checks.json', { checks: [{ path: '/new', status: 200 }], manual: ['Open the app and sign in'] });
   const { output } = await cli(dir, { statuses: [200], args: ['--checks', 'checks.json'] });
-  assert.match(output, /OK {3}\/new -> 200\nYours to check:\n- Open the app and sign in\nResult: verified/);
-  const bare = await cli(repository({ workflow: 'testing.yml' }));
+  assert.match(output, /OK {3}\/new -> 200\nYours to check [^\n]*:\n\| Open the app and sign in\nResult: verified/);
+  const bare = await cli(repository({ workflow: 'testing.yml', job: 'deploy' }));
   assert.equal(bare.code, 6);
   assert.match(bare.output, /Result: deployed-unchecked/);
 });
@@ -147,4 +148,56 @@ test('needs a full commit', async () => {
   const output = [];
   assert.equal(await run(['--commit', 'abc'], { print: line => output.push(line) }), 1);
   assert.match(output[0], /Usage/);
+});
+
+test('needs the deployment job, so a skipped deployment never verifies', async () => {
+  await assert.rejects(cli(repository({ ...verify, job: undefined })), /verify\.job/);
+  const other = await cli(repository({ ...verify, job: 'release' }));
+  assert.equal(other.code, 4);
+  assert.match(other.output, /the run has no such job/);
+});
+
+test('takes the push run, never a scheduled or newer manual one', async () => {
+  const runs = [
+    { databaseId: 9, event: 'schedule', createdAt: '2026-12-04T12:00:00Z' },
+    { databaseId: 8, event: 'workflow_dispatch', createdAt: '2026-12-04T11:00:00Z' },
+    { databaseId: 7, event: 'push', createdAt: '2026-12-04T10:00:00Z' },
+  ];
+  const { commands } = await cli(repository(), { runs, args: ['--branch', 'develop'] });
+  assert.match(commands[0], /--workflow testing\.yml --branch develop/);
+  assert.ok(commands.some(c => c.startsWith('run view 7 ')));
+  assert.ok(!commands.some(c => /run view (8|9) /.test(c)));
+});
+
+test('tells cancelled and skipped runs apart from failures, and warns about newer ones', async () => {
+  const later = [{ databaseId: 10, event: 'push', createdAt: '2026-12-04T13:00:00Z', headSha: 'b'.repeat(40) }];
+  const cancelled = await cli(repository(), { views: [done([], 'cancelled')], later, args: ['--branch', 'develop'] });
+  assert.equal(cancelled.code, 7);
+  assert.match(cancelled.output, /A newer run exists, for commit bbbbbbb\. Do not rerun[\s\S]*Result: cancelled/);
+  assert.equal((await cli(repository(), { views: [done([], 'skipped')] })).code, 4);
+});
+
+test('keeps tabs and drops the time in the log of the named job', async () => {
+  const log = `test\tRun\t${String.fromCharCode(0xFEFF)}2026-12-04T10:00:00.1Z ERROR: relation missing\tdetail\nother\tRun\t2026-12-04T10:00:00.1Z noise`;
+  const red = done([job('test', 'failure'), job('other', 'failure')], 'failure');
+  const { output } = await cli(repository(), { views: [red], log });
+  assert.match(output, /\| ERROR: relation missing\tdetail\n/);
+  assert.doesNotMatch(output, /noise|2026-12-04T10/);
+});
+
+test('survives a network cut and gives up if it lasts', async () => {
+  assert.equal((await cli(repository(), { failures: 10 })).code, 0);
+  await assert.rejects(cli(repository(), { failures: 20 }), /no network/);
+});
+
+test('bounds the story file', async () => {
+  const dir = repository();
+  for (const [story, reason] of [
+    [{ checks: [{ path: '/x?delete=1', status: 200 }] }, /query/],
+    [{ checks: Array(21).fill({ path: '/x', status: 200 }) }, /at most 20 checks/],
+    [{ manual: Array(21).fill('a') }, /at most 20 manual/],
+  ]) {
+    write(dir, 'checks.json', story);
+    await assert.rejects(cli(dir, { args: ['--checks', 'checks.json'] }), reason);
+  }
 });
