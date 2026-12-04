@@ -8,8 +8,9 @@ story that produced it.
 ## Context needed
 
 - Required: the subject of the page and the facts about how it works today.
-- Optional: links to guides and decision records in the repository, the current text of
-  the page when it already exists.
+- Required when the page already exists: its current text. Otherwise, the statement that
+  the page does not exist.
+- Optional: links to guides and decision records in the repository.
 
 ## Sections
 

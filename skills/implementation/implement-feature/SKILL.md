@@ -230,10 +230,12 @@ Subagents report what they created in their final report; you record it.
 2. The `story-writer` agent writes the description in English with the `pull-request`
    format, as `formats/README.md`
    describes, at the root of the repository that holds this skill (resolve the real path
-   of the skill folder first). Give it the story document, the log and diff of the role branch, the
+   of the skill folder first). Give it the agreed plan (`README.md` of the story folder), the story
+   document, the log and diff of the role branch, the
    verification evidence with what was not verified, `decisions.md`, `operations.md` and
    the links to the pull requests of the other repositories. The description must keep
-   the decisions taken without the user and the items to do before merging.
+   the plan steps it covers, the decisions taken without the user, what was not verified
+   and the items to do before merging. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
 3. Do not edit the agreed plan. Record deviations in the table of `decisions.md`; it is
    the single place for them, and Phase 5 copies it into the closing of the plan.
 4. Report to the user in a few lines: pull request links, decisions taken for them,
@@ -244,7 +246,10 @@ Subagents report what they created in their final report; you record it.
    check that the story branch on the remote has the work. Do not run the tests again
    unless the merges brought conflicts or changes. Open one pull request per
    repository from the story branch into the base branch, with a description written the
-   same way, the links to the role pull requests and the items of `operations.md` that
+   same way from: the log and diff of the story branch against the base branch
+   (`git log <base>..origin/<story-branch>`, `git diff <base>...origin/<story-branch>`),
+   the plan, `decisions.md`, `operations.md`, the recorded verification with what was not
+   run again after the merges, and the links to the role pull requests and the items of `operations.md` that
    must be done before merging. Run `verify-release` in its before-merge mode and
    report what the user must do first. Tell the user to say when the final pull
    request is merged, so the wrap-up starts. Set the phase to `wrap-up`.

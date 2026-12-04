@@ -70,7 +70,9 @@ The `story-writer` agent writes the texts: comments with the `card-comment` form
 follow-up items with `new-card` and wiki pages with `wiki-page`, as `formats/README.md`
 describes, at the root of the repository that holds this skill (resolve the real path of
 the skill folder first). Short changes without prose, such as a state change or a link,
-need no writer.
+need no writer. Before a
+wiki page, read the current one and pass its text, or state that it does not exist; in
+the table, say what the update removes. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
 
 Prepare a table of every write you propose, with the exact text and the target: a
 comment on the story with the pull requests and limits, the state change, comments on
@@ -91,7 +93,8 @@ names operating documentation that belongs there, and only with the same confirm
 If the user allowed it at intake, or when you ask, commit the documentation on its own
 branch, push it and open a small pull request against the base branch of the repository, not the story
 branch, which is already merged. Its description is written by `story-writer` with the
-`pull-request` format. Do not merge it.
+`pull-request` format from the changed documents,
+the log and diff of the branch and the fact that only documents change and no tests were run. Do not merge it.
 If the files are already tracked on a branch with other work, use that branch.
 
 ## 6. Record

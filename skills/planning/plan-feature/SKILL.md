@@ -60,7 +60,8 @@ not require English output.
    on the plan branch. If the user allowed it, push it and open a pull request against
    the story branch. The `story-writer` agent writes its description with the
    `pull-request` format, as `formats/README.md` describes, at the root of the
-   repository that holds this skill (resolve the real path of the skill folder first).
+   repository that holds this skill (resolve the real path of the skill folder first). Give it the plan,
+   the log and diff of the branch and the fact that only documents change and no tests were run. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
    This pull request is the review of the plan: do not merge it.
    Implementation starts after the user merges it.
 
