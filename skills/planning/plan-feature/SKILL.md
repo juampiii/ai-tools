@@ -58,7 +58,10 @@ not require English output.
 6. Save the plan using the template and record the agreement date. Identify proposals
    that are not yet agreed as such. Leave the closing section pending. Commit the plan
    on the plan branch. If the user allowed it, push it and open a pull request against
-   the story branch. This pull request is the review of the plan: do not merge it.
+   the story branch. The `story-writer` agent writes its description with the
+   `pull-request` format, as `formats/README.md` describes, at the root of the
+   repository that holds this skill (resolve the real path of the skill folder first).
+   This pull request is the review of the plan: do not merge it.
    Implementation starts after the user merges it.
 
 Use two short paragraphs for the objective: problem and outcome; scope and expected
