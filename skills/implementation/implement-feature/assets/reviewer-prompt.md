@@ -1,9 +1,13 @@
 # Reviewer task
 
-Fill the placeholders and pass this text as the prompt of the `reviewer` agent. Never
+Fill the placeholders and pass this text as the prompt of the `story-reviewer` agent. Never
 include the implementer's report, reasoning or conversation. Pass only what is listed
 here. The rules and the report format are in the agent definition
-(`agents/reviewer.md`); do not repeat them here.
+(`agents/story-reviewer.md`); do not repeat them here.
+
+Give every file as an absolute path; the records are in the story worktree. For a
+full-branch review, the criteria are those of all the substeps of the repository and the
+range starts at the story branch.
 
 ---
 
@@ -11,6 +15,7 @@ here. The rules and the report format are in the agent definition
 
 - Repository: `{repo.id}` (role: `{repo.role}`), worktree at `{worktree_path}`
 - Commit range: `{base_sha}..{head_sha}`
+- Diff file: `{diff_path}`
 - Review scope: `{substep | full branch}`
 
 ## Specification

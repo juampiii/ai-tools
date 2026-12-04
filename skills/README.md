@@ -266,13 +266,13 @@ Agrees on a readable implementation plan through conversation, helps you follow 
 
 ## implement-feature
 
-Implements an agreed story across repositories. The orchestrator splits the plan into substeps and runs each one through an implementer subagent and an independent reviewer subagent. It asks you only for decisions it cannot make safely. Both subagents are defined in [agents](../agents/README.md).
+Implements an agreed story across repositories. The orchestrator splits the plan into substeps and runs each one through an implementer subagent and an independent reviewer subagent. It asks you only for decisions it cannot make safely. Its subagents are defined in [agents](../agents/README.md).
 
 - **Use it when** a story has an agreed plan and touches one or more repositories (backend, frontend, or infrastructure as code).
 - **How it works:** intake (once, including a preflight of tools and outside data and the list of operational requirements), autonomous execution with a gate and review per substep, integration tests if you allow them, then one pull request per repository. It never merges. When you say the pull requests are merged, a wrap-up phase verifies the release, documents the story and cleans up what the run created, using the `verify-release`, `document-feature` and `clean-feature` skills.
 - **Output:** `docs/stories/<identifier>/implementation/` with `state.json` (including the inventory of resources created), `decisions.md`, `operations.md`, and, when needed, `contract.md` and `pr-<repo>.md`.
 - **Measuring a run:** `node implementation/implement-feature/scripts/measure-run.js <main-transcript.jsonl>` prints active time, tool calls and tokens per session and subagent, to compare runs.
-- **Requirements:** Git, `gh` for GitHub or `az` for Azure DevOps, and a client that supports subagents.
+- **Requirements:** Git, `gh` for GitHub or `az` for Azure DevOps, a client that supports subagents, and the [agent definitions](../agents/README.md) of this repository.
 - **Scope:** bugs, shared libraries, and test repositories are out of scope for now.
 
 The [escalation policy](implementation/implement-feature/references/escalation-policy.md), [roles](implementation/implement-feature/references/roles.md), and [story manifest](implementation/implement-feature/references/story-manifest.md) explain the rules in more detail.
@@ -303,7 +303,7 @@ Removes what the run created: containers, volumes, images, worktrees, branches, 
 
 ## Installation
 
-The skills are in `planning/`, `implementation/` and `closing/`. Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Then invoke the skill by name, such as `/refine-feature`.
+The skills are in `planning/`, `implementation/` and `closing/`. Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Link `implement-feature` rather than copy it, because it reads the definitions in `agents/` at the root of this repository, and [install the agents](../agents/README.md#installation). Then invoke a skill by name, such as `/refine-feature`.
 
 ## Conventions
 
