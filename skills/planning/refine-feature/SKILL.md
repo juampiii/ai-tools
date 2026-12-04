@@ -230,6 +230,10 @@ As a <role>, I want <capability>, so that <benefit>.
   following the repository's commit rules. If the user allowed it, push the branch and
   open a pull request against the story branch (`gh pr create --base <story-branch>`
   for GitHub, `az repos pr create --target-branch <story-branch>` for Azure DevOps).
+  The `story-writer` agent writes its description with the `pull-request` format, as
+  `formats/README.md` describes, at the root of the repository that holds this skill
+  (resolve the real path of the skill folder first). Give it the story document,
+  the log and diff of the branch and the fact that only documents change and no tests were run. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
   This pull request is the review of the story: do not merge it. Planning starts after
   the user merges it. If you cannot open it, give the branch name and say why.
 - **What to show.** During the rounds, the summary, the questions and the document

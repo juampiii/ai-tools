@@ -227,10 +227,16 @@ Subagents report what they created in their final report; you record it.
    if the user allowed it. Use `gh` for GitHub. For Azure DevOps use `az repos pr create` if available.
    If you cannot open it, write the description to `implementation/pr-<repo>.md` and
    tell the user.
-2. The description is in English and contains: what changed and why, the plan steps it
-   covers, the decisions taken without the user (from `decisions.md`), verification
-   evidence with what was not verified, the items of `operations.md` that must be done
-   before merging, and links to the pull requests of the other repositories.
+2. The `story-writer` agent writes the description in English with the `pull-request`
+   format, as `formats/README.md`
+   describes, at the root of the repository that holds this skill (resolve the real path
+   of the skill folder first). Give it the agreed plan (`README.md` of the story folder), the story
+   document, the log and diff of the role branch, the
+   verification evidence with what was not verified, `decisions.md`, `operations.md` and
+   the links to the pull requests of the other repositories. The description must keep
+   the plan steps it covers, the decisions taken without the user that a reviewer could
+   want to change (and where the rest are recorded), what was not verified
+   and the items to do before merging. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
 3. Do not edit the agreed plan. Record deviations in the table of `decisions.md`; it is
    the single place for them, and Phase 5 copies it into the closing of the plan.
 4. Report to the user in a few lines: pull request links, decisions taken for them,
@@ -240,9 +246,13 @@ Subagents report what they created in their final report; you record it.
 5. **Final pull request.** When the user says the role pull requests are merged,
    check that the story branch on the remote has the work. Do not run the tests again
    unless the merges brought conflicts or changes. Open one pull request per
-   repository from the story branch into the base branch, with the same description
-   rules, the links to the role pull requests and the items of `operations.md` that
-   must be done before merging. Run `verify-release` in its before-merge mode and
+   repository from the story branch into the base branch, with a description written the
+   same way. Its context, after `git fetch origin`: the log and diff of the story branch
+   against the base branch (`git log origin/<base>..origin/<story-branch>`,
+   `git diff origin/<base>...origin/<story-branch>`), the plan, `decisions.md`, the items
+   of `operations.md` that must be done before merging, the recorded verification with
+   what was not run again after the merges, and the links to the role pull requests and
+   to the pull requests of the other repositories. Run `verify-release` in its before-merge mode and
    report what the user must do first. Tell the user to say when the final pull
    request is merged, so the wrap-up starts. Set the phase to `wrap-up`.
 
