@@ -56,3 +56,7 @@ htmlcov/
 **/node_modules/
 /MCPs/**/.runtime/
 /MCPs/**/.secrets/
+
+## ---------- Project connector (private settings) ----------
+.workflow/project.json
+.workflow/published.json

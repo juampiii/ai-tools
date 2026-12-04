@@ -17,6 +17,9 @@ English.
 
 ## Steps
 
+Read the work item with the project connector when it is configured, as
+`connector/README.md` at the root of the repository that holds this skill describes.
+
 1. **Identify the work item.** Get the identifier from the request or the link (Azure
    DevOps work item ID, GitHub issue number). Without one, ask for it. Only when the
    user confirms that there is no work item yet, use a short slug instead and say it

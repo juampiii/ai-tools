@@ -1,6 +1,6 @@
 ---
 name: refine-feature
-description: Refine a feature idea or a work item that has little more than a title ("I want to be able to create a recipe...", "refine PBI 35") into a user story that is ready for development, by gathering context from the tracker (parent epic, wiki, project) and asking business questions. Resumes an existing story document, saves the refinement under the work item number and delivers Markdown to paste into the work item manually. Does not design or implement the technical solution. Use when the user wants to define, refine or create a feature, user story, PBI or ticket. The user may write in Spanish.
+description: Refine a feature idea or a work item that has little more than a title ("I want to be able to create a recipe...", "refine PBI 35") into a user story that is ready for development, by gathering context from the tracker (parent epic, wiki, project) and asking business questions. Resumes an existing story document, saves the refinement under the work item number and delivers Markdown that it can publish to the work item after confirmation, or that the user pastes. Does not design or implement the technical solution. Use when the user wants to define, refine or create a feature, user story, PBI or ticket. The user may write in Spanish.
 ---
 
 # Refine a feature into a user story
@@ -28,7 +28,10 @@ save a translation as a new file instead of replacing the original (see Where to
   informs the questions and the proposals; it is never a confirmed rule until the
   user confirms it. You can locate `docs/stories/`, list its folders and read the
   selected document.
-- Tracker access is read-only. Never create or edit work items, comments, wiki pages
+- Read the tracker and the wiki with the project connector, as `connector/README.md` at the root of the repository that holds this skill
+  describes, before other tools. The only tracker write of this skill is the story
+  description, offered on delivery.
+- Otherwise tracker access is read-only. Never create or edit work items, comments, wiki pages
   or other content; publishing is manual.
 - Nothing technical: no endpoints, entities, database, architecture or estimates.
   That belongs to the technical planning.
@@ -234,8 +237,14 @@ As a <role>, I want <capability>, so that <benefit>.
   `formats/README.md` describes, at the root of the repository that holds this skill
   (resolve the real path of the skill folder first). Give it the story document,
   the log and diff of the branch and the fact that only documents change and no tests were run. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
+  Open it with the connector when configured.
   This pull request is the review of the story: do not merge it. Planning starts after
   the user merges it. If you cannot open it, give the branch name and say why.
+- **Publish the description.** When the story is ready and the connector has a tracker,
+  offer to set the work item description from the story file (`update-description`,
+  with `bodyFile`). Run `prepare`, show its whole output, including the item it will
+  overwrite, and publish only after the user agrees. Without a yes, or without the
+  connector, the user pastes it.
 - **What to show.** During the rounds, the summary, the questions and the document
   location are enough. In the final delivery or when pausing, give the path and
   status and show the full document in a single `markdown` code block, ready to copy.
