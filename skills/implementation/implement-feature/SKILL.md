@@ -138,16 +138,21 @@ secrets), never their values into git or into the story folder. If the bootstrap
 fix it or ask the user before starting the substep. Record the worktree in the
 inventory.
 
+The `implementer` and `reviewer` agents are defined in `agents/` at the root of the
+repository that holds this skill. If the client does not offer them, launch a
+general-purpose subagent, put the body of the definition before the task, and tell the
+user once that the agents are not installed.
+
 For each repository, repeat for every substep:
 
-1. **Implement.** Launch an implementer subagent with the
-   [implementer prompt](assets/implementer-prompt.md). It works only in that
+1. **Implement.** Launch the `implementer` agent with the
+   [implementer task](assets/implementer-prompt.md). It works only in that
    repository's worktree and ends with a commit.
 2. **Gate.** Run build, unit tests and the style check of the repository. If the gate
    fails because of the substep, send the failure back to the implementer. Do not
    start the review on a red gate.
-3. **Review.** Launch a reviewer subagent with the
-   [reviewer prompt](assets/reviewer-prompt.md). It receives the specification, the
+3. **Review.** Launch the `reviewer` agent with the
+   [reviewer task](assets/reviewer-prompt.md). It receives the specification, the
    diff of the substep commit and the gate results. It never receives the
    implementer's reasoning or conversation. It is read-only.
 4. **Verdict.** On `pass`, record it and go to the next substep. On `fail`, send the
