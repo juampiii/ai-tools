@@ -21,8 +21,11 @@ English.
    DevOps work item ID, GitHub issue number). Without one, ask for it. Only when the
    user confirms that there is no work item yet, use a short slug instead and say it
    must be renamed later. Never invent a number.
-2. **Read it.** Fetch the title and the type, read-only: the Azure DevOps MCP tools for
-   Azure DevOps, `gh issue view` for GitHub. If the tools fail, say so and ask the user
+2. **Read it.** Fetch the title and the type, read-only, with the project connector, as
+   `connector/README.md` at the root of the repository that holds this skill describes.
+   If that file cannot be read, use the other tools.
+   When it is not configured, use the Azure DevOps MCP tools for Azure DevOps and
+   `gh issue view` for GitHub. If the tools fail, say so and ask the user
    for the title.
 3. **Repository and base.** Work in the repository the user names, or the current
    one. Read the base branch (`develop`, `main`...) from `AGENTS.md`, `CLAUDE.md` or the
