@@ -13,6 +13,7 @@ Personal tools for AI-assisted development: a local HTTP gateway to Claude Code,
 | [agents](agents/README.md) | Claude Code subagent definitions that the skills launch. | [Agent index and installation](agents/README.md) |
 | [formats](formats/README.md) | Formats of the texts that the skills publish. | [Format index and use](formats/README.md) |
 | [connector](connector/README.md) | Script that reads and publishes to the tracker, wiki and code platform of each project. | [Setup and commands](connector/README.md) |
+| [verifier](verifier/README.md) | Script that waits for a deployment after a merge and checks the application. | [Setup and results](verifier/README.md) |
 | skills | Claude Code skills that take a feature from refinement to planning and implementation with reviewed pull requests. | [Skill index and workflow](skills/README.md) |
 
 ## Where to start
