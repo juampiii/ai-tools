@@ -138,24 +138,43 @@ secrets), never their values into git or into the story folder. If the bootstrap
 fix it or ask the user before starting the substep. Record the worktree in the
 inventory.
 
+The `story-implementer` and `story-reviewer` agents are defined in `agents/` at the
+root of the repository that holds this skill. This skill folder is usually a link, so
+resolve its real path first (`realpath`, or `(Get-Item <folder>).Target`); the
+definitions are `<real path>/../../../agents/<name>.md`. If the client does not offer an
+agent, read its definition, launch a general-purpose subagent with the body of the
+definition before the task, and tell the user once that the agents are not installed and
+that the reviewer is then read-only only by instruction. If you can neither launch the
+agent nor read its definition, stop and tell the user. Never launch a subagent with the
+task alone: it carries no rules.
+
 For each repository, repeat for every substep:
 
-1. **Implement.** Launch an implementer subagent with the
-   [implementer prompt](assets/implementer-prompt.md). It works only in that
-   repository's worktree and ends with a commit.
+1. **Implement.** Launch the `story-implementer` agent with the
+   [implementer task](assets/implementer-prompt.md). It works only in that
+   repository's worktree and ends with a commit. Record its `operations` in
+   `operations.md` at once. On `needs_decision`, apply the escalation policy. On
+   `blocked` or a non-empty `not_done`, solve the cause or tell the user; the substep is
+   not done. When you launch it again, pass the uncommitted changes of the substep as
+   pending.
 2. **Gate.** Run build, unit tests and the style check of the repository. If the gate
    fails because of the substep, send the failure back to the implementer. Do not
    start the review on a red gate.
-3. **Review.** Launch a reviewer subagent with the
-   [reviewer prompt](assets/reviewer-prompt.md). It receives the specification, the
-   diff of the substep commit and the gate results. It never receives the
-   implementer's reasoning or conversation. It is read-only.
+3. **Review.** The reviewer cannot run commands. Write
+   `git log --oneline <base>..<head>` and `git diff <base>..<head>` of the worktree to a
+   file in a temporary folder outside it, and add that folder to the inventory. `<base>`
+   is the commit before the first implementer run of the substep, so fix commits are
+   included; record it as `base_sha` of the substep in `state.json`. Launch the `story-reviewer` agent with the
+   [reviewer task](assets/reviewer-prompt.md). It receives the specification, that file
+   and the gate results. It never receives the implementer's reasoning or conversation.
 4. **Verdict.** On `pass`, record it and go to the next substep. On `fail`, send the
    blocker and major findings to the implementer. Allow at most two fix rounds. If
    the substep is still failing, escalate to the user with the last report.
    Minor findings are logged and do not block.
-5. **Needs decision.** If a subagent returns `needs_decision`, apply the escalation
-   policy. Decide and log, or queue the question.
+5. **Decisions.** On a reviewer `needs_decision`, apply the escalation policy: decide
+   and log, or queue the question. Record the implementer's `decisions` in
+   `decisions.md` only after the substep passes, so its reasoning does not reach the
+   reviewer and does not count as already decided.
 
 Subagents cannot launch other subagents, so you run the loop. In `parallel` mode,
 launch the implementers of different repositories in the same message and in the
@@ -164,9 +183,10 @@ for the other. In `sequential` mode, finish the backend repository before openin
 frontend repository, and use the real backend contract.
 
 When a repository has no substeps left, run one full-branch review against the whole
-specification of that repository. The review also checks `operations.md` against the
+specification of that repository. Run the gate on the head of the branch first, and
+build the diff file with `git diff <story-branch>...<head>` (three dots). The review also checks `operations.md` against the
 diff: every setting, file or check that the code needs must be listed. Fix blockers
-the same way.
+and majors the same way.
 
 If the user allowed integration tests, run the ones that the substeps touched as soon
 as a substep changes the request pipeline, authentication, persistence or migrations.
