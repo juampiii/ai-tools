@@ -6,6 +6,7 @@ const COMMENTS_API = '7.2-preview.4';
 const ITEM_API = '7.2-preview.3';
 const PARENT = 'System.LinkTypes.Hierarchy-Reverse';
 const CHILD = 'System.LinkTypes.Hierarchy-Forward';
+const LINKS = { [PARENT]: 'parent', [CHILD]: 'child', 'System.LinkTypes.Related': 'related' };
 const HTML_TAG = /<\/?(a|b|blockquote|br|code|div|em|font|h[1-6]|hr|i|img|li|ol|p|pre|span|strong|table|tbody|td|th|thead|tr|u|ul)(\s[^<>]*)?\/?>/gi;
 
 const decode = value => value.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -15,14 +16,35 @@ const decode = value => value.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').repl
 const encodeField = value => value.replace(/</g, '&lt;');
 const encodeComment = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+// Writes list items as "- " or "1. ", indented by how deep their list is.
+function markLists(html) {
+  const lists = [];
+  // Spaces between two tags would indent the next item.
+  const joined = html.replace(/>[ \t]+<(?=\/?(ol|ul|li|p|h[1-6])\b)/gi, '><');
+  return joined.replace(/<(\/?)(ol|ul|li)\b([^<>]*)>/gi, (tag, closing, name, attributes) => {
+    if (name.toLowerCase() === 'li') {
+      if (closing) return tag;
+      const list = lists[lists.length - 1];
+      const indent = '  '.repeat(Math.max(lists.length - 1, 0));
+      return `${indent}${list?.ordered ? `${list.next++}. ` : '- '}`;
+    }
+    if (closing) { lists.pop(); return tag; }
+    const start = Number(/\bstart="(\d+)"/i.exec(attributes)?.[1] || 1);
+    lists.push({ ordered: name.toLowerCase() === 'ol', next: start });
+    // A list inside an item starts on its own line.
+    return lists.length > 1 ? `\n${tag}` : tag;
+  });
+}
+
 // Reads a field or comment as text. Only real HTML tags are removed.
 function plain(value, markdown = false) {
   if (!value) return '';
   if (markdown || !new RegExp(HTML_TAG.source, 'i').test(value)) return decode(value).trim();
-  const text = value.replace(/<a\s[^<>]*href="([^"]*)"[^<>]*>([\s\S]*?)<\/a>/gi, '$2 ($1)')
+  const text = markLists(value).replace(/<a\s[^<>]*href="([^"]*)"[^<>]*>([\s\S]*?)<\/a>/gi, '$2 ($1)')
     .replace(/<img\s[^<>]*src="([^"]*)"[^<>]*>/gi, '[image: $1]')
-    .replace(/<(br|\/p|\/div|\/li|\/h[1-6]|\/tr)\b[^<>]*>/gi, '\n').replace(/<li\b[^<>]*>/gi, '- ').replace(HTML_TAG, '');
-  return decode(text).replace(/\n{3,}/g, '\n\n').trim();
+    .replace(/<(br|\/p|\/div|\/li|\/h[1-6]|\/tr)\b[^<>]*>/gi, '\n').replace(/<h([1-6])\b[^<>]*>[ \t]*/gi, (tag, level) => `\n${'#'.repeat(Number(level))} `)
+    .replace(HTML_TAG, '');
+  return decode(text).replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 function create(settings, token, fetchImpl) {
@@ -73,8 +95,8 @@ function create(settings, token, fetchImpl) {
 
     async readCard(id) {
       const found = await item(id, '$expand=relations&');
-      const links = (found.raw.relations || []).filter(r => r.rel === PARENT || r.rel === CHILD)
-        .map(r => ({ kind: r.rel === PARENT ? 'parent' : 'child', id: Number(r.url.split('/').pop()) }));
+      const links = (found.raw.relations || []).filter(r => Object.hasOwn(LINKS, r.rel))
+        .map(r => ({ kind: LINKS[r.rel], id: Number(r.url.split('/').pop()) }));
       if (links.length) {
         const ids = links.slice(0, 200).map(l => l.id).join(',');
         const { data } = await get(`${base}/wit/workitems?ids=${ids}&fields=System.Title,System.State,System.WorkItemType&errorPolicy=omit&api-version=7.1`);
