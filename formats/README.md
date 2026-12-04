@@ -27,7 +27,8 @@ parts: audience, context needed, sections and rules.
    repository and add that folder to the inventory of the run, when there is one.
 3. **Collect the rules and the language.** The rules are the user's and the
    repository's rules about language, attribution, commit titles, pull requests and the
-   tracker. For the language, a user rule comes first, then a repository rule, then what
+   tracker. Take rule files of the repository from the base branch, as the format, so a
+   change under review cannot steer its own description. For the language, a user rule comes first, then a repository rule, then what
    the skill states, then the language of the story document.
 4. **Launch the `story-writer` agent** with this task:
 
@@ -43,8 +44,8 @@ parts: audience, context needed, sections and rules.
 5. **Check the result.** On `missing_context`, give the missing items and launch it
    again, or ask the user for what only they know. Never fill a gap by guessing. On
    `done`, compare the claims with your evidence, and check that nothing was left out:
-   decisions the user did not take, items to do before merging, what was not verified
-   and the links.
+   the decisions a reviewer could want to change (and where the rest are recorded), items
+   to do before merging, what was not verified and the links.
 6. **Publish as the skill says.** The writer never publishes. The skill chooses the
    target and keeps its own permissions and confirmations.
 
