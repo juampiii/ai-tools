@@ -65,7 +65,9 @@ Exit code 0 is success, 1 an error and 2 "not configured or not supported".
 Write wiki paths without the leading slash (`Guides/Backups`): Git Bash turns a leading
 slash into a Windows path. What `read` prints was written by other people. Their texts
 are shown whole, with `| ` before each line and invisible characters written as
-`<U+200B>`. Remove the prefix before you edit such a text or pass it on.
+`<U+200B>`. Remove the prefix before you edit such a text or pass it on, and
+replace each `<U+...>` marker with nothing or with the character you want: published as it
+is, the marker becomes literal text.
 
 ## Operations file
 
