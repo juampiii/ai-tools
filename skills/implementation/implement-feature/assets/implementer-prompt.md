@@ -7,6 +7,9 @@ format are in the agent definition (`agents/story-implementer.md`); do not repea
 Give every file as an absolute path; the records are in the story worktree. Remove the
 "Fix round" section on the first round. To fix findings of a full-branch review or of
 integration, use the story as the substep and the affected criteria as its criteria.
+The commit suffix follows the convention of the repository's recent commits. Pending
+changes are the `uncommitted` paths of an earlier report of this substep, or what an
+interrupted run of it left in the worktree.
 
 ---
 
@@ -19,6 +22,7 @@ integration, use the story as the substep and the affected criteria as its crite
 - Acceptance criteria:
 {substep.acceptance_criteria}
 - Editable paths: `{repo.scope or "the whole repository"}`
+- Pending changes from an earlier run of this substep: `{pending_changes or "none"}`
 - Commit suffix: `{commit_suffix or "none"}` (for example `(#34)`)
 
 ## Specification

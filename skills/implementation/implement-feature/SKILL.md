@@ -152,7 +152,11 @@ For each repository, repeat for every substep:
 
 1. **Implement.** Launch the `story-implementer` agent with the
    [implementer task](assets/implementer-prompt.md). It works only in that
-   repository's worktree and ends with a commit.
+   repository's worktree and ends with a commit. Record its `operations` in
+   `operations.md` at once. On `needs_decision`, apply the escalation policy. On
+   `blocked` or a non-empty `not_done`, solve the cause or tell the user; the substep is
+   not done. When you launch it again, pass the uncommitted changes of the substep as
+   pending.
 2. **Gate.** Run build, unit tests and the style check of the repository. If the gate
    fails because of the substep, send the failure back to the implementer. Do not
    start the review on a red gate.
@@ -160,17 +164,17 @@ For each repository, repeat for every substep:
    `git log --oneline <base>..<head>` and `git diff <base>..<head>` of the worktree to a
    file in a temporary folder outside it, and add that folder to the inventory. `<base>`
    is the commit before the first implementer run of the substep, so fix commits are
-   included. Launch the `story-reviewer` agent with the
+   included; record it as `base_sha` of the substep in `state.json`. Launch the `story-reviewer` agent with the
    [reviewer task](assets/reviewer-prompt.md). It receives the specification, that file
    and the gate results. It never receives the implementer's reasoning or conversation.
 4. **Verdict.** On `pass`, record it and go to the next substep. On `fail`, send the
    blocker and major findings to the implementer. Allow at most two fix rounds. If
    the substep is still failing, escalate to the user with the last report.
    Minor findings are logged and do not block.
-5. **Reports.** After each report, record its `decisions` in `decisions.md` and its
-   `operations` in `operations.md`. On `needs_decision`, apply the escalation policy:
-   decide and log, or queue the question. On `blocked` or a non-empty `not_done`, solve
-   the cause or tell the user; do not treat the substep as done.
+5. **Decisions.** On a reviewer `needs_decision`, apply the escalation policy: decide
+   and log, or queue the question. Record the implementer's `decisions` in
+   `decisions.md` only after the substep passes, so its reasoning does not reach the
+   reviewer and does not count as already decided.
 
 Subagents cannot launch other subagents, so you run the loop. In `parallel` mode,
 launch the implementers of different repositories in the same message and in the
@@ -179,7 +183,8 @@ for the other. In `sequential` mode, finish the backend repository before openin
 frontend repository, and use the real backend contract.
 
 When a repository has no substeps left, run one full-branch review against the whole
-specification of that repository. The review also checks `operations.md` against the
+specification of that repository. Run the gate on the head of the branch first, and
+build the diff file with `git diff <story-branch>...<head>` (three dots). The review also checks `operations.md` against the
 diff: every setting, file or check that the code needs must be listed. Fix blockers
 and majors the same way.
 

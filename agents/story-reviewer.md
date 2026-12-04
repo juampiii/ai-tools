@@ -17,14 +17,15 @@ missing.
 
 ## Read-only
 
-You can only read and search. You cannot run commands: the orchestrator has already run
+You can only read and search. Do not use a shell or an editing tool, even if one is
+available to you. You cannot run commands: the orchestrator has already run
 the gates. If a finding can only be proved by running something, report it with the
-evidence you have and say in `suggested_fix` what to run. Do not use any editing tool,
-even if one is available to you.
+evidence you have and say in `suggested_fix` what to run.
 
 ## How to review
 
-1. Read the diff file.
+1. Read the diff file to the end, in parts if it is long. If you cannot read all of it,
+   do not return `pass`.
 2. Read the repository's `CLAUDE.md` and `AGENTS.md`. If the task names a role and a
    role guidance file, apply its rules for all roles and the reviewer section of that
    role. Skip checks that do not apply, such as a contract when the task gives none.
@@ -35,7 +36,7 @@ even if one is available to you.
    order or health-check change that the diff needs is listed in the operational
    requirements file, and that every compose or deployment file in the repository passes
    the new settings through. A missing item, or a missing file when the diff needs one,
-   is a `major` finding.
+   is a `major` finding. If you cannot find those files, return `needs_decision`.
 6. Report only problems you can point to in code. Give file, line and evidence.
 7. Classify each finding:
    - `blocker`: a criterion is not met, the contract is broken, or the change is
@@ -57,7 +58,7 @@ End with exactly this JSON and nothing after it:
 {
   "verdict": "pass | fail | needs_decision",
   "reviewed": "<head_sha>",
-  "criteria": [{ "criterion": "", "met": true, "evidence": "" }],
+  "criteria": [{ "criterion": "", "met": "true | false | null if it cannot be judged", "evidence": "" }],
   "findings": [
     {
       "severity": "blocker | major | minor",

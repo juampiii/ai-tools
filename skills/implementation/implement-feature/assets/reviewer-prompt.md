@@ -7,7 +7,7 @@ here. The rules and the report format are in the agent definition
 
 Give every file as an absolute path; the records are in the story worktree. For a
 full-branch review, the criteria are those of all the substeps of the repository and the
-range starts at the story branch.
+range starts where the branch left the story branch.
 
 ---
 
