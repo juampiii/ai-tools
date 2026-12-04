@@ -327,3 +327,25 @@ test('a wrong value in the operations file is an error, not "not configured"', a
   write(dir, 'ops.json', ops({ id: 'n', action: 'create-item', target: {}, title: 'T', body: 'B' }));
   await assert.rejects(prepare(dir), error => /needs target\.type/.test(error.message) && !(error instanceof NotConfigured));
 });
+
+test('keeps headings, numbering and nesting, and shows related items', async () => {
+  const html = '<h2>Plan </h2><ol><li>one</li> <li>two<ul><li>inner</li></ul></li></ol><ul>\n<li>loose</li></ul><ol start="4"><li>four</li></ol>';
+  const api = server({
+    'GET /wit/workitems/49?': {
+      body: {
+        id: 49, rev: 1, fields: { 'System.Title': 'T', 'System.State': 'New', 'System.WorkItemType': 'User Story', 'System.Description': html },
+        relations: [
+          { rel: 'System.LinkTypes.Related', url: 'https://dev.azure.com/org/_apis/wit/workItems/50' },
+          { rel: 'ArtifactLink', url: 'vstfs:///GitHub/PullRequest/1' },
+        ],
+      },
+    },
+    'GET ids=50': { body: { value: [{ id: 50, fields: { 'System.Title': 'Follow-up', 'System.State': 'New', 'System.WorkItemType': 'Task' } }] } },
+    'GET /comments': { body: { comments: [] } },
+  });
+  const { output } = await cli(repository(), ['read', 'card', '49'], api);
+  const lines = output.split('\n').filter(line => line.startsWith('| ') && line.trim() !== '|').map(line => line.slice(2));
+  assert.deepEqual(lines, ['## Plan', '1. one', '2. two', '  - inner', '- loose', '4. four']);
+  assert.match(output, /- related 50 Task \[New\] Follow-up/);
+  assert.doesNotMatch(output, /ArtifactLink|PullRequest/);
+});
