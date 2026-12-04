@@ -19,6 +19,7 @@ const POLL_SECONDS = 20;
 const ATTEMPTS = 5;
 const RETRY_SECONDS = 10;
 const GH_ATTEMPTS = 15; // with POLL_SECONDS, about five minutes without network
+const FIRST_ATTEMPTS = 3; // a wrong name or no access shows up in the first call
 const MAX_CHECKS = 20;
 const MAX_MANUAL = 20;
 const LOG_LINES = 30;
@@ -95,26 +96,26 @@ function runGh(args) {
 }
 
 // A short network problem must not end a long wait.
-async function patient(action, sleep) {
+async function patient(action, sleep, attempts = GH_ATTEMPTS) {
   for (let attempt = 1; ; attempt += 1) {
     try { return action(); } catch (error) {
-      if (attempt >= GH_ATTEMPTS) throw error;
+      if (attempt >= attempts) throw error;
       await sleep(POLL_SECONDS);
     }
   }
 }
 
-async function listRuns({ gh, sleep }, slug, filters) {
+async function listRuns({ gh, sleep }, slug, filters, attempts) {
   const runs = await patient(() => JSON.parse(gh(['run', 'list', '--repo', slug, ...filters,
-    '--limit', '20', '--json', 'databaseId,event,createdAt,headSha'])), sleep);
+    '--limit', '20', '--json', 'databaseId,event,createdAt,headSha'])), sleep, attempts);
   return runs.filter(run => EVENTS.includes(run.event));
 }
 
 async function findRun(io, slug, sha, settings, deadline) {
   const until = Math.min(deadline, io.now() + FIND_SECONDS * 1000);
   const filters = ['--commit', sha, '--workflow', settings.workflow, ...(settings.branch ? ['--branch', settings.branch] : [])];
-  for (;;) {
-    const found = (await listRuns(io, slug, filters))
+  for (let first = true; ; first = false) {
+    const found = (await listRuns(io, slug, filters, first ? FIRST_ATTEMPTS : GH_ATTEMPTS))
       .sort((a, b) => EVENTS.indexOf(a.event) - EVENTS.indexOf(b.event) || b.createdAt.localeCompare(a.createdAt));
     if (found.length) return found[0];
     if (io.now() >= until) return null;
@@ -125,8 +126,21 @@ async function findRun(io, slug, sha, settings, deadline) {
 // A later run means the application may no longer be this commit.
 async function newerRun(io, slug, sha, settings, chosen) {
   if (!settings.branch) return null;
-  const runs = await listRuns(io, slug, ['--workflow', settings.workflow, '--branch', settings.branch]);
-  return runs.find(run => run.headSha !== sha && run.createdAt > chosen.createdAt) || null;
+  // Only a warning: failing to get it must not lose the result.
+  try {
+    const runs = await listRuns(io, slug, ['--workflow', settings.workflow, '--branch', settings.branch], FIRST_ATTEMPTS);
+    return runs.find(run => run.headSha !== sha && run.createdAt > chosen.createdAt) || null;
+  } catch (error) {
+    return { error: error.message };
+  }
+}
+
+// A cancelled job that had already started can leave the target half deployed.
+function interrupted(run) {
+  return run.jobs.filter(j => j.conclusion === 'cancelled' && j.steps?.some(s => s.conclusion === 'success')).map(j => {
+    const step = j.steps.find(s => s.conclusion === 'cancelled');
+    return `Interrupted job: ${oneLine(j.name)}${step ? `, step: ${oneLine(step.name)}` : ''}. It had started.`;
+  });
 }
 
 async function waitForRun({ gh, sleep, now }, slug, id, deadline) {
@@ -187,13 +201,15 @@ async function deployment(io, slug, sha, settings) {
   const run = await waitForRun(io, slug, chosen.databaseId, deadline);
   const notes = [`Run: ${oneLine(run.url)} (attempt ${run.attempt})`];
   const newer = await newerRun(io, slug, sha, settings, chosen);
-  if (newer) {
+  if (newer?.error) {
+    notes.push(`Could not check for newer runs: ${newer.error}`);
+  } else if (newer) {
     notes.push(`A newer run exists, for commit ${oneLine(newer.headSha).slice(0, 7)}. Do not rerun this one; the application may already be that commit.`);
   }
   const end = (result, ...more) => ({ result, notes: [...notes, ...more] });
   if (run.status !== 'completed') return end('timed-out', `Still "${oneLine(run.status)}" after ${settings.timeoutMinutes} minutes.`);
   if (run.conclusion === 'skipped') return end('not-deployed', 'The whole run was skipped.');
-  if (run.conclusion === 'cancelled') return end('cancelled', 'The run was cancelled, often because a newer one replaced it.');
+  if (run.conclusion === 'cancelled') return end('cancelled', 'The run was cancelled.', ...interrupted(run));
   if (run.conclusion !== 'success') return end('failed', ...failure(io, slug, chosen.databaseId, run));
   // A successful run can have skipped the deployment itself.
   const jobs = run.jobs.filter(j => j.name === settings.job);

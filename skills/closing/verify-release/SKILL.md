@@ -69,8 +69,11 @@ Use it when the final pull request (story branch into the base branch) is open. 
 2. **Report its result** with the observed status codes and the items it lists as yours
    to check. `verified`: record it. `not-deployed`: say so and why. `timed-out`: say
    what the run is waiting for. `deployed-unchecked`: say that nothing was verified.
-   `cancelled`: say so; if a newer run replaced it, verify that commit instead and never
-   rerun the old run. `failed`: continue with step 4. Exit code 1 means the script could
+   `cancelled`: if a newer run replaced it, verify that commit instead and never rerun
+   the old run; with no newer run, or when a job had started, treat it as an interrupted
+   deployment and go on with steps 4 and 5. `failed`: continue with step 4. When the
+   output warns of a newer run, say so with the result and record it: the checks may
+   describe that newer commit. Exit code 1 means the script could
    not finish and nothing was verified: report its message, fix the cause and run it
    again, or continue by hand as in step 3.
 3. **Without the verifier** (the script cannot be read, exit code 2, or a deployment

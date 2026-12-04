@@ -42,7 +42,7 @@ async function cli(dir, { runs = [{ databaseId: 7, event: 'push', createdAt: '20
   let time = 0;
   const gh = command => {
     commands.push(command.join(' '));
-    if (failures > 0) { failures -= 1; throw new Error('gh run list failed: no network'); }
+    if (failures > 0 && command[1] === 'view') { failures -= 1; throw new Error('gh run view failed: no network'); }
     if (command[1] === 'list') return JSON.stringify(command.includes('--commit') ? runs : later);
     if (command.includes('--log-failed')) return log;
     return JSON.stringify(views.length > 1 ? views.shift() : views[0]);
@@ -200,4 +200,26 @@ test('bounds the story file', async () => {
     write(dir, 'checks.json', story);
     await assert.rejects(cli(dir, { args: ['--checks', 'checks.json'] }), reason);
   }
+});
+
+test('names the job and step of an interrupted deployment', async () => {
+  const steps = [{ name: 'Set up', conclusion: 'success' }, { name: 'Deploy', conclusion: 'cancelled' }];
+  const { code, output } = await cli(repository(), { views: [done([job('deploy', 'cancelled', steps)], 'cancelled')] });
+  assert.equal(code, 7);
+  assert.match(output, /Interrupted job: deploy, step: Deploy\. It had started\./);
+});
+
+test('keeps the result when newer runs cannot be listed', async () => {
+  const dir = repository();
+  const output = [];
+  const gh = command => {
+    if (command[1] === 'view') return JSON.stringify(green);
+    if (command.includes('--commit')) return JSON.stringify([{ databaseId: 7, event: 'push', createdAt: 'a' }]);
+    throw new Error('gh run list failed: no network');
+  };
+  const code = await run(['--commit', SHA, '--branch', 'develop'], {
+    cwd: dir, gh, print: line => output.push(line), fetchImpl: async () => ({ status: 401 }), sleep: async () => {}, now: () => 0,
+  });
+  assert.equal(code, 0);
+  assert.match(output.join('\n'), /Could not check for newer runs[\s\S]*Result: verified/);
 });
