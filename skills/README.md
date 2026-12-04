@@ -253,7 +253,7 @@ Turns a feature idea or loose notes into a user story that the business side can
 - **Use it when** you have an idea such as "I want to be able to create a recipe", or you want to resume a story marked "Needs refinement".
 - **How it works:** reads the work item, its parent epic and, if needed, the wiki and project (read-only) to get context, then asks up to five questions per round, with proposals marked pending confirmation. Replying "ok" confirms only the explicit proposals of that round. It saves after each round.
 - **Output:** `docs/stories/<id>/story.<lang>.md`, with status **Needs refinement** or **Ready for technical planning**.
-- **Limits:** no technical design, no estimates, no tracker writes, and no business rules inferred from code or other stories. Tracker context is proposed, never assumed.
+- **Limits:** no technical design, no estimates, no tracker writes except the story description when you confirm it, and no business rules inferred from code or other stories. Tracker context is proposed, never assumed.
 
 ## plan-feature
 
@@ -266,7 +266,7 @@ Agrees on a readable implementation plan through conversation, helps you follow 
 
 ## implement-feature
 
-Implements an agreed story across repositories. The orchestrator splits the plan into substeps and runs each one through an implementer subagent and an independent reviewer subagent. It asks you only for decisions it cannot make safely. Its subagents are defined in [agents](../agents/README.md). The skills that publish text get it written by `story-writer` with the [text formats](../formats/README.md).
+Implements an agreed story across repositories. The orchestrator splits the plan into substeps and runs each one through an implementer subagent and an independent reviewer subagent. It asks you only for decisions it cannot make safely. Its subagents are defined in [agents](../agents/README.md). The skills that publish text get it written by `story-writer` with the [text formats](../formats/README.md), and read and publish with the [project connector](../connector/README.md).
 
 - **Use it when** a story has an agreed plan and touches one or more repositories (backend, frontend, or infrastructure as code).
 - **How it works:** intake (once, including a preflight of tools and outside data and the list of operational requirements), autonomous execution with a gate and review per substep, integration tests if you allow them, then one pull request per repository. It never merges. When you say the pull requests are merged, a wrap-up phase verifies the release, documents the story and cleans up what the run created, using the `verify-release`, `document-feature` and `clean-feature` skills.
@@ -309,6 +309,6 @@ The skills are in `planning/`, `implementation/` and `closing/`. Copy or link ea
 
 - Skill instructions are in English. Documents are written in the language of the story or the user.
 - Generated documents are saved in the target repository, not in this folder.
-- The skills never publish to issue trackers or merge pull requests. Publishing and review remain manual.
+- The skills never merge pull requests. They write to a tracker or wiki only after you confirm the exact text.
 
 The [DevFlow project skills](../DevFlow/.claude/skills/) are separate: they apply only inside the DevFlow repository.
