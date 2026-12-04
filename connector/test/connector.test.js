@@ -276,3 +276,54 @@ test('reads a pull request even when the token cannot read check runs', async ()
   assert.match(output, /\| Code: 000000000000/);
   assert.doesNotMatch(output, /^Code:/m);
 });
+
+test('lost and read text is shown whole, comments and invisible characters included', async () => {
+  const dir = repository();
+  const old = `Use \`<!--\` to start a note.\n## Rollback\nStop it\nA --> B\nx${String.fromCodePoint(0xE0041)}y`;
+  const api = server({ 'GET /pages': { body: { content: old }, etag: '"1"' } });
+  write(dir, 'ops.json', ops({ id: 'w', action: 'upsert-wiki-page', target: { path: 'Deploy' }, body: '# Deploy' }));
+  for (const { output } of [await prepare(dir, api), await cli(dir, ['read', 'wiki', 'Deploy'], api)]) {
+    assert.match(output, /\| ## Rollback\n\| Stop it\n\| A --> B\n\| x<U\+E0041>y/);
+  }
+});
+
+test('invisible characters are refused, emoji joiners are not', async () => {
+  const dir = repository();
+  const api = server({ 'GET /wit/workitems/49?': item() });
+  for (const code of [0xE0041, 0x00AD, 0x200B]) {
+    write(dir, 'ops.json', comment(`a${String.fromCodePoint(code)}b`));
+    await assert.rejects(prepare(dir, api), /hidden/);
+  }
+  write(dir, 'ops.json', comment(String.fromCodePoint(0x1F468, 0x200D, 0x1F469, 0x2764, 0xFE0F)));
+  assert.match((await prepare(dir, api)).output, /Code:/);
+});
+
+test('refuses private files tracked under a Windows short name', async t => {
+  const dir = repository();
+  const alias = 'WORKFL~1/project.json';
+  if (!fs.existsSync(path.join(dir, alias))) return t.skip('this file system has no short names');
+  const blob = execFileSync('git', ['-C', dir, 'hash-object', '-w', '.workflow/project.json'], { encoding: 'utf8' }).trim();
+  git(dir, 'update-index', '--add', '--cacheinfo', `100644,${blob},${alias}`);
+  await assert.rejects(cli(dir, ['config']), /tracked by git/);
+});
+
+test('reads the Markdown format of a field and finds Bugs in any letter case', async () => {
+  const dir = repository();
+  const markdown = item('User Story', { 'System.Description': 'Keep <br> as text' });
+  markdown.body.multilineFieldsFormat = { 'System.Description': 'markdown' };
+  const api = server({ 'GET /wit/workitems/49?': markdown, 'POST /wit/workitems/$bug': { body: { id: 50 } } });
+  write(dir, 'ops.json', ops({ id: 'u', action: 'update-description', target: { item: 49 }, body: 'New' }));
+  const { output } = await prepare(dir, api);
+  assert.match(output, /\| Keep <br> as text/);
+  assert.doesNotMatch(output, /cannot be undone/);
+  assert.match(api.calls[0].url, /api-version=7\.2-preview\.3/);
+  write(dir, 'ops.json', ops({ id: 'n', action: 'create-item', target: { type: 'bug' }, title: 'T', body: 'B' }));
+  await cli(dir, ['publish', codeIn((await prepare(dir, api)).output)], api);
+  assert.equal(JSON.parse(api.writes()[0].body)[1].path, '/fields/Microsoft.VSTS.TCM.ReproSteps');
+});
+
+test('a wrong value in the operations file is an error, not "not configured"', async () => {
+  const dir = repository();
+  write(dir, 'ops.json', ops({ id: 'n', action: 'create-item', target: {}, title: 'T', body: 'B' }));
+  await assert.rejects(prepare(dir), error => /needs target\.type/.test(error.message) && !(error instanceof NotConfigured));
+});

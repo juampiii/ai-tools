@@ -23,6 +23,7 @@ English.
    must be renamed later. Never invent a number.
 2. **Read it.** Fetch the title and the type, read-only, with the project connector, as
    `connector/README.md` at the root of the repository that holds this skill describes.
+   If that file cannot be read, use the other tools.
    When it is not configured, use the Azure DevOps MCP tools for Azure DevOps and
    `gh issue view` for GitHub. If the tools fail, say so and ask the user
    for the title.

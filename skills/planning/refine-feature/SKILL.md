@@ -87,6 +87,7 @@ user about what the tracker already says. Before the first round, read what exis
 Read cards and wiki pages with the project connector, as `connector/README.md` at the
 root of the repository that holds this skill describes; use the tools named below for
 what it does not cover or when it is not configured.
+If that file cannot be read, use the other tools.
 
 1. **The work item.** Fetch it by its identifier: title, description, acceptance
    criteria, comments, tags, and links to a parent and related items. Without the

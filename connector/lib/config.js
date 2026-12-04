@@ -18,7 +18,7 @@ function findGit() {
   if (!found) throw new Error('git was not found in PATH');
   return found;
 }
-const git = (cwd, ...args) => execFileSync(findGit(), ['-C', cwd, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+const git = (cwd, ...args) => execFileSync(findGit(), ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 
 // The main checkout, even when the command runs in a worktree.
 function locate(cwd) {
@@ -32,8 +32,12 @@ function locate(cwd) {
   return { main: path.basename(common) === '.git' ? path.dirname(common) : current, current };
 }
 
-// Private files must not come from the repository: not tracked in any letter case,
-// and not reached through a link.
+const identity = file => {
+  try { const { dev, ino } = fs.statSync(file, { bigint: true }); return `${dev}:${ino}`; } catch { return null; }
+};
+
+// Private files must not come from the repository: not tracked under any spelling
+// (letter case, Windows short names), and not reached through a link.
 function refuseUnsafe(root) {
   const tracked = git(root, 'ls-files', '--', ':(icase).workflow').split('\n').filter(Boolean).map(f => f.toLowerCase());
   for (const entry of tracked) {
@@ -46,6 +50,13 @@ function refuseUnsafe(root) {
     try { stat = fs.lstatSync(path.join(root, name)); } catch { continue; }
     if (stat.isSymbolicLink()) throw new Error(`Refused: ${name} is a link`);
   }
+  const own = new Set([CONFIG, LEDGER].map(name => identity(path.join(root, name))).filter(Boolean));
+  if (!own.size) return;
+  for (const file of git(root, 'ls-files', '-z').split('\0').filter(Boolean)) {
+    if (own.has(identity(path.join(root, file)))) {
+      throw new Error(`Refused: ${file} is tracked by git and is a private settings file. Remove it from the repository.`);
+    }
+  }
 }
 
 function load(cwd) {
@@ -56,6 +67,7 @@ function load(cwd) {
   let config;
   // The parser message can quote the file, so it is not repeated.
   try { config = JSON.parse(stripBom(fs.readFileSync(file, 'utf8'))); } catch { throw new Error(`${CONFIG} is not valid JSON`); }
+  if (!config || typeof config !== 'object') throw new Error(`${CONFIG} must be a JSON object`);
   return { config, roots };
 }
 

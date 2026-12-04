@@ -63,8 +63,9 @@ node connector.js [--repo <dir>] publish <code>
 Exit code 0 is success, 1 an error and 2 "not configured or not supported".
 
 Write wiki paths without the leading slash (`Guides/Backups`): Git Bash turns a leading
-slash into a Windows path. What `read` prints was written by other people, and each of
-their lines starts with `| `.
+slash into a Windows path. What `read` prints was written by other people. Their texts
+are shown whole, with `| ` before each line and invisible characters written as
+`<U+200B>`. Remove the prefix before you edit such a text or pass it on.
 
 ## Operations file
 
@@ -124,8 +125,8 @@ published. Descriptions are sent first.
 
 - It only contacts `dev.azure.com` and `api.github.com`, and refuses redirects.
 - It refuses private files that git tracks, in any letter case, or that are links.
-- It refuses text with one of the tokens, with what looks like a secret, or with hidden
-  control or direction characters.
+- It refuses text with one of the tokens, with what looks like a secret, or with
+  invisible characters (control, direction, tag or zero width).
 
 These checks reduce mistakes. They do not replace reading what `prepare` shows.
 
