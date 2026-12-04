@@ -3,7 +3,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { load, section, origin, LEDGER } = require('./lib/config');
+const { load, section, origin, githubSlug, LEDGER } = require('./lib/config');
 const { NotConfigured } = require('./lib/errors');
 const { ACTIONS, resolve, hashOf } = require('./lib/operations');
 const { quote, oneLine, removedLines } = require('./lib/text');
@@ -53,9 +53,7 @@ function record(roots, key, entry) {
 // Pull requests must come from the repository the command runs in.
 function checkOrigin(ctx, id) {
   const { owner, repository } = ctx.config.code;
-  const found = /^(?:https:\/\/(?:[^@/]+@)?github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([^/]+)\/([^/]+?)(?:\.git)?\/?$/i
-    .exec(origin(ctx.roots.current));
-  if (!found || `${found[1]}/${found[2]}`.toLowerCase() !== `${owner}/${repository}`.toLowerCase()) {
+  if (githubSlug(origin(ctx.roots.current))?.toLowerCase() !== `${owner}/${repository}`.toLowerCase()) {
     throw new Error(`Refused: ${id}: the origin of ${ctx.roots.current} is not github.com/${owner}/${repository}. Check --repo.`);
   }
 }

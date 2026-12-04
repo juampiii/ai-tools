@@ -10,15 +10,15 @@ const LEDGER = '.workflow/published.json';
 const NAME = /^[\p{L}\p{N}][\p{L}\p{N} ._()-]*$/u;
 const REQUIRED = { 'azure-devops': ['organization', 'project'], github: ['owner', 'repository'] };
 
-// git from PATH only, never one planted in the current folder.
-function findGit() {
-  const name = process.platform === 'win32' ? 'git.exe' : 'git';
+// A program from PATH only, never one planted in the current folder.
+function findProgram(program) {
+  const name = process.platform === 'win32' ? `${program}.exe` : program;
   const found = (process.env.PATH || '').split(path.delimiter).filter(dir => path.isAbsolute(dir))
     .map(dir => path.join(dir, name)).find(file => fs.existsSync(file));
-  if (!found) throw new Error('git was not found in PATH');
+  if (!found) throw new Error(`${program} was not found in PATH`);
   return found;
 }
-const git = (cwd, ...args) => execFileSync(findGit(), ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+const git = (cwd, ...args) => execFileSync(findProgram('git'), ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 
 // The main checkout, even when the command runs in a worktree.
 function locate(cwd) {
@@ -84,7 +84,12 @@ function section(config, name, types) {
   return settings;
 }
 
+// "owner/repository" of a github.com remote, or null.
+const githubSlug = url => {
+  const found = /^(?:https:\/\/(?:[^@/]+@)?github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([^/]+)\/([^/]+?)(?:\.git)?\/?$/i.exec(url);
+  return found ? `${found[1]}/${found[2]}` : null;
+};
 const origin = root => { try { return git(root, 'remote', 'get-url', 'origin'); } catch { return ''; } };
 const isIgnored = (root, file) => { try { git(root, 'check-ignore', '-q', file); return true; } catch { return false; } };
 
-module.exports = { load, section, locate, origin, isIgnored, CONFIG, LEDGER };
+module.exports = { load, section, locate, origin, githubSlug, isIgnored, findProgram, CONFIG, LEDGER };

@@ -1,5 +1,6 @@
 {
   "tracker": { "type": "azure-devops", "organization": "your-organization", "project": "YourProject", "tokenEnv": "WORKFLOW_ADO_TOKEN" },
   "wiki": { "type": "azure-devops", "organization": "your-organization", "project": "YourProject", "wiki": "YourProject.wiki", "tokenEnv": "WORKFLOW_ADO_TOKEN" },
-  "code": { "type": "github", "owner": "your-user", "repository": "your-repository", "tokenEnv": "WORKFLOW_GITHUB_TOKEN" }
+  "code": { "type": "github", "owner": "your-user", "repository": "your-repository", "tokenEnv": "WORKFLOW_GITHUB_TOKEN" },
+  "verify": { "workflow": "deploy.yml", "job": "deploy", "baseUrl": "https://your-application.example", "checks": [{ "path": "/health", "status": 200 }] }
 }

@@ -279,7 +279,7 @@ The [escalation policy](implementation/implement-feature/references/escalation-p
 
 ## verify-release
 
-Checks the part of a story that fails outside the code: the target of the deployment. Before the merge it walks the operational requirements (settings, files installed by hand, migrations) and tells you what to do first. After the merge it follows the deployment that the merge triggers, checks the application with read-only requests, and, if it fails, explains what state was left and gives the administrator the exact commands.
+Checks the part of a story that fails outside the code: the target of the deployment. Before the merge it walks the operational requirements (settings, files installed by hand, migrations) and tells you what to do first. After the merge the [release verifier](../verifier/README.md), a script, follows the deployment that the merge triggers and checks the application with read-only requests; if it fails, the skill explains what state was left and gives the administrator the exact commands.
 
 - **Use it when** the pull requests are about to be merged, were merged, or a deployment failed.
 - **Output:** the result in `state.json` (`wrap_up.verify_release`) with the observed status codes and any manual recovery.
