@@ -93,6 +93,10 @@ this phase in one conversation, then do not interrupt again unless the
    a change that makes an existing endpoint fail, or an application refuse to start,
    breaks the current deployment. This is a deployment decision, so ask the user in
    the grouped round at the end of this phase. Do not leave it for later.
+   Write the after-merge checks that need no credentials to `implementation/checks.json`
+   (paths and expected statuses, plus what only a person can check; format in
+   `verifier/README.md` at the root of the repository that holds this skill). Keep it
+   in step with `operations.md`.
 6. **Substeps.** Split the plan steps of each repository into substeps. A substep has
    one verifiable outcome and can be reviewed in one pass. Model, mapping and
    migration stay in one substep with one writer. Show the list to the user.
