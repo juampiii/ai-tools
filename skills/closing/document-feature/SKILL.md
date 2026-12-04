@@ -66,6 +66,12 @@ reader would hit it again.
 
 ## 4. Update the tracker
 
+The `story-writer` agent writes the texts: comments with the `card-comment` format,
+follow-up items with `new-card` and wiki pages with `wiki-page`, as `formats/README.md`
+describes, at the root of the repository that holds this skill (resolve the real path of
+the skill folder first). Short changes without prose, such as a state change or a link,
+need no writer.
+
 Prepare a table of every write you propose, with the exact text and the target: a
 comment on the story with the pull requests and limits, the state change, comments on
 the items that depend on this one or that receive inputs, follow-up items for pending
@@ -84,7 +90,8 @@ names operating documentation that belongs there, and only with the same confirm
 
 If the user allowed it at intake, or when you ask, commit the documentation on its own
 branch, push it and open a small pull request against the base branch of the repository, not the story
-branch, which is already merged. Do not merge it.
+branch, which is already merged. Its description is written by `story-writer` with the
+`pull-request` format. Do not merge it.
 If the files are already tracked on a branch with other work, use that branch.
 
 ## 6. Record

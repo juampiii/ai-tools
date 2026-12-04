@@ -266,7 +266,7 @@ Agrees on a readable implementation plan through conversation, helps you follow 
 
 ## implement-feature
 
-Implements an agreed story across repositories. The orchestrator splits the plan into substeps and runs each one through an implementer subagent and an independent reviewer subagent. It asks you only for decisions it cannot make safely. Its subagents are defined in [agents](../agents/README.md).
+Implements an agreed story across repositories. The orchestrator splits the plan into substeps and runs each one through an implementer subagent and an independent reviewer subagent. It asks you only for decisions it cannot make safely. Its subagents are defined in [agents](../agents/README.md). The skills that publish text get it written by `story-writer` with the [text formats](../formats/README.md).
 
 - **Use it when** a story has an agreed plan and touches one or more repositories (backend, frontend, or infrastructure as code).
 - **How it works:** intake (once, including a preflight of tools and outside data and the list of operational requirements), autonomous execution with a gate and review per substep, integration tests if you allow them, then one pull request per repository. It never merges. When you say the pull requests are merged, a wrap-up phase verifies the release, documents the story and cleans up what the run created, using the `verify-release`, `document-feature` and `clean-feature` skills.
@@ -303,7 +303,7 @@ Removes what the run created: containers, volumes, images, worktrees, branches, 
 
 ## Installation
 
-The skills are in `planning/`, `implementation/` and `closing/`. Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Link `implement-feature` rather than copy it, because it reads the definitions in `agents/` at the root of this repository, and [install the agents](../agents/README.md#installation). Then invoke a skill by name, such as `/refine-feature`.
+The skills are in `planning/`, `implementation/` and `closing/`. Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Link the skills rather than copy them, because they read `agents/` and `formats/` at the root of this repository, and [install the agents](../agents/README.md#installation). Then invoke a skill by name, such as `/refine-feature`.
 
 ## Conventions
 

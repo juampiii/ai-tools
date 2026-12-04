@@ -8,6 +8,7 @@ Claude Code subagent definitions. Each file holds the stable rules, the tools an
 | --- | --- | --- | --- |
 | [story-implementer](story-implementer.md) | Implements one substep in one worktree and ends with a commit. | Read, edit, search, shell, `Monitor` and `Skill`. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
 | [story-reviewer](story-reviewer.md) | Reviews a diff against its specification. | Read and search only. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
+| [story-writer](story-writer.md) | Writes the outward texts of a story from a [format](../formats/README.md). Uses `sonnet`. | `Read` only. | refine-feature, plan-feature, implement-feature, document-feature |
 
 The names are specific because an agent of a repository (`.claude/agents/`) replaces a
 user-level agent of the same name. The reviewer has no shell, so the orchestrator gives
@@ -22,9 +23,9 @@ Link each agent file (not this README) into `~/.claude/agents/` for all projects
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\agents"
-foreach ($agent in 'story-implementer', 'story-reviewer') { New-Item -ItemType SymbolicLink -Path "$HOME\.claude\agents\$agent.md" -Target (Resolve-Path "agents\$agent.md").Path }
+foreach ($agent in 'story-implementer', 'story-reviewer', 'story-writer') { New-Item -ItemType SymbolicLink -Path "$HOME\.claude\agents\$agent.md" -Target (Resolve-Path "agents\$agent.md").Path }
 ```
 
-Then start a new session and check that both agents are offered. The documentation of
+Then start a new session and check that the three agents are offered. The documentation of
 Claude Code does not say whether it reads linked agent files; if they are missing, copy
 the files instead and copy them again after each change.
