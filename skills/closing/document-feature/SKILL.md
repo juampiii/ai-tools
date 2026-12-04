@@ -77,16 +77,19 @@ the table, say what the update removes. If `<real path of the skill folder>/../.
 Prepare a table of every write you propose, with the exact text and the target: a
 comment on the story with the pull requests and limits, the state change, comments on
 the items that depend on this one or that receive inputs, follow-up items for pending
-work (title and parent), and a summary on the epic. Ask for one confirmation for the
-whole table, and let the user change any row.
+work (title and parent), and a summary on the epic. Let the user change any row.
 
 Read the tracker and the wiki, and perform the writes, with the project connector, as
-`connector/README.md` at the root of the repository that holds this skill describes: one operations file for the table,
-`prepare`, show its output with the table, and `publish` after the user agrees. Before
-you create an item, check that the pending work does not already have one. When the
-connector is not configured or does not support a write, use the tracker tools that the
-session offers (an Azure DevOps connector, `gh` for GitHub issues). Check that links and parents were set, because
-creating an item does not always link it. Report the links.
+`connector/README.md` at the root of the repository that holds this skill describes. Put
+the writes of the table in one operations file, run `prepare`, and show its output with
+the table. Ask for one confirmation after that, and run `publish` only then. Before you
+create an item, check that the pending work does not already have one.
+
+When the connector is not configured or does not support a write, take it out of the
+operations file and use the tracker tools that the session offers (an Azure DevOps
+connector, `gh` for GitHub issues), after one confirmation of those rows. Check that
+links and parents were set, because creating an item does not always link it. Report the
+links.
 
 If no tracker tool is available, write `implementation/tracker-updates.md` with the text
 of each update and tell the user to paste it. Write to a wiki only when the closing

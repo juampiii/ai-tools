@@ -28,11 +28,9 @@ save a translation as a new file instead of replacing the original (see Where to
   informs the questions and the proposals; it is never a confirmed rule until the
   user confirms it. You can locate `docs/stories/`, list its folders and read the
   selected document.
-- Read the tracker and the wiki with the project connector, as `connector/README.md` at the root of the repository that holds this skill
-  describes, before other tools. The only tracker write of this skill is the story
-  description, offered on delivery.
-- Otherwise tracker access is read-only. Never create or edit work items, comments, wiki pages
-  or other content; publishing is manual.
+- Tracker access is read-only, with one exception: the story description, published on
+  delivery after the user confirms it. Never create or edit other work items, comments,
+  wiki pages or content.
 - Nothing technical: no endpoints, entities, database, architecture or estimates.
   That belongs to the technical planning.
 - Do not call a story ready while it has blocking business decisions that are not
@@ -85,12 +83,15 @@ save in the current checkout.
 ## Gather context
 
 The work item usually arrives with only a title, so do not start by interrogating the
-user about what the tracker already says. Before the first round, read what exists:
+user about what the tracker already says. Before the first round, read what exists.
+Read cards and wiki pages with the project connector, as `connector/README.md` at the
+root of the repository that holds this skill describes; use the tools named below for
+what it does not cover or when it is not configured.
 
 1. **The work item.** Fetch it by its identifier: title, description, acceptance
-   criteria, comments, tags, and links to a parent and related items. Use the Azure
-   DevOps MCP tools for Azure DevOps and `gh issue view` for GitHub. If the tools are
-   missing or fail, say so and continue with what the user provides.
+   criteria, comments, tags, and links to a parent and related items. Without the
+   connector, use the Azure DevOps MCP tools for Azure DevOps and `gh issue view` for
+   GitHub. If the tools are missing or fail, say so and continue with what the user provides.
 2. **The parent epic (or feature).** Follow the parent link and read its title,
    description, goals and acceptance criteria. Use it to understand the business
    goal, the audience and the boundaries of the wider initiative. Read the sibling
