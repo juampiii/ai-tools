@@ -1,11 +1,17 @@
-# Implementer prompt
+# Implementer task
 
-Fill the placeholders and pass this text as the subagent prompt. Run the subagent with
-the repository worktree as its working directory.
+Fill the placeholders and pass this text as the prompt of the `story-implementer` agent. Run
+it with the repository worktree as its working directory. The rules and the report
+format are in the agent definition (`agents/story-implementer.md`); do not repeat them here.
+
+Give every file as an absolute path; the records are in the story worktree. Remove the
+"Fix round" section on the first round. To fix findings of a full-branch review or of
+integration, use the story as the substep and the affected criteria as its criteria.
+The commit suffix follows the convention of the repository's recent commits. Pending
+changes are the `uncommitted` paths of an earlier report of this substep, or what an
+interrupted run of it left in the worktree.
 
 ---
-
-You are implementing one substep of a user story in a single repository.
 
 ## Your task
 
@@ -16,6 +22,8 @@ You are implementing one substep of a user story in a single repository.
 - Acceptance criteria:
 {substep.acceptance_criteria}
 - Editable paths: `{repo.scope or "the whole repository"}`
+- Pending changes from an earlier run of this substep: `{pending_changes or "none"}`
+- Commit suffix: `{commit_suffix or "none"}` (for example `(#34)`)
 
 ## Specification
 
@@ -23,42 +31,9 @@ You are implementing one substep of a user story in a single repository.
 - Contract: `{contract_path}`. Follow it exactly.
 - Decisions already taken: `{decisions_path}`. Respect them.
 - Role guidance: the `{repo.role}` implementer section in `{roles_path}`.
-- Read this repository's `CLAUDE.md` and `AGENTS.md` before you write code.
 
-## Rules
+## Fix round
 
-- Work only inside `{worktree_path}` and only in the editable paths.
-- Do the substep and nothing else. No refactors of unrelated code.
-- Do not add packages. Do not change the data model, the contract, deployment or
-  infrastructure unless the substep says so.
-- If a fix round: here are the findings to fix, and only these:
+Findings to fix, and only these:
+
 {findings_to_fix}
-- When you must decide something that the plan and the repository do not answer,
-  choose the simplest reversible option and report it under `decisions`. If the
-  decision touches data model, contract, a new package, deployment or a missing
-  business rule, do not choose. Stop and report `needs_decision`.
-- Commit when the substep is complete. One commit, English message in conventional
-  commit style. Add the story code suffix if the branch name has one.
-- Do not push.
-- Report everything you create outside the git history (containers, volumes, processes,
-  generated env files, temporary folders) under `created_resources`, and anything the
-  code needs outside itself (a new setting, secret name, installed file, migration or
-  health-check change) under `operations`. Leave a list empty when there is nothing.
-
-## Report
-
-End with exactly this JSON and nothing after it:
-
-```json
-{
-  "status": "done | needs_decision | blocked",
-  "commit": "<sha or null>",
-  "summary": "<two sentences>",
-  "files": ["<changed paths>"],
-  "decisions": [{ "what": "", "why": "", "alternative": "", "undo": "" }],
-  "needs_decision": [{ "question": "", "options": [""], "recommendation": "", "blocks": "" }],
-  "not_done": ["<anything from the substep you did not do, and why>"],
-  "created_resources": [{ "kind": "", "name": "", "location": "", "how_to_remove": "" }],
-  "operations": ["<setting, secret, installed file, migration or check that this substep needs outside the code>"]
-}
-```
