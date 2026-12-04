@@ -62,6 +62,8 @@ not require English output.
    `pull-request` format, as `formats/README.md` describes, at the root of the
    repository that holds this skill (resolve the real path of the skill folder first). Give it the plan,
    the log and diff of the branch and the fact that only documents change and no tests were run. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
+   Open it with the project connector when configured, as `connector/README.md` at the root of the repository that holds this skill
+   describes.
    This pull request is the review of the plan: do not merge it.
    Implementation starts after the user merges it.
 

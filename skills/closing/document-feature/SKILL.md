@@ -80,8 +80,12 @@ the items that depend on this one or that receive inputs, follow-up items for pe
 work (title and parent), and a summary on the epic. Ask for one confirmation for the
 whole table, and let the user change any row.
 
-Then perform the writes with the tracker tools that the session offers (an Azure DevOps
-connector, `gh` for GitHub issues). Check that links and parents were set, because
+Read the tracker and the wiki, and perform the writes, with the project connector, as
+`connector/README.md` at the root of the repository that holds this skill describes: one operations file for the table,
+`prepare`, show its output with the table, and `publish` after the user agrees. Before
+you create an item, check that the pending work does not already have one. When the
+connector is not configured or does not support a write, use the tracker tools that the
+session offers (an Azure DevOps connector, `gh` for GitHub issues). Check that links and parents were set, because
 creating an item does not always link it. Report the links.
 
 If no tracker tool is available, write `implementation/tracker-updates.md` with the text
