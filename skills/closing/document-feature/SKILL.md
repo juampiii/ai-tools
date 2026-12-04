@@ -83,7 +83,9 @@ Read the tracker and the wiki, and perform the writes, with the project connecto
 `connector/README.md` at the root of the repository that holds this skill describes. Put
 the writes of the table in one operations file, run `prepare`, and show its output with
 the table. Ask for one confirmation after that, and run `publish` only then. Before you
-create an item, check that the pending work does not already have one.
+create an item, check that the pending work does not already have one. A page read with
+the connector has `| ` before each line: remove it before you use the text. If
+`connector/README.md` cannot be read, use the other tools.
 
 When the connector is not configured or does not support a write, take it out of the
 operations file and use the tracker tools that the session offers (an Azure DevOps

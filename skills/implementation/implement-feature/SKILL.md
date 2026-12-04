@@ -225,7 +225,7 @@ Subagents report what they created in their final report; you record it.
 
 1. Push each role branch and open one pull request per role against the story branch,
    if the user allowed it. Open it with the project connector, as `connector/README.md` at the root of the repository that holds this skill
-   describes. When it is not configured for this, use `gh` for GitHub, or
+   describes. When it is not configured for this, or that file cannot be read, use `gh` for GitHub, or
    `az repos pr create` for Azure DevOps if available.
    If you cannot open it, write the description to `implementation/pr-<repo>.md` and
    tell the user.

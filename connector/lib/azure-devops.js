@@ -1,8 +1,9 @@
 'use strict';
 const { request } = require('./http');
-const { NotConfigured } = require('./errors');
 
 const COMMENTS_API = '7.2-preview.4';
+// This version documents `multilineFieldsFormat`, which says whether a field is Markdown.
+const ITEM_API = '7.2-preview.3';
 const PARENT = 'System.LinkTypes.Hierarchy-Reverse';
 const CHILD = 'System.LinkTypes.Hierarchy-Forward';
 const HTML_TAG = /<\/?(a|b|blockquote|br|code|div|em|font|h[1-6]|hr|i|img|li|ol|p|pre|span|strong|table|tbody|td|th|thead|tr|u|ul)(\s[^<>]*)?\/?>/gi;
@@ -38,14 +39,14 @@ function create(settings, token, fetchImpl) {
   const pageUrl = (path, extra = '') =>
     `${base}/wiki/wikis/${encodeURIComponent(wiki)}/pages?path=${encodeURIComponent(path)}${extra}&api-version=7.1`;
   const webItem = id => `${org}/${project}/_workitems/edit/${Number(id)}`;
-  const fieldFor = type => (type === 'Bug' ? 'Microsoft.VSTS.TCM.ReproSteps' : 'System.Description');
+  const fieldFor = type => (String(type).toLowerCase() === 'bug' ? 'Microsoft.VSTS.TCM.ReproSteps' : 'System.Description');
   const fieldOps = (field, body) => [
     { op: 'add', path: `/fields/${field}`, value: encodeField(body) },
     { op: 'add', path: `/multilineFieldsFormat/${field}`, value: 'Markdown' },
   ];
 
   async function item(id, expand = '') {
-    const { data } = await get(`${base}/wit/workitems/${Number(id)}?${expand}api-version=7.1`);
+    const { data } = await get(`${base}/wit/workitems/${Number(id)}?${expand}api-version=${ITEM_API}`);
     const type = data.fields['System.WorkItemType'];
     const field = fieldFor(type);
     const markdown = data.multilineFieldsFormat?.[field]?.toLowerCase() === 'markdown';
@@ -60,7 +61,7 @@ function create(settings, token, fetchImpl) {
     describe: section => `Azure DevOps ${settings.organization}/${settings.project}${section === 'wiki' ? `, wiki "${wiki}"` : ''}`,
 
     validate(action, target) {
-      if (action === 'create-item' && !target.type) throw new NotConfigured('create-item needs target.type in Azure DevOps');
+      if (action === 'create-item' && !target.type) throw new Error('create-item needs target.type in Azure DevOps');
     },
 
     // What a write is about to touch, to show it before confirmation.

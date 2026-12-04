@@ -1,12 +1,22 @@
 'use strict';
-// Control and direction characters that can hide or reorder what a person reads
-// (code point ranges, so no invisible character lives in this file).
-const HIDDEN = [[0x00, 0x08], [0x0B, 0x1F], [0x7F, 0x9F], [0x200B, 0x200F], [0x2028, 0x202E], [0x2060, 0x2069], [0xFEFF, 0xFEFF]];
-const isHidden = char => HIDDEN.some(([from, to]) => char.codePointAt(0) >= from && char.codePointAt(0) <= to);
+// Characters that a person does not see: control, format, direction, tag and other
+// ignorable code points. Properties only, so no invisible character lives in this file.
+const INVISIBLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}]/u;
+const ALLOWED = new Set([0x09, 0x0A, 0xFE0E, 0xFE0F]); // tab, newline, emoji variation
+const JOINERS = new Set([0x200C, 0x200D]);
+// Joiners are real text between two visible non-ASCII characters (emoji, Persian).
+const joins = char => char !== undefined && char.codePointAt(0) > 0x7F && (!INVISIBLE.test(char) || ALLOWED.has(char.codePointAt(0)));
+function isHidden(char, index, chars) {
+  const code = char.codePointAt(0);
+  if (!INVISIBLE.test(char) || ALLOWED.has(code)) return false;
+  return !(JOINERS.has(code) && joins(chars[index - 1]) && joins(chars[index + 1]));
+}
 const stripBom = value => (value.charCodeAt(0) === 0xFEFF ? value.slice(1) : value);
 const normalise = value => stripBom(String(value)).replace(/\r\n/g, '\n');
 const hasHidden = value => [...value].some(isHidden);
-const clean = value => [...normalise(value ?? '').replace(/\r/g, '\n').replace(/<!--[\s\S]*?-->/g, '')].filter(c => !isHidden(c)).join('');
+const visible = char => `<U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}>`;
+// Text of others is shown whole, comments included.
+const clean = value => [...normalise(value ?? '').replace(/\r/g, '\n')].map((c, i, all) => (isHidden(c, i, all) ? visible(c) : c)).join('');
 // Every line of text that is not ours is marked, so it cannot pass as part of the report.
 const quote = value => clean(value).split('\n').map(line => `| ${line}`).join('\n');
 const oneLine = value => clean(value).replace(/\s*\n\s*/g, ' ');

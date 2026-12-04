@@ -35,7 +35,7 @@ function create(settings, token, fetchImpl) {
     describe: () => `GitHub ${settings.owner}/${settings.repository}`,
 
     validate(action, target) {
-      if (action === 'set-state' && !['open', 'closed'].includes(target.state)) throw new NotConfigured('A GitHub issue state is "open" or "closed"');
+      if (action === 'set-state' && !['open', 'closed'].includes(target.state)) throw new Error('A GitHub issue state is "open" or "closed"');
       if (action === 'create-item' && target.parent) throw new NotConfigured('A parent is not supported for GitHub issues');
     },
 
