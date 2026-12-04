@@ -6,16 +6,25 @@ Claude Code subagent definitions. Each file holds the stable rules, the tools an
 
 | Agent | Purpose | Tools | Used by |
 | --- | --- | --- | --- |
-| [implementer](implementer.md) | Implements one substep in one worktree and ends with a commit. | Read, edit, search and shell. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
-| [reviewer](reviewer.md) | Reviews a commit range against its specification. | Read, search and shell. No editing tools. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
+| [story-implementer](story-implementer.md) | Implements one substep in one worktree and ends with a commit. | Read, edit, search, shell, `Monitor` and `Skill`. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
+| [story-reviewer](story-reviewer.md) | Reviews a diff against its specification. | Read and search only. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
 
-The reviewer keeps the shell to read git history, so its read-only rule is not fully enforced by its tools.
+The names are specific because an agent of a repository (`.claude/agents/`) replaces a
+user-level agent of the same name. The reviewer has no shell, so the orchestrator gives
+it the diff as a file. On macOS, Linux and WSL, `Glob` and `Grep` may be absent, and the
+reviewer then only reads files.
 
 ## Installation
 
-Link or copy each agent file (not this README) into `~/.claude/agents/` for all projects, or `.claude/agents/` inside one repository. Start a new session afterwards. In PowerShell, from the root of this repository:
+Link each agent file (not this README) into `~/.claude/agents/` for all projects, or
+`.claude/agents/` inside one repository. In PowerShell, from the root of this repository
+(creating links may require Developer Mode):
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\agents"
-foreach ($agent in 'implementer', 'reviewer') { New-Item -ItemType SymbolicLink -Path "$HOME\.claude\agents\$agent.md" -Target (Resolve-Path "agents\$agent.md").Path }
+foreach ($agent in 'story-implementer', 'story-reviewer') { New-Item -ItemType SymbolicLink -Path "$HOME\.claude\agents\$agent.md" -Target (Resolve-Path "agents\$agent.md").Path }
 ```
+
+Then start a new session and check that both agents are offered. The documentation of
+Claude Code does not say whether it reads linked agent files; if they are missing, copy
+the files instead and copy them again after each change.

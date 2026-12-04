@@ -1,8 +1,12 @@
 # Implementer task
 
-Fill the placeholders and pass this text as the prompt of the `implementer` agent. Run
+Fill the placeholders and pass this text as the prompt of the `story-implementer` agent. Run
 it with the repository worktree as its working directory. The rules and the report
-format are in the agent definition (`agents/implementer.md`); do not repeat them here.
+format are in the agent definition (`agents/story-implementer.md`); do not repeat them here.
+
+Give every file as an absolute path; the records are in the story worktree. Remove the
+"Fix round" section on the first round. To fix findings of a full-branch review or of
+integration, use the story as the substep and the affected criteria as its criteria.
 
 ---
 
@@ -15,6 +19,7 @@ format are in the agent definition (`agents/implementer.md`); do not repeat them
 - Acceptance criteria:
 {substep.acceptance_criteria}
 - Editable paths: `{repo.scope or "the whole repository"}`
+- Commit suffix: `{commit_suffix or "none"}` (for example `(#34)`)
 
 ## Specification
 
@@ -25,6 +30,6 @@ format are in the agent definition (`agents/implementer.md`); do not repeat them
 
 ## Fix round
 
-Findings to fix, and only these (leave empty on the first round):
+Findings to fix, and only these:
 
 {findings_to_fix}
