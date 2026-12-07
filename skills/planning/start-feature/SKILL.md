@@ -21,7 +21,7 @@ English.
    DevOps work item ID, GitHub issue number). Without one, ask for it. Only when the
    user confirms that there is no work item yet, use a short slug instead and say it
    must be renamed later. Never invent a number.
-2. **Read it.** Fetch the title and the type, read-only, with the project connector, as
+2. **Read it.** First find the tracker (see "Which tracker"). Then fetch the title and the type, read-only, with the project connector, as
    `connector/README.md` at the root of the repository that holds this skill describes.
    If that file cannot be read, use the other tools.
    When it is not configured, use the Azure DevOps MCP tools for Azure DevOps and
@@ -51,6 +51,20 @@ English.
 
 If the repository does not use story branches (the user says so), do nothing and tell
 the user that the other skills will write in the current checkout.
+
+## Which tracker
+
+The other skills follow this too. Know the tracker before the first command that looks
+for a work item:
+
+1. The `tracker` section of the project's `.workflow/project.json`, which the `config`
+   command of the connector prints.
+2. Without it, what `AGENTS.md` or `CLAUDE.md` say.
+3. Without both, ask the user.
+
+The git remote does not tell: a repository on GitHub can keep its work items in Azure
+DevOps. Run `gh issue view` only when the tracker is GitHub. With another tracker, the
+same number in GitHub is a different issue or pull request.
 
 ## Names and worktrees
 
