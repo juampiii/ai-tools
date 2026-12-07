@@ -89,7 +89,8 @@ root of the repository that holds this skill describes; use the tools named belo
 what it does not cover or when it is not configured.
 If that file cannot be read, use the other tools.
 
-1. **The work item.** Fetch it by its identifier: title, description, acceptance
+1. **The work item.** First find the tracker, as "Which tracker" in
+   [start-feature](../start-feature/SKILL.md) says. Fetch the item by its identifier: title, description, acceptance
    criteria, comments, tags, and links to a parent and related items. Without the
    connector, use the Azure DevOps MCP tools for Azure DevOps and `gh issue view` for
    GitHub. If the tools are missing or fail, say so and continue with what the user provides.
