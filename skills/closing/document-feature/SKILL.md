@@ -1,6 +1,6 @@
 ---
 name: document-feature
-description: Document a delivered story from the evidence of its run. Fills the closing of the plan (final result, deviations, validation, pending work, technical reference) without editing the agreed plan, fixes the guides that the change made stale, and updates the tracker (comments, state, follow-up items, epic) after one confirmation. Use after a story is merged and verified, when implement-feature reaches its wrap-up phase, or when the user asks to close or document a story. The user may write in Spanish.
+description: Document a delivered story from the evidence of its run. Fills the closing of the plan (final result, deviations, validation, pending work, technical reference) without editing the agreed plan, fixes the guides that the change made stale, drafts the durable documentation (draft-docs), and updates the tracker (comments, state, follow-up items, epic) after one confirmation. Use after a story is merged and verified, when implement-feature reaches its wrap-up phase, or when the user asks to close or document a story. The user may write in Spanish.
 ---
 
 # Document a delivered story
@@ -64,15 +64,24 @@ larger or uncertain, list it in the closing as pending work instead of rewriting
 guide. Add to a guide a lesson from the deployment only if it was missing and a
 reader would hit it again.
 
-## 4. Update the tracker
+## 4. Draft the durable documentation
+
+Use the [draft-docs](../../utilities/draft-docs/SKILL.md) skill; if the client does not
+offer it, read that file and follow it. It proposes the ADRs, functional pages,
+operational pages and stale pages that the story needs, and drafts the ones the user
+chooses in `docs-drafts/` of the story folder. It publishes nothing here: its wiki
+publications go in the table of section 5, and its files for a repository folder go in
+the pull request of section 6. Its publishing rules (ADR status, open `TODO`s, parent and
+list pages) apply to both.
+
+## 5. Update the tracker
 
 The `story-writer` agent writes the texts: comments with the `card-comment` format,
-follow-up items with `new-card` and wiki pages with `wiki-page`, as `formats/README.md`
+follow-up items with `new-card`, as `formats/README.md`
 describes, at the root of the repository that holds this skill (resolve the real path of
 the skill folder first). Short changes without prose, such as a state change or a link,
-need no writer. Before a
-wiki page, read the current one and pass its text, or state that it does not exist; in
-the table, say what the update removes. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
+need no writer. Wiki pages come from the drafts of section 4: add one row for each, with
+its target path and, for an update, what it removes. If `<real path of the skill folder>/../../../formats/README.md` cannot be read, tell the user and write the text yourself.
 
 Prepare a table of every write you propose, with the exact text and the target: a
 comment on the story with the pull requests and limits, the state change, comments on
@@ -95,10 +104,10 @@ links and parents were set, because creating an item does not always link it. Re
 links.
 
 If no tracker tool is available, write `implementation/tracker-updates.md` with the text
-of each update and tell the user to paste it. Write to a wiki only when the closing
-names operating documentation that belongs there, and only with the same confirmation.
+of each update and tell the user to paste it. Write to a wiki only the drafts of
+section 4, and only with the same confirmation.
 
-## 5. Deliver the documents
+## 6. Deliver the documents
 
 If the user allowed it at intake, or when you ask, commit the documentation on its own
 branch, push it and open a small pull request against the base branch of the repository, not the story
@@ -107,7 +116,7 @@ branch, which is already merged. Its description is written by `story-writer` wi
 the log and diff of the branch and the fact that only documents change and no tests were run. Do not merge it.
 If the files are already tracked on a branch with other work, use that branch.
 
-## 6. Record
+## 7. Record
 
 Write `wrap_up.document` in `state.json`: the files changed, the pull request, the
 tracker items written and the follow-up items created.
