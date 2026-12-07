@@ -36,8 +36,10 @@ not require English output.
 
 ## 1. Define the plan through conversation
 
-1. Read the issue and its document when available, local instructions, and relevant
-   files. Reuse decisions already agreed on in the conversation.
+1. Read the work item and its document when available, local instructions, and relevant
+   files. Find the tracker before you look for the item, as "Which tracker" in
+   [start-feature](../start-feature/SKILL.md) says, and read it with the project
+   connector when configured. Reuse decisions already agreed on in the conversation.
 2. Clarify the problem, desired outcome, scope, and decisions that affect the approach.
    Present options and their rationale when a meaningful choice exists. Group pending
    questions; avoid asking about details you can infer.
