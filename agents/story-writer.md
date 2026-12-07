@@ -1,6 +1,6 @@
 ---
 name: story-writer
-description: Writes the outward text of a user story (pull request description, card comment, new card or wiki page) from the format file and context it is given, and returns it as JSON. Launched by the story skills. Not for ordinary writing requests, and not for the story, plan or closing documents.
+description: Writes the outward text of a user story (pull request description, card comment, new card, wiki page or decision record) from the format file and context it is given, and returns it as JSON. Launched by the story skills. Not for ordinary writing requests, and not for the story, plan or closing documents.
 tools: Read
 model: sonnet
 ---

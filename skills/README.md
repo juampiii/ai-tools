@@ -13,6 +13,7 @@ Claude Code skills for taking a feature from an idea to reviewed pull requests. 
 | [verify-release](#verify-release) | Closing | Checks that the merged story works where it is deployed, and guides the recovery when the deployment fails. | [SKILL.md](closing/verify-release/SKILL.md) |
 | [document-feature](#document-feature) | Closing | Closes the plan with the evidence of the run, fixes stale guides and updates the tracker. | [SKILL.md](closing/document-feature/SKILL.md) |
 | [clean-feature](#clean-feature) | Closing | Removes the temporary resources that the run created, and nothing else. | [SKILL.md](closing/clean-feature/SKILL.md) |
+| [draft-docs](#draft-docs) | Utility | Finds the durable documentation a story needs, such as ADRs and functional pages, and drafts it. | [SKILL.md](utilities/draft-docs/SKILL.md) |
 
 ## Workflow
 
@@ -233,7 +234,8 @@ docs/stories/
 └── <id>/                         # one folder per story, named after the work item number
     ├── story.<lang>.md           # story written by refine-feature (one file per language)
     ├── README.md                 # plan and closing record from plan-feature
-    └── implementation/           # run artifacts from implement-feature
+    ├── implementation/           # run artifacts from implement-feature
+    └── docs-drafts/              # ADR and page drafts from draft-docs
 ```
 
 `<id>` is the story identifier, such as an Azure DevOps work item ID or a GitHub issue number (for example `docs/stories/35/`). All three skills use the same folder. Only when a story has no work item yet does refine-feature use a temporary slug, to be renamed later.
@@ -301,9 +303,19 @@ Removes what the run created: containers, volumes, images, worktrees, branches, 
 - **Output:** the inventory updated (`removed`, `kept`, `failed`) and a short report.
 - **Limits:** only items of the inventory, exact names, no wildcards or prune commands. Remote branches, installed software and anything with data are asked first.
 
+## draft-docs
+
+Decides which documentation outlives a story, so the reason behind a decision or the behavior of a feature does not stay buried in a story folder. It works alone, and `document-feature` uses it.
+
+- **Use it when** a story is delivered, or when you want an ADR or a page for something that already exists.
+- **How it works:** reads the evidence and what the destination already has, and proposes ADRs, functional pages, operational pages and pages the change made stale. You choose; `story-writer` drafts them with the [text formats](../formats/README.md).
+- **Where documents go:** the wiki of the [project connector](../connector/README.md) or a repository folder. The paths are in a `Documentation` section of the project's `AGENTS.md` or `CLAUDE.md`.
+- **Output:** `docs-drafts/` in the story folder, and the pages you confirm.
+- **Limits:** it publishes only after you confirm, never changes the decision of an existing ADR, and never writes secret values.
+
 ## Installation
 
-The skills are in `planning/`, `implementation/` and `closing/`. Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Link the skills rather than copy them, because they read `agents/` and `formats/` at the root of this repository, and [install the agents](../agents/README.md#installation). Then invoke a skill by name, such as `/refine-feature`.
+The skills are in `planning/`, `implementation/`, `closing/` and `utilities/`. Copy or link each skill folder into a skills directory that your client reads, for example `~/.claude/skills/` for all projects or `.claude/skills/` inside one repository. Link the skills rather than copy them, because they read `agents/` and `formats/` at the root of this repository, and [install the agents](../agents/README.md#installation). Then invoke a skill by name, such as `/refine-feature`.
 
 ## Conventions
 
