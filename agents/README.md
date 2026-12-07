@@ -8,7 +8,7 @@ Claude Code subagent definitions. Each file holds the stable rules, the tools an
 | --- | --- | --- | --- |
 | [story-implementer](story-implementer.md) | Implements one substep in one worktree and ends with a commit. | Read, edit, search, shell, `Monitor` and `Skill`. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
 | [story-reviewer](story-reviewer.md) | Reviews a diff against its specification. | Read and search only. | [implement-feature](../skills/implementation/implement-feature/SKILL.md) |
-| [story-writer](story-writer.md) | Writes the outward texts of a story from a [format](../formats/README.md). Uses `sonnet`. | `Read` only. | refine-feature, plan-feature, implement-feature, document-feature |
+| [story-writer](story-writer.md) | Writes the outward texts of a story from a [format](../formats/README.md). Uses `sonnet`. | `Read` only. | refine-feature, plan-feature, implement-feature, document-feature, draft-docs |
 
 The names are specific because an agent of a repository (`.claude/agents/`) replaces a
 user-level agent of the same name. The reviewer has no shell, so the orchestrator gives

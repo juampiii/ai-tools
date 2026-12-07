@@ -12,6 +12,7 @@ parts: audience, context needed, sections and rules.
 | Card comment | [card-comment.md](card-comment.md) | No |
 | New follow-up card | [new-card.md](new-card.md) | Yes |
 | Wiki page | [wiki-page.md](wiki-page.md) | Yes |
+| Decision record (ADR) | [adr.md](adr.md) | Yes |
 
 ## How a skill uses the writer
 

@@ -73,6 +73,7 @@
   "wrap_up": {
     "verify_release": null,
     "document": null,
+    "docs": null,
     "clean": null
   },
   "phase": "intake | execute | integrate | deliver | wrap-up | closed",
