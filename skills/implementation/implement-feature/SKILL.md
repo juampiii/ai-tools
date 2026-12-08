@@ -100,11 +100,19 @@ this phase in one conversation, then do not interrupt again unless the
 6. **Substeps.** Split the plan steps of each repository into substeps. A substep has
    one verifiable outcome and can be reviewed in one pass. Model, mapping and
    migration stay in one substep with one writer. Show the list to the user.
-7. **Open decisions.** Collect all open decisions from the plan and from your reading
+7. **Design.** When the story adds or reshapes a piece of the architecture (a new
+   project, library or service, a way for parts to communicate, where a responsibility
+   lives), show the design before any code and let the user change it. It must be read in
+   a couple of minutes: one small diagram of the pieces and the flow, a few lines on what
+   each piece is responsible for, and the choices the user could want different, with
+   your recommendation. No long document and no diagram too dense to read; split it or
+   leave detail out. Say what you take for granted as questions. Record what is agreed in
+   `decisions.md`. A story without such a change needs no design.
+8. **Open decisions.** Collect all open decisions from the plan and from your reading
    of the code. Apply the escalation policy to each one. Ask the ones that need the
    user, in one grouped round with a recommendation per question. Record the rest in
    `decisions.md`.
-8. **Permissions for the run.** Ask once, with defaults:
+9. **Permissions for the run.** Ask once, with defaults:
    - Commit on the feature branches: yes.
    - Push and open pull requests (role branches into the story branch, then the final
      pull request into the base branch): yes.
@@ -112,7 +120,7 @@ this phase in one conversation, then do not interrupt again unless the
      allow it for small projects.
    - Clean up at the end: yes for local resources the run created (listed first);
      ask for remote branches and installed software.
-9. Save `implementation/state.json` and `implementation/decisions.md` from the
+10. Save `implementation/state.json` and `implementation/decisions.md` from the
    [templates](assets/). Add to the `created` inventory the story branch, the docs
    branches and the worktrees that already exist (cleanup `ask` for remote branches).
    Tell the user the run starts now.
@@ -271,12 +279,16 @@ needed. Never merge anything yourself.
    `operations.md`, waits for the deployment that the merge triggers, checks that the
    application answers as expected and, if the deployment failed, guides the recovery.
 2. **Document.** Invoke the `document-feature` skill. It fills the closing of the plan
-   with the evidence of the run and the deployment, updates the stale guides, and
-   updates the tracker after confirmation.
+   with the evidence of the run and the deployment, updates the stale guides, drafts the
+   durable documentation and updates the tracker after confirmation. Hold its last
+   delivery step, the pull request of the documents, until the cleanup is recorded.
 3. **Clean.** Invoke the `clean-feature` skill. It removes what the inventory lists,
-   asking only for what is marked `ask`.
-4. Set the phase to `closed` and report in a few lines what was verified, documented
-   and removed, and what remains open. If a skill is not installed, say so and do
+   asking only for what is marked `ask`. It keeps the worktree and branch of the
+   documents.
+4. Set the phase to `closed`, then let `document-feature` deliver: one pull request with
+   the closing and the record of the cleanup. Remove the worktree of the documents after
+   the push. Then report in a few lines what was verified,
+   documented and removed, and what remains open. If a skill is not installed, say so and do
    that step by hand following the story's plan; do not skip it silently.
 
 The user may ask for one of these steps alone, or skip one. Record it in `state.json`
