@@ -66,8 +66,13 @@ reader would hit it again.
 
 ## 4. Draft the durable documentation
 
-Use the [draft-docs](../../utilities/draft-docs/SKILL.md) skill; if the client does not
-offer it, read that file and follow it. It proposes the ADRs, functional pages,
+Run the [draft-docs](../../utilities/draft-docs/SKILL.md) skill as a step of its own,
+also when the run already wrote an ADR or a guide; if the client does not offer it, read
+that file and follow it. Show its candidates and wait for the user's choice before the
+table of section 5. The step is done when the chosen drafts are in `docs-drafts/` and
+`wrap_up.docs` is written, or when it records that nothing needs a document.
+
+It proposes the ADRs, functional pages,
 operational pages and stale pages that the story needs, and drafts the ones the user
 chooses in `docs-drafts/` of the story folder. It publishes nothing here: its wiki
 publications go in the table of section 5, and its files for a repository folder go in
@@ -115,6 +120,11 @@ branch, which is already merged. Its description is written by `story-writer` wi
 `pull-request` format from the changed documents,
 the log and diff of the branch and the fact that only documents change and no tests were run. Do not merge it.
 If the files are already tracked on a branch with other work, use that branch.
+
+In the wrap-up of `implement-feature`, deliver after `clean-feature`, so that one pull
+request holds the closing and the record of the cleanup.
+Write the records of section 7 before that commit, and do not open a second pull request
+only to add its link to them.
 
 ## 7. Record
 

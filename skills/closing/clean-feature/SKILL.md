@@ -35,6 +35,8 @@ For each item of the inventory, find out what is true now:
   pattern.
 - Is anything depending on it? A worktree with uncommitted changes, a branch whose
   pull request is not merged, a volume with data, a process the user is using.
+- Is it the worktree or branch where the closing documents wait for their pull request?
+  Keep it: it is removed after the push.
 - Is it marked `kept` because the user wanted to try the result? Ask before removing it,
   unless they already said it can go.
 

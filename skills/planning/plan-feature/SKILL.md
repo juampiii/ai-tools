@@ -49,6 +49,9 @@ not require English output.
    refuse to start affects the running deployment even when deployment is out of
    scope. Put that impact in the context section and give it a step or an explicit
    exclusion with the owner of the follow-up.
+   Check each proposal, and each thing you take for granted, against the rules that the
+   domain already enforces, such as which states allow a change. When a rule leaves part
+   of the proposal without use or contradicts it, say so and ask.
 4. Propose an overview of steps with observable outcomes. Explain the technical
    concepts the user needs to assess the proposal.
 5. Agree on the approach before implementing. If already agreed, proceed without
