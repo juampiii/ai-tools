@@ -62,8 +62,31 @@ not require English output.
    be resolved now by asking or by reading the code; settle it first. Keep in the
    pending doubts only what depends on something discovered during the work, and name
    the step that will answer it.
-6. Save the plan using the template and record the agreement date. Identify proposals
-   that are not yet agreed as such. Leave the closing section pending. Commit the plan
+   Before you save the plan, list every point that is still open: a decision you
+   proposed or filled in yourself and the user has not explicitly confirmed (a default,
+   a time zone, an extra endpoint, a narrowing of the story, where something is
+   verified), a question you left unanswered, and a check you did not run. A point you
+   took for granted counts as open until the user confirms it. Ask about all of them,
+   grouped by topic and with a recommended option for each, and settle them before you
+   save the plan. If the answers open new points, ask another round: more rounds are
+   allowed, and an extra round costs far less than changing the implementation later.
+   To keep the rounds finite: ask only about points whose answer could change the steps,
+   the contracts, the data, the deployment or the acceptance criteria. Decide small
+   details inside the agreed approach yourself and record them as routine choices, not as
+   open points. Never ask the same thing twice, and when the user says to choose, choose
+   the recommended option and record it as confirmed by the user.
+6. Do not save the plan, commit it, push it or open its pull request while an open point
+   remains, however small it looks. The only points that may stay are the pending doubts
+   of step 5, which depend on something discovered during the work. For each, name the
+   step that will answer it, and check that both possible answers leave the plan,
+   contracts and cost of the other steps unchanged. If one answer would change them,
+   it is an open point: settle it now. Before you save the plan, say that no open point
+   remains, or list the ones that do and ask.
+7. Save the plan using the template and record the agreement date. Mark as agreed
+   only decisions the user confirmed; list any other as a proposal and go back to
+   step 5. Never describe a plan as agreed in the document or in the pull request
+   description when a decision in it was not confirmed. Leave the closing section
+   pending. Commit the plan
    on the plan branch. If the user allowed it, push it and open a pull request against
    the story branch. The `story-writer` agent writes its description with the
    `pull-request` format, as `formats/README.md` describes, at the root of the
