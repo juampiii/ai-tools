@@ -24,7 +24,9 @@ not require English output.
   `../<repo>-worktrees/<id>-plan`). The story branch is created by
   [start-feature](../start-feature/SKILL.md), which also defines the names and the
   permission to push. If it does not exist, tell the user to run it first. If the story
-  is still in an open refine pull request, ask the user to merge it first. If the
+  is still in an open refine pull request, ask the user to merge it first. Once it is
+  merged, the local story branch must contain it (`refine-feature` updates it); if it is
+  behind `origin/<story-branch>`, fast-forward it before cutting the plan branch. If the
   repository does not use story branches, write in the current checkout.
 - Read [the template](assets/issue-plan.md) to build the document.
   Adapt the number of steps and omit optional sections that add no value.
