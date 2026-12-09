@@ -42,7 +42,12 @@ document.
    [start-feature](../../planning/start-feature/SKILL.md). Run `git fetch` and read it
    from `origin/<story-branch>`: the user merges on the remote, so the local branch can
    be behind. If the plan is only in an open pull request, stop and ask the user to
-   merge it: that pull request is the review of the plan.
+   merge it: that pull request is the review of the plan. Once it is merged, bring the
+   local story branch up to date so that the role branches are cut from the agreed plan
+   and nothing has to go to the remote. Without switching branches in the user's
+   checkout: `git fetch origin <story-branch>:<story-branch>` (fast-forward only). If the
+   branch is checked out in a worktree, run `git merge --ff-only origin/<story-branch>`
+   there. If it cannot fast-forward, say so and do not force it.
 3. If there is no plan, or it is only proposed, stop. Tell the user that an agreed
    plan is required before implementation and that `plan-feature` creates it. Do not
    write the plan yourself and do not start any work.
