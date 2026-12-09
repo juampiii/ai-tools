@@ -42,7 +42,9 @@ se encarga si queda fuera del alcance. Omitir si no hay impacto. -->
 <!-- Omitir si no hay dudas. No presentar suposiciones como decisiones confirmadas.
 Dejar aquí solo lo que depende de algo que se descubra durante el trabajo; lo que se
 pueda resolver preguntando o leyendo el código se decide antes de marcar el plan como
-acordado. -->
+acordado. Cada duda debe tener la misma consecuencia sea cual sea su respuesta: si una
+respuesta cambiaría pasos, contratos, datos, despliegue o criterios de aceptación, no es
+una duda pendiente sino un punto abierto que se cierra antes de guardar el plan. -->
 
 
 
