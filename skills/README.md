@@ -301,7 +301,7 @@ Removes what the run created: containers, volumes, images, worktrees, branches, 
 
 - **Use it when** the story is merged, or when a run left temporary resources behind.
 - **Output:** the inventory updated (`removed`, `kept`, `failed`) and a short report.
-- **Limits:** only items of the inventory, exact names, no wildcards or prune commands. Remote branches, installed software and anything with data are asked first.
+- **Limits:** only items of the inventory, exact names, no wildcards or prune commands. Branches whose pull request is merged are deleted (the story branch once it is in `develop`); other remote branches, installed software and anything with data are asked first.
 
 ## draft-docs
 
