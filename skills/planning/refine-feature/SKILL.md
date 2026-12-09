@@ -243,6 +243,13 @@ As a <role>, I want <capability>, so that <benefit>.
   Open it with the connector when configured.
   This pull request is the review of the story: do not merge it. Planning starts after
   the user merges it. If you cannot open it, give the branch name and say why.
+- **After the merge.** When the user says the pull request is merged, bring the local
+  story branch up to date so that `plan-feature` cuts its branch from the refined story
+  and does not have to go to the remote. Without switching branches in the user's
+  checkout: `git fetch origin <story-branch>:<story-branch>` (fast-forward only). If the
+  branch is checked out in a worktree, run `git merge --ff-only origin/<story-branch>`
+  there after `git fetch origin`. If it cannot fast-forward, say so and do not force it.
+  Then offer to remove the refine worktree and branch.
 - **Publish the description.** When the story is ready and the connector has a tracker,
   offer to set the work item description from the story file (`update-description`,
   with `bodyFile`). Run `prepare`, show its whole output, including the item it will
