@@ -44,9 +44,11 @@ For each item of the inventory, find out what is true now:
 
 Show a table: item, what it is, what removing it loses, and the action. Group the items:
 
-- **Remove now** (`auto`): local resources created by the run that nothing depends on.
-- **Ask first** (`ask`): remote branches, installed software, anything `kept`, volumes
-  with data, branches of unmerged pull requests, worktrees with uncommitted changes.
+- **Remove now** (`auto`): local resources created by the run that nothing depends on,
+  and every branch (local and remote) whose pull request is merged into its target, the
+  story branch included once the final pull request is merged into `develop`.
+- **Ask first** (`ask`): remote branches whose pull request is not merged, installed
+  software, anything `kept`, volumes with data, worktrees with uncommitted changes.
 
 Ask for one confirmation per group, with a recommendation. If `permissions.cleanup` is
 `ask`, put everything in the second group. Let the user exclude any row. Installed
@@ -58,9 +60,10 @@ keep.
 1. Stop background processes the run started.
 2. Containers, then networks, then volumes, then images.
 3. Worktrees, then local branches.
-4. Remote branches, only when their pull request is merged, or the user confirmed.
-   This includes the story branch and the refine, plan and role branches. The story
-   branch is merged by the final pull request.
+4. Remote branches, when their pull request is merged (check its state, do not assume
+   it), or when the user confirmed. This includes the story branch and the refine, plan
+   and role branches. If the repository already deleted a branch on merge, mark it
+   `removed`. Delete the local copy as well, and prune the stale remote reference.
 5. Generated environment files and temporary folders.
 6. Installed software, only with confirmation.
 

@@ -53,5 +53,6 @@ Ask when any of these is true:
 - Do not merge pull requests.
 - Do not publish, push or open pull requests unless the user allowed it at intake.
 - Do not run destructive commands on data, branches or containers you did not create.
-- Remove only what the `created` inventory lists. Ask before removing remote branches
+- Remove only what the `created` inventory lists. Remove branches whose pull request is
+  merged (the story branch once it is merged into the base branch) without asking. Ask before removing other remote branches
   and installed software, or anything that is `kept` for the user to try.
