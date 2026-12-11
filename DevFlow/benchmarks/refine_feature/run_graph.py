@@ -1,0 +1,88 @@
+"""Runs the refine-feature graph on a scenario with a simulated product owner.
+
+Usage: python run_graph.py <scenario> <run>
+"""
+
+import sys
+import time
+from uuid import uuid4
+
+from common import RESULTS, load_scenario, simulated_reply, write_summary
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
+
+from devflow.refine_feature.graph import build_graph
+from devflow.shared.claude_cli_client import ClaudeCliLlmClient
+from devflow.shared.story_store import FileStoryStore
+from devflow.shared.tracker import Card
+
+MAX_INTERRUPTS = 12
+
+
+class StaticTracker:
+    def __init__(self, title: str) -> None:
+        self._title = title
+
+    def get_card(self, card_id: int) -> Card:
+        return Card(id=card_id, title=self._title, type="Issue")
+
+
+def main(scenario_name: str, run: str) -> None:
+    scenario = load_scenario(scenario_name)
+    out = RESULTS / scenario_name / f"graph-{run}"
+    out.mkdir(parents=True, exist_ok=True)
+
+    graph = build_graph(
+        StaticTracker(scenario["title"]),
+        ClaudeCliLlmClient(),
+        FileStoryStore(out),
+        InMemorySaver(),
+        language="Spanish",
+    )
+    config = {"configurable": {"thread_id": str(uuid4())}}
+    started = time.time()
+    result = graph.invoke(
+        {"card_id": scenario["card_id"], "extra_context": scenario["context"]}, config
+    )
+
+    replies = 0
+    for _ in range(MAX_INTERRUPTS):
+        if "__interrupt__" not in result:
+            break
+        payload = result["__interrupt__"][0].value
+        if payload["kind"] == "close":
+            result = graph.invoke(Command(resume={"action": "close"}), config)
+            continue
+        listing = "\n".join(
+            f"{i['id']}. {i['question']} | proposal: {i['proposal'] or 'none'}"
+            for i in payload["items"]
+        )
+        text = simulated_reply(scenario["facts"], listing)
+        replies += 1
+        result = graph.invoke(Command(resume={"action": "reply", "text": text}), config)
+
+    usage = result.get("usage", [])
+    story = out / str(scenario["card_id"]) / "story.en.md"
+    write_summary(
+        out,
+        {
+            "variant": "graph",
+            "scenario": scenario_name,
+            "run": run,
+            "closed": result.get("outcome") == "ready",
+            "error": result.get("error"),
+            "interactions": replies,
+            "calls": len(usage),
+            "seconds": round(time.time() - started, 1),
+            "input_tokens": sum(u["input_tokens"] for u in usage),
+            "output_tokens": sum(u["output_tokens"] for u in usage),
+            "cost": round(sum(u["cost"] for u in usage), 4),
+            "story": str(story.relative_to(out)) if story.exists() else None,
+            "by_node": usage,
+        },
+    )
+    print(f"graph {scenario_name} {run}: closed={result.get('outcome') == 'ready'}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

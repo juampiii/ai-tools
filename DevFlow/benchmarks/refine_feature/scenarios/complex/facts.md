@@ -1,0 +1,13 @@
+- The person who created the household is its owner. Everyone else is a member.
+- Only the owner can invite people and remove members.
+- An invitation is sent to an email address and contains a link; it expires after 7 days.
+- The owner can cancel an invitation that was not accepted yet.
+- A person can belong to only one household at a time.
+- A household can have at most 6 people, owner included.
+- A member can leave the household whenever they want, and the recipes they created stay in the household.
+- The owner cannot leave while the household has other members; they must first hand the ownership to another member.
+- A removed or departed person loses access to everything immediately.
+- Members and the owner see the same recipes, menu and shopping list; the owner has no extra powers over the content.
+- Invitations for an address that already belongs to another household are rejected with a clear message.
+- Everything else (notifications, audit history, roles beyond owner and member) is out of scope for now.
+- Success is: a new person can join with one link and the household can change without losing recipes.

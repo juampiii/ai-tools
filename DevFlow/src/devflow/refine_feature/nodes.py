@@ -1,0 +1,282 @@
+from collections.abc import Callable
+from typing import Any
+
+from langgraph.types import interrupt
+
+from devflow.refine_feature.prompts import (
+    build_apply_prompt,
+    build_checklist_prompt,
+    build_round_prompt,
+    build_story_prompt,
+)
+from devflow.refine_feature.rules import (
+    apply_classification,
+    classify_trivial,
+    confirm_proposals,
+    exclude_all,
+    is_plain_ok,
+    is_plain_out_of_scope,
+    normalize_questions,
+    parse_json,
+    parse_numbered,
+    render_refinement,
+)
+from devflow.refine_feature.state import RefineState
+from devflow.shared.errors import ClientError
+from devflow.shared.llm_client import LlmClient, LlmResponse
+from devflow.shared.story_store import StoryStore
+from devflow.shared.tracker import TrackerClient
+
+Node = Callable[[RefineState], dict[str, Any]]
+
+STORY_FILENAME = "story.en.md"
+PROGRESS_FILENAME = "refinement.md"
+
+_OPTIONAL_TEXT = {"type": ["string", "null"]}
+ROUND_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "summary": {"type": "string"},
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "question": {"type": "string"},
+                    "proposal": _OPTIONAL_TEXT,
+                    "source": _OPTIONAL_TEXT,
+                    "blocking": {"type": "boolean"},
+                },
+                "required": ["question", "proposal", "source", "blocking"],
+            },
+        },
+    },
+    "required": ["summary", "questions"],
+}
+APPLY_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "integer"},
+                    "status": {
+                        "type": "string",
+                        "enum": ["confirmed", "answered", "rejected", "out_of_scope", "pending"],
+                    },
+                    "answer": _OPTIONAL_TEXT,
+                },
+                "required": ["id", "status", "answer"],
+            },
+        }
+    },
+    "required": ["items"],
+}
+CHECKLIST_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "ready": {"type": "boolean"},
+        "missing": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["ready", "missing"],
+}
+STORY_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {"markdown": {"type": "string"}},
+    "required": ["markdown"],
+}
+
+
+def usage_entry(node: str, response: LlmResponse) -> dict[str, Any]:
+    return {
+        "node": node,
+        "model": response.model,
+        "input_tokens": response.input_tokens,
+        "output_tokens": response.output_tokens,
+        "cost": response.cost,
+    }
+
+
+def make_read_context(tracker: TrackerClient) -> Node:
+    def read_context(state: RefineState) -> dict[str, Any]:
+        try:
+            card = tracker.get_card(state["card_id"])
+        except ClientError as exc:
+            return {"error": str(exc)}
+
+        parts = [
+            f"Work item #{card.id}: {card.title} (type: {card.type}). "
+            "The tracker client gives only the title and the type."
+        ]
+        if extra := state.get("extra_context", "").strip():
+            parts.append(extra)
+        return {"card_title": card.title, "context": "\n\n".join(parts)}
+
+    return read_context
+
+
+def make_round(llm: LlmClient, language: str) -> Node:
+    def round_(state: RefineState) -> dict[str, Any]:
+        try:
+            response = llm.complete(build_round_prompt(state, language), "Medium", ROUND_SCHEMA)
+            data = parse_json(response.response)
+            items = normalize_questions(data.get("questions"))
+        except ClientError as exc:
+            return {"error": str(exc)}
+
+        return {
+            "round_number": state.get("round_number", 0) + 1,
+            "summary": str(data.get("summary", "")).strip(),
+            "items": items,
+            "usage": [usage_entry("round", response)],
+        }
+
+    return round_
+
+
+def make_save_progress(store: StoryStore) -> Node:
+    def save_progress(state: RefineState) -> dict[str, Any]:
+        try:
+            path = store.save(state["card_id"], PROGRESS_FILENAME, render_refinement(state))
+        except ClientError as exc:
+            return {"error": str(exc)}
+        return {"saved_path": str(path)}
+
+    return save_progress
+
+
+def human_reply(state: RefineState) -> dict[str, Any]:
+    """Pauses the graph until the user answers. It has no side effects before the interrupt."""
+    reply = interrupt(
+        {
+            "kind": "reply",
+            "round": state["round_number"],
+            "summary": state.get("summary", ""),
+            "items": state.get("items", []),
+        }
+    )
+    return {"reply": reply}
+
+
+def make_apply(llm: LlmClient) -> Node:
+    def apply(state: RefineState) -> dict[str, Any]:
+        reply = state.get("reply") or {}
+        if reply.get("action") == "stop":
+            return {"outcome": "stopped"}
+
+        text = str(reply.get("text", "")).strip()
+        items = state.get("items", [])
+        decisions = state.get("decisions", [])
+        excluded = state.get("out_of_scope", [])
+        round_number = state.get("round_number", 0)
+        if not text:
+            return {}
+
+        if is_plain_ok(text):
+            confirmed, remaining = confirm_proposals(items, decisions, round_number)
+            return {"decisions": confirmed, "items": remaining}
+        if is_plain_out_of_scope(text):
+            exclusions, remaining = exclude_all(items, excluded, round_number)
+            return {"out_of_scope": exclusions, "items": remaining}
+
+        # Numbered lines that are only "ok" or "out of scope" are read in code; the model is
+        # asked only about what is left, and not at all when nothing is left.
+        entries = classify_trivial(items, text)
+        numbered = parse_numbered(text)
+        known = {item["id"] for item in items}
+        if numbered:
+            to_ask = [
+                item for item in items if item["id"] in numbered and item["id"] not in entries
+            ]
+            need_model = bool(to_ask) or not (set(numbered) & known)
+            to_ask = to_ask or items
+        else:
+            to_ask, need_model = items, True
+
+        usage: list[dict[str, Any]] = []
+        classified = list(entries.values())
+        if need_model:
+            try:
+                response = llm.complete(build_apply_prompt(to_ask, text), "Low", APPLY_SCHEMA)
+                data = parse_json(response.response)
+            except ClientError as exc:
+                return {"error": str(exc)}
+            model_entries = data.get("items")
+            if isinstance(model_entries, list):
+                classified += [
+                    e for e in model_entries if not (isinstance(e, dict) and e.get("id") in entries)
+                ]
+            usage.append(usage_entry("apply", response))
+
+        confirmed, exclusions, remaining = apply_classification(
+            items, classified, decisions, excluded, round_number
+        )
+        result: dict[str, Any] = {
+            "decisions": confirmed,
+            "out_of_scope": exclusions,
+            "items": remaining,
+        }
+        if usage:
+            result["usage"] = usage
+        return result
+
+    return apply
+
+
+def make_checklist(llm: LlmClient) -> Node:
+    def checklist(state: RefineState) -> dict[str, Any]:
+        blocking = [item["question"] for item in state.get("items", []) if item["blocking"]]
+        if blocking:
+            return {"ready": False, "missing": blocking}
+        if not state.get("decisions"):
+            return {"ready": False, "missing": ["No business decision is confirmed yet."]}
+
+        try:
+            response = llm.complete(build_checklist_prompt(state), "Medium", CHECKLIST_SCHEMA)
+            data = parse_json(response.response)
+        except ClientError as exc:
+            return {"error": str(exc)}
+
+        raw_missing = data.get("missing")
+        missing = [str(m).strip() for m in raw_missing if str(m).strip()] if raw_missing else []
+        # The model proposes; the rule decides: no "ready" while something is missing.
+        ready = data.get("ready") is True and not missing
+        return {"ready": ready, "missing": missing, "usage": [usage_entry("checklist", response)]}
+
+    return checklist
+
+
+def confirm_close(state: RefineState) -> dict[str, Any]:
+    """The user decides when the story is closed. No side effects before the interrupt."""
+    value = interrupt(
+        {
+            "kind": "close",
+            "decisions": state.get("decisions", []),
+            "out_of_scope": state.get("out_of_scope", []),
+            "items": state.get("items", []),
+        }
+    )
+    action = value.get("action") if isinstance(value, dict) else None
+    return {"close_action": "close" if action == "close" else "continue"}
+
+
+def make_compose(llm: LlmClient, store: StoryStore) -> Node:
+    def compose(state: RefineState) -> dict[str, Any]:
+        try:
+            response = llm.complete(build_story_prompt(state), "Medium", STORY_SCHEMA)
+            markdown = str(parse_json(response.response).get("markdown", "")).strip()
+            if not markdown:
+                raise ClientError("The LLM returned an empty story.")
+            path = store.save(state["card_id"], STORY_FILENAME, markdown + "\n")
+        except ClientError as exc:
+            return {"error": str(exc)}
+
+        return {
+            "story_path": str(path),
+            "outcome": "ready",
+            "usage": [usage_entry("compose", response)],
+        }
+
+    return compose

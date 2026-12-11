@@ -1,0 +1,218 @@
+from langgraph.types import Command
+
+from tests.refine_feature.conftest import (
+    apply_json,
+    checklist_json,
+    question,
+    round_json,
+    story_json,
+)
+
+
+def interrupt_payload(result: dict) -> dict:
+    return result["__interrupt__"][0].value
+
+
+def start(graph, config, extra: str = "") -> dict:
+    return graph.invoke({"card_id": 39, "extra_context": extra}, config)
+
+
+def test_first_round_saves_progress_and_waits_for_the_reply(make_graph, store, config):
+    graph, llm = make_graph([round_json(question("Who?", "Both"))])
+
+    result = start(graph, config)
+
+    payload = interrupt_payload(result)
+    assert payload["kind"] == "reply"
+    assert payload["round"] == 1
+    assert (39, "refinement.md") in store.files
+    assert (39, "story.en.md") not in store.files
+    assert len(llm.calls) == 1
+
+
+def test_ok_confirms_the_proposals_without_calling_the_llm_to_read_the_reply(make_graph, config):
+    graph, llm = make_graph(
+        [round_json(question("Who?", "Both")), checklist_json(True), story_json()]
+    )
+    start(graph, config)
+
+    result = graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    assert interrupt_payload(result)["kind"] == "close"
+    assert [call[1] for call in llm.calls] == ["Medium", "Medium"]
+
+
+def test_closing_writes_the_story_after_the_user_confirms(make_graph, store, config):
+    graph, _ = make_graph(
+        [round_json(question("Who?", "Both")), checklist_json(True), story_json("# My story")]
+    )
+    start(graph, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    assert (39, "story.en.md") not in store.files
+
+    result = graph.invoke(Command(resume={"action": "close"}), config)
+
+    assert result["outcome"] == "ready"
+    assert store.files[(39, "story.en.md")] == "# My story\n"
+
+
+def test_a_blocking_question_without_proposal_sends_the_graph_to_another_round(make_graph, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Who?", "Both"), question("Which menu?")),
+            round_json(question("Which menu?", "The whole week")),
+        ]
+    )
+    start(graph, config)
+
+    result = graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    payload = interrupt_payload(result)
+    assert payload["kind"] == "reply"
+    assert payload["round"] == 2
+    assert len(llm.calls) == 2
+    assert "Who? -> Both" in llm.calls[1][0]
+
+
+def test_a_partial_reply_is_read_with_the_cheap_complexity(make_graph, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Q one", "A"), question("Q two", "B")),
+            apply_json(
+                {"id": 1, "status": "confirmed", "answer": None},
+                {"id": 2, "status": "rejected", "answer": None},
+            ),
+            round_json(question("Q two")),
+        ]
+    )
+    start(graph, config)
+
+    result = graph.invoke(Command(resume={"action": "reply", "text": "la 1 vale, la 2 no"}), config)
+
+    assert llm.calls[1][1] == "Low"
+    assert "Q one -> A" in llm.calls[2][0]
+    assert "the user rejected the previous proposal" in llm.calls[2][0]
+    assert interrupt_payload(result)["round"] == 2
+
+
+def test_stopping_ends_without_writing_the_story(make_graph, store, config):
+    graph, llm = make_graph([round_json(question("Who?", "Both"))])
+    start(graph, config)
+
+    result = graph.invoke(Command(resume={"action": "stop"}), config)
+
+    assert result["outcome"] == "stopped"
+    assert (39, "story.en.md") not in store.files
+    assert len(llm.calls) == 1
+
+
+def test_declining_to_close_goes_back_to_another_round(make_graph, store, config):
+    graph, _ = make_graph(
+        [
+            round_json(question("Who?", "Both")),
+            checklist_json(True),
+            round_json(question("Anything else?", "No", blocking=False)),
+        ]
+    )
+    start(graph, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    result = graph.invoke(Command(resume={"action": "continue"}), config)
+
+    assert interrupt_payload(result)["round"] == 2
+    assert (39, "story.en.md") not in store.files
+
+
+def test_a_tracker_failure_ends_with_an_error_and_never_calls_the_llm(make_graph, tracker, config):
+    tracker.card = None
+    tracker.error = "Work item not found"
+    graph, llm = make_graph([round_json()])
+
+    result = start(graph, config)
+
+    assert result["error"] == "Work item not found"
+    assert llm.calls == []
+
+
+def test_an_llm_failure_ends_with_an_error_and_writes_nothing(make_graph, store, config):
+    graph, _ = make_graph([round_json()], llm_error="The LLM CLI failed (502)")
+
+    result = start(graph, config)
+
+    assert "502" in result["error"]
+    assert store.files == {}
+
+
+def test_out_of_scope_replies_are_read_in_code_and_shown_when_closing(make_graph, store, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Who?", "Both"), question("Pantry?"), question("Prices?")),
+            checklist_json(True),
+            story_json(),
+        ]
+    )
+    start(graph, config)
+
+    result = graph.invoke(
+        Command(
+            resume={
+                "action": "reply",
+                "text": "1. ok\n2. Fuera de alcance por ahora.\n3. Fuera de alcance por ahora.",
+            }
+        ),
+        config,
+    )
+
+    payload = interrupt_payload(result)
+    assert payload["kind"] == "close"
+    assert [d["question"] for d in payload["decisions"]] == ["Who?"]
+    assert [d["question"] for d in payload["out_of_scope"]] == ["Pantry?", "Prices?"]
+    assert [call[1] for call in llm.calls] == ["Medium", "Medium"]  # no call to read the reply
+
+
+def test_the_story_prompt_receives_the_exclusions_apart_from_the_decisions(make_graph, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Who?", "Both"), question("Pantry?")),
+            checklist_json(True),
+            story_json(),
+        ]
+    )
+    start(graph, config)
+    graph.invoke(
+        Command(resume={"action": "reply", "text": "1. ok\n2. Fuera de alcance por ahora."}), config
+    )
+
+    graph.invoke(Command(resume={"action": "close"}), config)
+
+    story_prompt = llm.calls[-1][0]
+    assert "# Out of scope (chosen by the user)\n- Pantry?" in story_prompt
+    assert "Pantry? ->" not in story_prompt
+    assert '"Confirmed decisions" lists only the confirmed decisions' in story_prompt
+
+
+def test_a_numbered_reply_with_free_text_asks_the_model_only_about_those_lines(make_graph, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Q one", "A"), question("Q two"), question("Q three")),
+            apply_json({"id": 2, "status": "answered", "answer": "Both can"}),
+            checklist_json(True),
+        ]
+    )
+    start(graph, config)
+
+    graph.invoke(
+        Command(
+            resume={
+                "action": "reply",
+                "text": "1. ok\n2. los dos pueden\n3. Fuera de alcance por ahora.",
+            }
+        ),
+        config,
+    )
+
+    apply_prompt = llm.calls[1][0]
+    assert "2. Q two" in apply_prompt
+    assert "Q one" not in apply_prompt
+    assert "Q three" not in apply_prompt

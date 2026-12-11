@@ -118,3 +118,16 @@ def test_load_llm_settings_reads_the_environment_variables():
 def test_load_llm_settings_treats_a_blank_api_key_as_missing():
     with pytest.raises(ConfigError, match="LLM_API_KEY"):
         load_llm_settings({"LLM_API_KEY": "   "})
+
+
+def test_load_settings_without_the_llm_key_is_allowed_when_it_is_not_required():
+    environ = {"GITHUB_TOKEN": "token"}
+
+    settings = load_settings(environ, tracker="github", require_llm=False)
+
+    assert settings.llm.api_key == ""
+
+
+def test_load_settings_still_requires_the_llm_key_by_default():
+    with pytest.raises(ConfigError, match="LLM_API_KEY"):
+        load_settings({"GITHUB_TOKEN": "token"}, tracker="github")

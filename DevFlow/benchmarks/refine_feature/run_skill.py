@@ -1,0 +1,94 @@
+"""Runs the refine-feature skill through `claude -p` with a simulated product owner.
+
+Usage: python run_skill.py <scenario> <run>
+The skill is the user-level `refine-feature` skill, as it would be used in a real session.
+"""
+
+import shutil
+import sys
+import time
+from pathlib import Path
+
+from common import RESULTS, claude, load_scenario, simulated_reply, token_counts, write_summary
+
+MAX_TURNS = 6
+SKILL_FLAGS = [
+    "--model",
+    "sonnet",
+    "--allowedTools",
+    "Read Write Edit Glob Grep",
+    "--disallowedTools",
+    "Bash PowerShell",
+]
+
+
+def first_prompt(scenario: dict) -> str:
+    return (
+        f"/refine-feature {scenario['card_id']} {scenario['title']}\n\n"
+        "Notes for this run: the repository does not use story branches, so save in the "
+        "current folder (docs/stories). Run only the refinement; do not commit, push or open "
+        "pull requests. There is no tracker access; this is the tracker information:\n\n"
+        + scenario["context"]
+    )
+
+
+def find_story(out: Path) -> Path | None:
+    return next(out.glob("docs/stories/*/story.*.md"), None)
+
+
+def main(scenario_name: str, run: str) -> None:
+    scenario = load_scenario(scenario_name)
+    out = RESULTS / scenario_name / f"skill-{run}"
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    turns: list[dict] = []
+    session_id = None
+    prompt = first_prompt(scenario)
+    started = time.time()
+    closed = False
+    for turn in range(1, MAX_TURNS + 1):
+        extra = SKILL_FLAGS + (["--resume", session_id] if session_id else [])
+        data = claude(prompt, out, extra)
+        session_id = data["session_id"]
+        inputs, outputs = token_counts(data)
+        turns.append(
+            {
+                "turn": turn,
+                "input_tokens": inputs,
+                "output_tokens": outputs,
+                # total_cost_usd of a resumed session is cumulative.
+                "cost_so_far": data.get("total_cost_usd", 0.0),
+            }
+        )
+        story = find_story(out)
+        if story and "Ready for technical planning" in story.read_text(encoding="utf-8"):
+            closed = True
+            break
+        if turn < MAX_TURNS:
+            prompt = simulated_reply(scenario["facts"], str(data.get("result", "")))
+
+    story = find_story(out)
+    write_summary(
+        out,
+        {
+            "variant": "skill",
+            "scenario": scenario_name,
+            "run": run,
+            "closed": closed,
+            "interactions": len(turns) - 1 if closed else len(turns),
+            "calls": len(turns),
+            "seconds": round(time.time() - started, 1),
+            "input_tokens": sum(t["input_tokens"] for t in turns),
+            "output_tokens": sum(t["output_tokens"] for t in turns),
+            "cost": round(turns[-1]["cost_so_far"], 4),
+            "story": str(story.relative_to(out)) if story else None,
+            "by_turn": turns,
+        },
+    )
+    print(f"skill {scenario_name} {run}: closed={closed}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

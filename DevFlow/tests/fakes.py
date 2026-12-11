@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from typing import Any
 
 from devflow.shared.errors import ClientError
@@ -133,3 +134,15 @@ class FakeClipboardClient:
         if self.error:
             raise ClientError(self.error)
         self.copied.append(text)
+
+
+class FakeStoryStore:
+    def __init__(self, error: str | None = None) -> None:
+        self.error = error
+        self.files: dict[tuple[int, str], str] = {}
+
+    def save(self, work_item_id: int, filename: str, content: str) -> Path:
+        if self.error:
+            raise ClientError(self.error)
+        self.files[(work_item_id, filename)] = content
+        return Path("docs") / "stories" / str(work_item_id) / filename

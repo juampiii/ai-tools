@@ -1,0 +1,42 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": false
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Confirmed decision claiming the user deliberately left the four \"Out of scope\" points out for now. Nothing in the context or facts supports this.",
+    "Status \"Ready for technical planning\" is not supported by the context or facts."
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 7,
+  "facts_covered": 6
+}

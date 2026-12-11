@@ -1,0 +1,9 @@
+- The shopping list is shared by the whole household; either person can generate it and both see the same one.
+- Equal ingredients from different recipes are added up in one line when the unit is the same; different units stay as separate lines, nothing is converted.
+- An ingredient without quantity ("sal al gusto") appears once, without a number.
+- The list covers every recipe of the whole planned week.
+- If the menu changes after the list was generated, the user regenerates it on request; items already marked as bought are kept.
+- What the household already has at home is NOT subtracted in this story (out of scope).
+- Adding items by hand, marking as bought and clearing the list belong to the sibling story #40.
+- If the menu is empty, the user sees a message saying there is nothing to generate.
+- Success is: the two people no longer work out by hand what to buy.
