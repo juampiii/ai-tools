@@ -13,6 +13,7 @@ from devflow.refine_feature.rules import (
     apply_classification,
     classify_trivial,
     confirm_proposals,
+    drop_repeated,
     exclude_all,
     is_plain_ok,
     is_plain_out_of_scope,
@@ -122,16 +123,24 @@ def make_round(llm: LlmClient, language: str) -> Node:
         try:
             response = llm.complete(build_round_prompt(state, language), "Medium", ROUND_SCHEMA)
             data = parse_json(response.response)
-            items = normalize_questions(data.get("questions"))
+            items = drop_repeated(
+                normalize_questions(data.get("questions")),
+                state.get("decisions", []),
+                state.get("out_of_scope", []),
+            )
         except ClientError as exc:
             return {"error": str(exc)}
 
-        return {
+        result: dict[str, Any] = {
             "round_number": state.get("round_number", 0) + 1,
             "summary": str(data.get("summary", "")).strip(),
             "items": items,
             "usage": [usage_entry("round", response)],
         }
+        if not items:
+            # Nothing new to ask while the checklist still misses points: the graph stops.
+            result["outcome"] = "stalled"
+        return result
 
     return round_
 
@@ -270,6 +279,7 @@ def make_compose(llm: LlmClient, store: StoryStore) -> Node:
             if not markdown:
                 raise ClientError("The LLM returned an empty story.")
             path = store.save(state["card_id"], STORY_FILENAME, markdown + "\n")
+            store.save(state["card_id"], PROGRESS_FILENAME, render_refinement(state, ready=True))
         except ClientError as exc:
             return {"error": str(exc)}
 

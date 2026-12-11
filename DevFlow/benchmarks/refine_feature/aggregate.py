@@ -26,7 +26,9 @@ def main() -> None:
         "| Out tokens | Cost ($) | Facts | Invented | Clarity | Testable | Complete |"
     )
     print("|" + " --- |" * 15)
-    for row in sorted(rows, key=lambda r: (LEVELS.index(r["scenario"]), r["variant"], r["run"])):
+    for row in sorted(
+        rows, key=lambda r: (LEVELS.index(r["scenario"]), r["variant"], int(r["run"]))
+    ):
         judge = row["judge"]
         facts = f"{judge['facts_covered']}/{judge['facts_total']}" if judge else "-"
         invented = len(judge["invented"]) if judge else "-"

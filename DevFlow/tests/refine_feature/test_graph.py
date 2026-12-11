@@ -216,3 +216,44 @@ def test_a_numbered_reply_with_free_text_asks_the_model_only_about_those_lines(m
     assert "2. Q two" in apply_prompt
     assert "Q one" not in apply_prompt
     assert "Q three" not in apply_prompt
+
+
+def test_a_round_that_only_repeats_decided_questions_stops_instead_of_asking_again(
+    make_graph, config
+):
+    graph, llm = make_graph(
+        [
+            round_json(question("Who can generate the list?", "Both"), question("Menu part?")),
+            round_json(question("Who can generate the list?")),
+        ]
+    )
+    start(graph, config)
+
+    result = graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    assert "__interrupt__" not in result
+    assert result["outcome"] == "stalled"
+    assert len(llm.calls) == 2
+
+
+def test_closing_saves_the_progress_as_ready(make_graph, store, config):
+    graph, _ = make_graph(
+        [round_json(question("Who?", "Both")), checklist_json(True), story_json()]
+    )
+    start(graph, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    graph.invoke(Command(resume={"action": "close"}), config)
+
+    assert "**Status:** Ready for technical planning" in store.files[(39, "refinement.md")]
+
+
+def test_the_first_round_prompt_asks_for_the_basics_before_the_edge_cases(make_graph, config):
+    graph, llm = make_graph([round_json(question("Who?", "Both"))])
+
+    start(graph, config)
+
+    prompt = llm.calls[0][0]
+    assert "Ask the basics first" in prompt
+    assert "This is round 1." in prompt
+    assert 'Never add notes such as "pending' in prompt

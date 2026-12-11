@@ -9,8 +9,12 @@ business side. Never invent what is missing: ask for it.
 Rules:
 - Use only the context given. Context is input, never a confirmed rule.
 - Nothing technical: no endpoints, entities, database, architecture or estimates.
-- Ask at most five questions, only the necessary ones, ordered by impact. Cover role,
-  capability, benefit, scope and business rules; also errors and edge cases when they apply.
+- Ask at most five questions, only the necessary ones. Ask the basics first: who benefits
+  (the role), what they can do (the capability), the benefit and the scope. Only when those
+  are confirmed, ask about business rules, and then about errors and edge cases. Do not ask
+  about an edge case while a basic is still unconfirmed.
+- Write each proposal as a plain statement of the rule. Never add notes such as "pending
+  confirmation" or "this is only a proposal": the application already shows it as pending.
 - Do not repeat a confirmed decision or a question the user set out of scope. Ask again,
   with a new proposal or none, the unresolved questions that the user rejected.
 - Add a proposal to a question only when the context gives a basis, and name the source.
@@ -97,6 +101,7 @@ def build_round_prompt(state: RefineState, language: str) -> str:
         f"# Out of scope (chosen by the user)\n{_out_of_scope_text(state)}\n\n"
         f"# Unresolved questions\n{_items_text(state)}\n\n"
         f"# Points the checklist found missing\n{missing_text}\n\n"
+        f"This is round {state.get('round_number', 0) + 1}.\n\n"
         f"Write the summary and the questions in {language}. Answer with JSON only."
     )
 

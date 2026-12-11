@@ -1,6 +1,8 @@
 """Runs every scenario with both variants, a few at a time.
 
-Usage: python run_all.py [runs] [workers]   (defaults: 2 runs, 3 workers)
+Usage: python run_all.py [runs] [workers] [variants]
+Defaults: 2 runs, 3 workers, variants "graph,skill". A variant that starts with "graph" runs
+the graph and is also the label of its results (for example "graph-v2").
 """
 
 import subprocess
@@ -13,9 +15,10 @@ from common import HERE, SCENARIOS
 
 def run_task(task: tuple[str, str, str]) -> str:
     variant, scenario, run = task
-    script = HERE / f"run_{variant}.py"
+    script = HERE / ("run_graph.py" if variant.startswith("graph") else "run_skill.py")
+    args = [scenario, run] + ([variant] if variant.startswith("graph") else [])
     done = subprocess.run(
-        [sys.executable, str(script), scenario, run],
+        [sys.executable, str(script), *args],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -30,12 +33,13 @@ def run_task(task: tuple[str, str, str]) -> str:
 def main() -> None:
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+    variants = (sys.argv[3] if len(sys.argv) > 3 else "graph,skill").split(",")
     scenarios = sorted(p.name for p in SCENARIOS.iterdir() if p.is_dir())
     tasks = [
         (variant, scenario, str(run))
         for run in range(1, runs + 1)
         for scenario in scenarios
-        for variant in ("graph", "skill")
+        for variant in variants
     ]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(run_task, tasks))

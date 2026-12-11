@@ -109,6 +109,10 @@ def run(
     if result.get("outcome") == "ready":
         print(f"\nStory written: {result['story_path']}")
         return 0
+    if result.get("outcome") == "stalled":
+        print(f"\nNothing new to ask, but the story is not ready. Missing: {result.get('missing')}")
+        print(f"Progress saved in: {result.get('saved_path')}")
+        return 0
     if result.get("outcome") == "stopped":
         print(f"\nPaused. Progress saved in: {result.get('saved_path')}")
         return 0

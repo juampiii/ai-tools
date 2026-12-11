@@ -2,6 +2,7 @@
 
 import json
 import re
+from difflib import SequenceMatcher
 from typing import Any
 
 from devflow.refine_feature.state import Decision, Item, RefineState
@@ -22,6 +23,14 @@ OUT_OF_SCOPE_PHRASES = {
 }
 STATUSES = {"confirmed", "answered", "rejected", "out_of_scope", "pending"}
 OUT_OF_SCOPE_NOTE = "Out of scope for now."
+SIMILAR_QUESTION_RATIO = 0.8
+_DISCLAIMER = re.compile(
+    r"(es solo una propuesta|solo es una propuesta|pendiente de confirm|hay que confirmar|"
+    r"por confirmar|a confirmar|pending confirmation|to be confirmed|must be confirmed|"
+    r"is only a proposal|just a proposal)",
+    re.IGNORECASE,
+)
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 _NUMBERED_LINE = re.compile(r"^\s*(\d+)\s*[.)]\s*(.+?)\s*$", re.MULTILINE)
 
 
@@ -68,6 +77,51 @@ def classify_trivial(items: list[Item], text: str) -> dict[int, dict[str, Any]]:
     return entries
 
 
+def clean_proposal(text: str) -> str | None:
+    """Removes the "pending confirmation" disclaimers the model writes inside a proposal.
+
+    The disclaimer is the app's job (the proposal is shown as pending), and it must not end up
+    in a confirmed decision. Parentheses and sentences that carry it are dropped.
+    """
+    without_parentheses = re.sub(
+        r"\s*[(\[][^)\]]*" + _DISCLAIMER.pattern + r"[^)\]]*[)\]]",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+    sentences = _SENTENCE_END.split(without_parentheses.strip())
+    kept = [s for s in sentences if not _DISCLAIMER.search(s)]
+    return " ".join(kept).strip() or None
+
+
+def _same_question(first: str, second: str) -> bool:
+    a = " ".join(re.sub(r"[^\w ]+", " ", first.lower()).split())
+    b = " ".join(re.sub(r"[^\w ]+", " ", second.lower()).split())
+    return bool(a and b) and SequenceMatcher(None, a, b).ratio() >= SIMILAR_QUESTION_RATIO
+
+
+def drop_repeated(
+    items: list[Item], decisions: list[Decision], excluded: list[Decision]
+) -> list[Item]:
+    """Removes the questions that repeat one that is already confirmed or set out of scope.
+
+    A question counts as repeated when its text is very similar (or equal) to a decided one
+    or to an earlier question of the same round. The ids are renumbered from 1.
+
+    This is only a net for near-duplicates: a paraphrase with different words is not caught.
+    The main protection is that confirmed decisions reach the next round as clean text.
+    """
+    known = [d["question"] for d in decisions] + [d["question"] for d in excluded]
+    kept: list[Item] = []
+    for item in items:
+        if any(_same_question(item["question"], other) for other in known):
+            continue
+        if any(_same_question(item["question"], other["question"]) for other in kept):
+            continue
+        kept.append({**item, "id": len(kept) + 1})
+    return kept
+
+
 def normalize_questions(raw: Any) -> list[Item]:
     """Turns the model's questions into items with ids 1..n, at most MAX_QUESTIONS."""
     if not isinstance(raw, list):
@@ -86,7 +140,7 @@ def normalize_questions(raw: Any) -> list[Item]:
             {
                 "id": len(items) + 1,
                 "question": question,
-                "proposal": str(proposal).strip() or None if proposal else None,
+                "proposal": clean_proposal(str(proposal)) if proposal else None,
                 "source": str(source).strip() or None if source else None,
                 "blocking": entry.get("blocking") is not False,
                 "status": "pending",
@@ -173,15 +227,15 @@ def apply_classification(
     return confirmed, exclusions, remaining
 
 
-def render_refinement(state: RefineState) -> str:
-    """Markdown with the progress of the refinement; saved after each round."""
+def render_refinement(state: RefineState, ready: bool = False) -> str:
+    """Markdown with the progress of the refinement; saved after each round and when closing."""
     decisions = state.get("decisions", [])
     exclusions = state.get("out_of_scope", [])
     items = state.get("items", [])
     lines = [
         f"# Refinement of #{state.get('card_id')}: {state.get('card_title', '')}",
         "",
-        "**Status:** Needs refinement",
+        f"**Status:** {'Ready for technical planning' if ready else 'Needs refinement'}",
         f"**Round:** {state.get('round_number', 0)}",
         "",
         "## Confirmed decisions",

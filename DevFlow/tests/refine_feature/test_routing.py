@@ -47,3 +47,7 @@ def test_route_after_checklist_ends_after_the_maximum_number_of_rounds():
 def test_route_after_confirm_close_composes_only_when_the_user_closes():
     assert route_after_confirm_close({"close_action": "close"}) == "compose"
     assert route_after_confirm_close({"close_action": "continue"}) == "round"
+
+
+def test_route_after_round_ends_when_there_is_nothing_new_to_ask():
+    assert route_after_round({"outcome": "stalled"}) == END

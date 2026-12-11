@@ -1,32 +1,39 @@
 # Refine-feature: LangGraph graph vs skill
 
-Status: measured. Branch: `feature/devflow-refine-feature-graph`. Date: 2026-12-11.
+Status: measured twice. Branch: `feature/devflow-refine-feature-graph`. Date: 2026-12-11.
 
 This report compares two ways of running the business refinement of a story: the
 `refine-feature` skill used through Claude Code, and the `refine-feature` graph of
 DevFlow (see [the proposal](refine-feature-graph-proposal.md)). Everything needed to
 repeat it is in [`benchmarks/refine_feature/`](../benchmarks/refine_feature/README.md).
 
+Three variants appear in the tables:
+
+- `skill`: the skill through `claude -p`.
+- `graph`: the first version of the graph (first measurement).
+- `graph-v2`: the graph after fixing the four defects that the first measurement found.
+
 ## Summary
 
-- **Cost.** The graph is cheaper in the three scenarios, and the gap grows with the
-  complexity of the story: 20 % cheaper on the simple one, 35 % on the normal one and
-  56 % on the complex one. The cost of the graph is almost flat (about 0.17 to 0.20 USD);
-  the cost of the skill grows with the number of turns, because every turn carries the
-  whole conversation and the fixed context of Claude Code.
-- **Closing.** The graph closed 6 of 6 runs. The skill closed 5 of 6; in the other one it
-  stopped at six turns without marking the story as ready.
-- **Quality is not better.** The judge found the graph and the skill equal in clarity,
-  testability and completeness (all around 4 out of 5). The graph covered fewer of the
-  confirmed facts in the normal scenario (61 % against 89 %) and slightly fewer in the
-  complex one (81 % against 85 %); in the simple one it covered more (100 % against 93 %). It invented fewer rules than the skill in the simple scenario (0
-  against 2 per story).
-- **Speed.** The graph was slower on the simple scenario (108 s against 78 s) and faster
-  on the complex one (122 s against 216 s).
-- **Conclusion.** The graph is a clear saving of cost on normal and complex stories, and
-  it keeps the closing under rules in code. It does not improve the content of the story,
-  and on a simple story the skill is as cheap and faster. The benchmark also found defects
-  in the graph (see "Defects found in the graph").
+- **Cost.** The graph is clearly cheaper than the skill, and the gap grows with the
+  complexity of the story. With the corrected graph (`graph-v2`): 38 % cheaper on the
+  simple scenario, 42 % on the normal one and 54 % on the complex one. The cost of the
+  graph stays between 0.13 and 0.20 USD; the cost of the skill goes from 0.21 to 0.44 USD,
+  because every turn carries the whole conversation and the fixed context of Claude Code.
+- **Closing.** `graph-v2` closed 9 of 9 runs, `graph` 6 of 6 and the skill 5 of 6.
+- **Quality, by scenario.** Against the skill, `graph-v2` covered more of the confirmed
+  facts on the normal scenario (96 % against 89 %), about the same on the simple one (90 %
+  against 93 %) and clearly fewer on the complex one (67 % against 85 %). On the complex
+  scenario it also invented one rule per story on average, where the skill invented none.
+  Clarity, testability and completeness were similar (about 4 out of 5).
+- **What the fixes did.** The first version missed many facts on the normal scenario (61 %).
+  After the fixes it covers 96 %. The disclaimers disappeared from the decisions. The
+  complex scenario got worse (81 % to 67 %), with only three runs and a wide spread (54 %
+  to 85 %), so I do not treat that change as certain.
+- **Conclusion.** The graph is a real saving of cost, and the saving is largest where the
+  skill is weakest (long refinements). It matches the skill in quality on simple and normal
+  stories. On a complex story it closes too early and misses facts, so the skill is still
+  the better tool there. See "A weakness the second measurement found".
 
 ## What was compared
 
@@ -52,7 +59,7 @@ answers that it is out of scope for now.
 | Normal | #39 Generate a shopping list from the weekly menu | 9 | Rules about quantities, units, regeneration and the boundary with a sibling story. |
 | Complex | #102 Invite people to the household and manage their access | 13 | Roles, invitation lifecycle, limits, leaving and removal, ownership transfer. |
 
-Each scenario and variant ran twice (12 runs), up to three at the same time.
+Runs per cell: 2 for `skill` and `graph`, 3 for `graph-v2`. Up to three ran at the same time.
 
 ### Measures
 
@@ -70,15 +77,18 @@ Each scenario and variant ran twice (12 runs), up to three at the same time.
 
 ## Results
 
-Averages per scenario and variant (two runs each):
+Averages per scenario and variant:
 
 | Scenario | Variant | Runs | Closed | Avg cost ($) | Avg seconds | Avg in+out tokens | Avg facts covered | Avg invented |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | simple | graph | 2 | 2/2 | 0.168 | 108 | 45972 | 100% | 0.0 |
+| simple | graph-v2 | 3 | 3/3 | 0.130 | 92 | 38426 | 90% | 0.3 |
 | simple | skill | 2 | 2/2 | 0.209 | 78 | 345870 | 93% | 2.0 |
 | normal | graph | 2 | 2/2 | 0.201 | 128 | 51834 | 61% | 0.5 |
+| normal | graph-v2 | 3 | 3/3 | 0.177 | 121 | 49557 | 96% | 0.7 |
 | normal | skill | 2 | 2/2 | 0.307 | 147 | 537832 | 89% | 0.0 |
 | complex | graph | 2 | 2/2 | 0.194 | 122 | 52938 | 81% | 0.0 |
+| complex | graph-v2 | 3 | 3/3 | 0.202 | 139 | 56695 | 67% | 1.0 |
 | complex | skill | 2 | 1/2 | 0.437 | 216 | 793207 | 85% | 0.0 |
 
 Every run:
@@ -87,71 +97,72 @@ Every run:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | simple | graph | 1 | yes | 4 | 9 | 123.8 | 40453 | 11128 | 0.1909 | 7/7 | 0 | 4 | 4 | 4 |
 | simple | graph | 2 | yes | 3 | 8 | 92.0 | 32028 | 8336 | 0.1452 | 7/7 | 0 | 5 | 4 | 4 |
+| simple | graph-v2 | 1 | yes | 2 | 5 | 66.3 | 20321 | 4584 | 0.0881 | 7/7 | 1 | 4 | 4 | 4 |
+| simple | graph-v2 | 2 | yes | 3 | 8 | 87.9 | 33404 | 7041 | 0.1341 | 5/7 | 0 | 4 | 4 | 3 |
+| simple | graph-v2 | 3 | yes | 4 | 9 | 122.7 | 40292 | 9637 | 0.1666 | 7/7 | 0 | 5 | 4 | 5 |
 | simple | skill | 1 | yes | 1 | 2 | 68.2 | 266466 | 6629 | 0.1836 | 7/7 | 2 | 5 | 5 | 5 |
 | simple | skill | 2 | yes | 2 | 3 | 86.8 | 410266 | 8378 | 0.2334 | 6/7 | 2 | 4 | 4 | 4 |
 | normal | graph | 1 | yes | 4 | 9 | 143.7 | 43103 | 13416 | 0.2248 | 5/9 | 0 | 4 | 4 | 3 |
 | normal | graph | 2 | yes | 3 | 8 | 112.2 | 36174 | 10975 | 0.1778 | 6/9 | 1 | 4 | 4 | 4 |
+| normal | graph-v2 | 1 | yes | 2 | 7 | 113.0 | 34163 | 10481 | 0.1641 | 9/9 | 0 | 5 | 5 | 5 |
+| normal | graph-v2 | 2 | yes | 2 | 7 | 105.1 | 34985 | 10721 | 0.1603 | 9/9 | 0 | 5 | 5 | 5 |
+| normal | graph-v2 | 3 | yes | 3 | 8 | 143.7 | 44365 | 13957 | 0.2073 | 8/9 | 2 | 4 | 4 | 4 |
 | normal | skill | 1 | yes | 2 | 3 | 137.9 | 560888 | 13012 | 0.3053 | 8/9 | 0 | 4 | 5 | 4 |
 | normal | skill | 2 | yes | 3 | 4 | 156.9 | 485963 | 15800 | 0.3083 | 8/9 | 0 | 4 | 4 | 4 |
 | complex | graph | 1 | yes | 3 | 8 | 136.6 | 45965 | 14113 | 0.2211 | 11/13 | 0 | 4 | 4 | 4 |
 | complex | graph | 2 | yes | 3 | 9 | 108.1 | 35013 | 10786 | 0.1666 | 10/13 | 0 | 4 | 4 | 4 |
+| complex | graph-v2 | 1 | yes | 2 | 7 | 128.2 | 35022 | 12399 | 0.175 | 7/13 | 2 | 4 | 3 | 4 |
+| complex | graph-v2 | 2 | yes | 2 | 7 | 117.1 | 36092 | 11534 | 0.1732 | 11/13 | 1 | 4 | 4 | 4 |
+| complex | graph-v2 | 3 | yes | 4 | 11 | 173.1 | 59526 | 15512 | 0.2586 | 8/13 | 0 | 4 | 3 | 3 |
 | complex | skill | 1 | no | 6 | 6 | 235.7 | 870525 | 23408 | 0.5025 | 11/13 | 0 | 4 | 4 | 4 |
 | complex | skill | 2 | yes | 4 | 5 | 195.6 | 674284 | 18197 | 0.3724 | 11/13 | 0 | 4 | 4 | 4 |
 
-## Reading the results
+## Defects of the first version and what happened
 
-- **Cost scales differently.** The graph pays for four to nine small calls; the skill pays
-  for a long conversation that grows with each turn. The more rounds a story needs, the
-  better the graph looks. With one or two turns the skill is cheaper per turn and the
-  difference is small.
-- **Fewer facts in the normal scenario.** In the graph runs the first rounds asked about
-  edge cases (for example ingredients without quantity) before the basics (who generates
-  the list, which part of the menu). The product owner only answers what is asked, so
-  several confirmed facts never reached the story. I only checked this in the first graph
-  run of the scenario; the questions of the skill runs were not kept, so I do not know what
-  it asked first. With two runs this could be partly chance, but the gap (3 or 4 facts
-  missing against 1) is larger than the differences in the other scenarios.
-- **Inventions.** The judge flagged two inventions per story in the simple scenario for
-  the skill: a rule about "levels of favourites" and, in one run, a "Ready for technical
-  planning" status with out-of-scope points that nobody confirmed. The graph had one
-  invention in total (an edge case about quantities without a unit).
-- **Closing under rules.** One skill run on the complex scenario ended without closing
-  after six turns. The graph has a limit of rounds and it asks the user before closing.
+| Defect | Fix | Evidence |
+| --- | --- | --- |
+| The model wrote "only a proposal, to be confirmed" inside proposals, and an "ok" copied it into the confirmed decisions | The prompt forbids it and the code removes those sentences from every proposal | 1 of 6 progress files of the first version had it; 0 of 9 of `graph-v2` |
+| A question that was already confirmed was asked again in the next round | A net in code drops near-duplicate questions; the main cause was the disclaimer above, which made the model think the decision was not confirmed | Covered by unit tests only. The runs did not count repeats, and the net does not catch paraphrases (the original case scores 0.6 on the similarity test, below the 0.8 threshold) |
+| `refinement.md` stayed stale after closing | Closing saves it again as "Ready for technical planning" | 9 of 9 `graph-v2` runs; none of the first version |
+| Edge cases were asked before the basics, so facts never reached the story | The prompt asks for role, capability, benefit and scope first, and the round number is given | Normal scenario: 61 % to 96 % of facts. No improvement on the complex scenario |
 
-## Defects found in the graph
+## A weakness the second measurement found
 
-The benchmark measured the graph as it was before these fixes. They were seen in the runs
-and are not fixed yet:
+On the complex scenario `graph-v2` closed after two to four interactions and left
+several confirmed facts out (the owner and member roles, one household per person, the
+rejection of addresses that already belong to another household, the success criterion).
+Two causes are likely, and neither was verified:
 
-1. **Disclaimers inside decisions.** The model writes proposals such as "...Es solo una
-   propuesta que hay que confirmar". When the user answers "ok", that sentence becomes part
-   of the confirmed decision and appears in `refinement.md`. The proposal text should be
-   cleaned, or the model told not to add disclaimers.
-2. **Repeated questions.** In at least one run (normal, graph run 1) a question was asked
-   again in the next round even though it already had a confirmed decision (ingredients
-   without quantity, asked in rounds 1 and 2). The "do not repeat" rule should be checked in code.
-3. **Stale progress file.** `refinement.md` is written after each round, but not after
-   closing. A closed story keeps a progress file that still lists open questions.
-4. **Coverage of the basics.** The round prompt should make sure that the role, the
-   capability and the benefit are asked in the first round.
+- The checklist judges only what is already decided, so it cannot know what was never asked.
+  A story with a decided role, capability, rules and criteria looks ready even if the
+  business has more rules.
+- Each round asks at most five questions, and the simulated product owner only answers what
+  is asked.
+
+Possible fixes, not done: ask the model, before closing, for the business areas it has not
+covered, or give the user the list of what was confirmed and let them add points before
+the close.
 
 ## Limits
 
-- Two runs per cell. A difference of one fact or one invention is within the noise.
+- Two or three runs per cell. A difference of one fact or one invention is within the noise,
+  and the complex scenario of `graph-v2` ranged from 54 % to 85 %.
 - The product owner and the judge are language models. The judge belongs to the same
-  family as both variants, and it was not checked against a human reviewer.
+  family as every variant, and it was not checked against a human reviewer.
 - The tracker is a text extract; real tracker reading, branches and pull requests were not
   part of the comparison. The skill had no shell access in these runs, so it could not do
   them either.
 - The skill ran from an empty folder with the user-level skills and memory of this
   machine, which is how it would run in a real session but includes that fixed context.
+- The questions asked in each run were not kept, so some explanations above are about
+  causes I inferred from the final documents.
 - Costs are at list price and depend on the models of the day.
 
 ## Recommendation
 
-1. Keep the skill as the reference for the process and for simple stories.
-2. Fix the four defects above, then repeat the benchmark (`run_all.py`, `judge.py`,
-   `aggregate.py`) to see whether the coverage gap closes.
-3. Use the graph when a story needs several rounds, or when the refinement must pause for
-   days. The next step for that is a persistent checkpointer, which the graph does not
-   have yet.
+1. Keep the skill as the reference for the process, and use it for complex stories.
+2. Use the graph for simple and normal stories, where it costs 40 % less and matches the
+   skill in quality, and when the refinement must pause for days (this needs a persistent
+   checkpointer, which the graph does not have yet).
+3. Before relying on the graph for complex stories, handle the early close described above
+   and repeat the benchmark with more runs per cell.

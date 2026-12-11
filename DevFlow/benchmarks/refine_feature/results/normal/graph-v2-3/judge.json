@@ -1,0 +1,50 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": false
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "When the same ingredient appears with a quantity in one recipe and without a quantity in another, it appears on two lines (one with quantity and unit, one without a number)",
+    "Edge case: when both people generate or regenerate the list at the same time, the household still has a single list that both see"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 9,
+  "facts_covered": 8
+}

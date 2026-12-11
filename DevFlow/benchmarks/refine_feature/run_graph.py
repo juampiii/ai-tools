@@ -1,6 +1,8 @@
 """Runs the refine-feature graph on a scenario with a simulated product owner.
 
-Usage: python run_graph.py <scenario> <run>
+Usage: python run_graph.py <scenario> <run> [label]
+
+The label names the variant ("graph" by default), to keep the results of several versions.
 """
 
 import sys
@@ -27,9 +29,9 @@ class StaticTracker:
         return Card(id=card_id, title=self._title, type="Issue")
 
 
-def main(scenario_name: str, run: str) -> None:
+def main(scenario_name: str, run: str, label: str = "graph") -> None:
     scenario = load_scenario(scenario_name)
-    out = RESULTS / scenario_name / f"graph-{run}"
+    out = RESULTS / scenario_name / f"{label}-{run}"
     out.mkdir(parents=True, exist_ok=True)
 
     graph = build_graph(
@@ -66,7 +68,7 @@ def main(scenario_name: str, run: str) -> None:
     write_summary(
         out,
         {
-            "variant": "graph",
+            "variant": label,
             "scenario": scenario_name,
             "run": run,
             "closed": result.get("outcome") == "ready",
@@ -81,8 +83,8 @@ def main(scenario_name: str, run: str) -> None:
             "by_node": usage,
         },
     )
-    print(f"graph {scenario_name} {run}: closed={result.get('outcome') == 'ready'}")
+    print(f"{label} {scenario_name} {run}: closed={result.get('outcome') == 'ready'}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

@@ -3,7 +3,9 @@ import pytest
 from devflow.refine_feature.rules import (
     apply_classification,
     classify_trivial,
+    clean_proposal,
     confirm_proposals,
+    drop_repeated,
     exclude_all,
     is_plain_ok,
     is_plain_out_of_scope,
@@ -220,3 +222,75 @@ def test_render_refinement_lists_the_exclusions_apart_from_the_decisions():
 
     assert "## Out of scope (chosen by the user)" in text
     assert "- Pantry? (round 2)" in text
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        (
+            "Both can generate it. Es solo una propuesta que hay que confirmar.",
+            "Both can generate it.",
+        ),
+        ("Both can generate it (pendiente de confirmar).", "Both can generate it."),
+        ("The list is shared. This is only a proposal, to be confirmed.", "The list is shared."),
+        (
+            "Sumar las cantidades si la unidad coincide.",
+            "Sumar las cantidades si la unidad coincide.",
+        ),
+        ("Es solo una propuesta.", None),
+    ],
+)
+def test_clean_proposal_removes_the_pending_disclaimers(raw, expected):
+    assert clean_proposal(raw) == expected
+
+
+def test_normalize_questions_cleans_the_disclaimer_of_each_proposal():
+    items = normalize_questions(
+        [{"question": "Who?", "proposal": "Both. (pendiente de confirmar)", "blocking": True}]
+    )
+
+    assert items[0]["proposal"] == "Both."
+
+
+def test_drop_repeated_removes_a_question_that_is_already_confirmed():
+    items = [item(1), item(2)]
+    items[0]["question"] = "¿Quién puede generar la lista de la compra?"
+    items[1]["question"] = "¿Qué pasa si el menú está vacío?"
+    decisions = [{"question": "¿Quién puede generar la lista?", "decision": "Both", "round": 1}]
+
+    kept = drop_repeated(items, decisions, [])
+
+    assert [i["question"] for i in kept] == ["¿Qué pasa si el menú está vacío?"]
+    assert kept[0]["id"] == 1
+
+
+def test_drop_repeated_removes_a_question_that_was_set_out_of_scope():
+    items = [item(1)]
+    items[0]["question"] = "Should the list subtract what is at home?"
+    excluded = [
+        {"question": "Should the list subtract what is at home?", "decision": "x", "round": 1}
+    ]
+
+    assert drop_repeated(items, [], excluded) == []
+
+
+def test_drop_repeated_removes_duplicates_inside_the_same_round():
+    first, second = item(1), item(2)
+    first["question"] = "Who can generate the list?"
+    second["question"] = "Who can generate the list ?"
+
+    assert len(drop_repeated([first, second], [], [])) == 1
+
+
+def test_drop_repeated_keeps_questions_that_are_different():
+    first, second = item(1), item(2)
+    first["question"] = "Who can generate the list?"
+    second["question"] = "What happens when the menu is empty?"
+
+    assert len(drop_repeated([first, second], [], [])) == 2
+
+
+def test_render_refinement_shows_the_ready_status_when_it_is_closed():
+    text = render_refinement({"card_id": 1, "decisions": [], "items": []}, ready=True)
+
+    assert "**Status:** Ready for technical planning" in text

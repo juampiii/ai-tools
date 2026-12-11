@@ -14,7 +14,9 @@ def route_after_read_context(state: RefineState) -> str:
 
 
 def route_after_round(state: RefineState) -> str:
-    return _next_or_end(state, "save_progress")
+    if state.get("error") or state.get("outcome") == "stalled":
+        return END
+    return "save_progress"
 
 
 def route_after_save_progress(state: RefineState) -> str:
