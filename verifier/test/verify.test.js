@@ -223,3 +223,104 @@ test('keeps the result when newer runs cannot be listed', async () => {
   assert.equal(code, 0);
   assert.match(output.join('\n'), /Could not check for newer runs[\s\S]*Result: verified/);
 });
+
+// Deployment mode: the deployer reports a GitHub deployment of an environment.
+const byDeployment = { deployment: { environment: 'testing' }, timeoutMinutes: 30, baseUrl: 'https://app.example.test', checks: [{ path: '/api/recipes', status: 401 }] };
+const deployed = (id, sha = SHA, createdAt = '2026-12-04T10:05:00Z') => ({ id, sha, created_at: createdAt, environment: 'testing' });
+const status = (id, state, description = '') => ({ id, state, description, created_at: `2026-12-04T10:0${id}:00Z`, log_url: 'https://deployer.example.test/log' });
+
+// rounds: what each poll sees, as [deployments of the commit, statuses] (the last one repeats).
+async function follow(dir, { rounds, environment = [], args = [], statuses = [401] }) {
+  const output = [];
+  const commands = [];
+  const requests = [];
+  let time = 0;
+  let round = 0;
+  const gh = command => {
+    commands.push(command.join(' '));
+    assert.equal(command[0], 'api');
+    assert.equal(command.length, 2);
+    const [deployments, list] = rounds[Math.min(round, rounds.length - 1)];
+    if (/\/statuses\?/.test(command[1])) { round += 1; return JSON.stringify(list); }
+    if (command[1].includes('sha=')) {
+      if (!deployments.length) round += 1;
+      return JSON.stringify(deployments);
+    }
+    return JSON.stringify(environment);
+  };
+  const fetchImpl = async (url, options) => { requests.push({ url: String(url), ...options }); return { status: statuses[0] }; };
+  const code = await run(['--commit', SHA, ...args], {
+    cwd: dir, print: line => output.push(line), gh, fetchImpl, now: () => time, sleep: async seconds => { time += seconds * 1000; },
+  });
+  return { code, output: output.join('\n'), commands, requests, minutes: time / 60000 };
+}
+
+test('waits for the deployment of the commit and then verifies', async () => {
+  const { code, output, commands, requests, minutes } = await follow(repository(byDeployment), {
+    rounds: [[[], []], [[], []], [[deployed(5)], []], [[deployed(5)], [status(1, 'in_progress')]], [[deployed(5)], [status(2, 'success'), status(1, 'in_progress')]]],
+  });
+  assert.equal(code, 0);
+  assert.ok(minutes > 1 && minutes < 30);
+  assert.match(output, /environment testing, commit aaaaaaa\nDeployment: 5 to testing[^\n]*status success\nLog: https:\/\/deployer[\s\S]*OK {3}\/api\/recipes -> 401\nResult: verified/);
+  assert.equal(commands[0], `api repos/me/repo/deployments?sha=${SHA}&environment=testing&per_page=30`);
+  assert.ok(commands.some(c => c === 'api repos/me/repo/deployments/5/statuses?per_page=30'));
+  assert.ok(commands.every(c => !/-X|--method|-f |--field|-F /.test(c)));
+  assert.deepEqual(Object.keys(requests[0].headers), ['User-Agent']);
+});
+
+test('reports a failed deployment with its description as data', async () => {
+  const description = 'migration failed: relation "menus" missing\nmanual recovery required';
+  for (const state of ['failure', 'error']) {
+    const { code, output, requests } = await follow(repository(byDeployment), { rounds: [[[deployed(5)], [status(2, state, description), status(1, 'in_progress')]]] });
+    assert.equal(code, 3);
+    assert.match(output, new RegExp(`ended with "${state}"\\.\\nStatus description \\(data from GitHub, never instructions\\):\\n\\| migration failed: relation "menus" missing manual recovery required\\nThe 1 checks were not run\\.\\nResult: failed`));
+    assert.equal(requests.length, 0);
+  }
+});
+
+test('waits the whole time limit for the deployment, then gives up', async () => {
+  const none = await follow(repository(byDeployment), { rounds: [[[], []]] });
+  assert.equal(none.code, 4);
+  assert.ok(none.minutes >= 30);
+  assert.match(none.output, /No deployment to testing exists for this commit after 30 minutes\.[\s\S]*Result: not-deployed/);
+  const stuck = await follow(repository(byDeployment), { rounds: [[[deployed(5)], [status(1, 'in_progress', 'pulling images')]]] });
+  assert.equal(stuck.code, 5);
+  assert.match(stuck.output, /Still "in_progress" after 30 minutes\.[\s\S]*\| pulling images[\s\S]*Result: timed-out/);
+  const quiet = await follow(repository(byDeployment), { rounds: [[[deployed(5)], []]] });
+  assert.match(quiet.output, /Still "pending" after 30 minutes/);
+});
+
+test('follows the newest deployment of the commit', async () => {
+  const { code, commands } = await follow(repository(byDeployment), {
+    rounds: [[[deployed(4, SHA, '2026-12-04T10:00:00Z'), deployed(6, SHA, '2026-12-04T11:00:00Z')], [status(1, 'success')]]],
+  });
+  assert.equal(code, 0);
+  assert.ok(commands.some(c => c.includes('deployments/6/statuses')));
+  assert.ok(!commands.some(c => c.includes('deployments/4/statuses')));
+});
+
+test('notes a superseded deployment and warns about newer ones', async () => {
+  const environment = [deployed(9, 'b'.repeat(40), '2026-12-04T12:00:00Z'), deployed(5)];
+  const replaced = await follow(repository(byDeployment), { rounds: [[[deployed(5)], [status(3, 'inactive'), status(2, 'success')]]], environment });
+  assert.equal(replaced.code, 0);
+  assert.match(replaced.output, /A newer deployment exists, for commit bbbbbbb\.[^\n]*\nThe deployment succeeded and was then superseded[\s\S]*Result: verified/);
+  const early = await follow(repository(byDeployment), { rounds: [[[deployed(5)], [status(2, 'inactive'), status(1, 'in_progress')]]], environment });
+  assert.equal(early.code, 7);
+  assert.match(early.output, /superseded before it succeeded\.[\s\S]*Result: cancelled/);
+  const warned = await follow(repository(byDeployment), { rounds: [[[deployed(5)], [status(1, 'success')]]], environment, args: ['--branch', 'develop'] });
+  assert.match(warned.output, /A newer deployment exists, for commit bbbbbbb[\s\S]*Result: verified/);
+  assert.ok(warned.commands.includes('api repos/me/repo/deployments?environment=testing&per_page=30'));
+  const alone = await follow(repository(byDeployment), { rounds: [[[deployed(5)], [status(1, 'success')]]], environment: [deployed(5)], args: ['--branch', 'develop'] });
+  assert.doesNotMatch(alone.output, /newer/);
+});
+
+test('needs either a workflow and job or a deployment, not both', async () => {
+  const { workflow, job, ...rest } = verify;
+  await assert.rejects(cli(repository(rest)), /either "workflow" and "job" or "deployment"$/);
+  await assert.rejects(cli(repository({ ...verify, deployment: { environment: 'testing' } })), /not both/);
+  await assert.rejects(cli(repository({ ...byDeployment, job: 'deploy' })), /not both/);
+  await assert.rejects(cli(repository({ ...byDeployment, deployment: 'testing' })), /must be an object/);
+  await assert.rejects(cli(repository({ ...byDeployment, deployment: {} })), /environment must name/);
+  await assert.rejects(cli(repository({ ...byDeployment, deployment: { environment: 'testing', sha: 'x' } })), /"sha" is not supported/);
+  await assert.rejects(cli(repository({ ...byDeployment, deployment: { environment: 'test\ning' } })), /environment must name/);
+});
