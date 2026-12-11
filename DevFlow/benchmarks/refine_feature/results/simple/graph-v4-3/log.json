@@ -1,0 +1,32 @@
+[
+  {
+    "round": 1,
+    "questions": "1. ¿Quién puede marcar una receta como favorita: solo la persona propietaria, o también su pareja? | proposal: Tanto la persona propietaria como su pareja pueden marcar y desmarcar recetas como favoritas.\n2. ¿Las favoritas son una lista común del hogar, o cada persona tiene las suyas y solo ella las ve? | proposal: none\n3. ¿Qué debe poder hacer exactamente la persona con una receta favorita? Por ejemplo, marcarla, desmarcarla, ver solo las favoritas o encontrarlas antes al planificar el menú. | proposal: none\n4. ¿Qué beneficio buscan las personas al marcar favoritas? Por ejemplo, encontrar rápido las recetas que más cocinan o planificar el menú con más agilidad. | proposal: none\n5. ¿Cómo sabrán que la función ya funciona? ¿Qué debería poder ver o comprobar una persona tras marcar una receta? | proposal: none\n6. ¿Qué entra en esta historia y qué queda fuera? Por ejemplo, ¿solo marcar y ver las favoritas, o también usarlas al planificar el menú semanal y en el libro de recetas compartido? | proposal: none",
+    "reply": "ok"
+  },
+  {
+    "round": 2,
+    "questions": "1. ¿Qué debe poder hacer exactamente la persona con una receta favorita? Por ejemplo, marcarla, desmarcarla, ver solo las favoritas o encontrarlas antes al planificar el menú. | proposal: La persona puede marcar una receta como favorita y desmarcarla.\n2. ¿Qué beneficio buscan las personas al marcar favoritas? Por ejemplo, encontrar rápido las recetas que más cocinan o planificar el menú con más agilidad. | proposal: none\n3. ¿Cómo sabrán que la función ya funciona? ¿Qué debería poder ver o comprobar una persona tras marcar una receta? | proposal: none\n4. ¿Qué entra en esta historia y qué queda fuera? Por ejemplo, ¿solo marcar y ver las favoritas, o también usarlas al planificar el menú semanal y en el libro de recetas compartido? | proposal: none\n5. ¿Las favoritas son una lista común del hogar, o cada persona tiene las suyas y solo ella las ve? | proposal: Las favoritas son una lista común del hogar: lo que una persona marca o desmarca lo ve también la otra.",
+    "reply": "1. La persona puede marcar y desmarcar una receta como favorita desde su página, con un toque, y filtrar la lista para ver solo las favoritas. No hay límite de favoritas.\n2. Encontrar rápido las recetas que más cocinan sin tener que recorrer todo el libro.\n3. Tras marcar una receta, debe aparecer como favorita, y la otra persona también la verá así. Al filtrar la lista, solo deben mostrarse las favoritas.\n4. Entra: marcar y desmarcar, filtrar por favoritas, y que una receta eliminada desaparezca también de favoritas. Queda fuera: cambios en el menú semanal y en la lista de la compra, porque las favoritas no los modifican.\n5. Es una lista común del hogar: lo que una persona marca o desmarca lo ve también la otra."
+  },
+  {
+    "round": 3,
+    "questions": "1. Si una persona desmarca una receta que la otra había marcado, ¿qué debe ocurrir? Y si las dos la marcan o la desmarcan casi a la vez, ¿en qué estado debe quedar la receta? | proposal: Cualquiera de las dos personas puede desmarcar una receta marcada por la otra, y la receta deja de ser favorita para ambas. Si las dos la marcan a la vez, queda como favorita una sola vez.\n2. ¿Qué ocurre con las recetas favoritas si el hogar se deshace o la pareja deja de compartirlo? ¿Quién conserva las favoritas y quién deja de verlas? | proposal: none\n3. Si no se puede marcar o desmarcar una receta (por ejemplo, por un fallo de conexión), ¿qué debe ver la persona y cómo sabrá que el cambio no se ha guardado? | proposal: none\n4. Al filtrar por favoritas cuando todavía no hay ninguna marcada, ¿qué debe ver la persona? | proposal: none\n5. Si la otra persona elimina o cambia una receta mientras se está viendo la lista de favoritas, ¿qué debe ver la persona que la tiene en pantalla? | proposal: none",
+    "reply": "ok"
+  },
+  {
+    "round": 4,
+    "questions": "1. ¿Qué ocurre con las recetas favoritas si el hogar se deshace o la pareja deja de compartirlo? ¿Quién conserva las favoritas y quién deja de verlas? | proposal: none\n2. Si no se puede marcar o desmarcar una receta (por ejemplo, por un fallo de conexión), ¿qué debe ver la persona y cómo sabrá que el cambio no se ha guardado? | proposal: none\n3. Al filtrar por favoritas cuando todavía no hay ninguna marcada, ¿qué debe ver la persona? | proposal: none\n4. Si la otra persona elimina o cambia una receta mientras se está viendo la lista de favoritas, ¿qué debe ver la persona que la tiene en pantalla? | proposal: Una receta eliminada deja de aparecer como favorita y desaparece de la lista de favoritas.",
+    "reply": "ok"
+  },
+  {
+    "round": 5,
+    "questions": "1. ¿Qué ocurre con las recetas favoritas si el hogar se deshace o la pareja deja de compartirlo? ¿Quién conserva las favoritas y quién deja de verlas? | proposal: none\n2. Si no se puede marcar o desmarcar una receta (por ejemplo, por un fallo de conexión), ¿qué debe ver la persona y cómo sabrá que el cambio no se ha guardado? | proposal: none\n3. Al filtrar por favoritas cuando todavía no hay ninguna marcada, ¿qué debe ver la persona? | proposal: none",
+    "reply": "1. Fuera de alcance por ahora.\n2. Fuera de alcance por ahora.\n3. Fuera de alcance por ahora."
+  },
+  {
+    "round": 6,
+    "questions": "1. Si una persona edita una receta favorita (por ejemplo, cambia su nombre o sus ingredientes), ¿debe seguir siendo favorita para ambas personas? | proposal: none\n2. Si una persona marca una receta como favorita mientras la otra la desmarca a la vez, ¿en qué estado debe quedar la receta: favorita o no favorita? | proposal: none",
+    "reply": "1. Fuera de alcance por ahora: los datos disponibles no cubren qué pasa con una receta favorita cuando se edita su nombre o sus ingredientes.\n2. Fuera de alcance por ahora: los datos disponibles no cubren el caso de que una persona marque y la otra desmarque la misma receta a la vez."
+  }
+]

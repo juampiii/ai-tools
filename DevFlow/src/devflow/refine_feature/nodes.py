@@ -17,10 +17,12 @@ from devflow.refine_feature.rules import (
     exclude_all,
     is_plain_ok,
     is_plain_out_of_scope,
+    is_valid_story,
     normalize_questions,
     parse_json,
     parse_numbered,
     render_refinement,
+    uncovered_questions,
 )
 from devflow.refine_feature.state import RefineState
 from devflow.shared.errors import ClientError
@@ -75,13 +77,30 @@ APPLY_SCHEMA: dict[str, Any] = {
     },
     "required": ["items"],
 }
+STORY_ATTEMPTS = 2
+
 CHECKLIST_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
+        "areas": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "area": {"type": "string"},
+                    "status": {
+                        "type": "string",
+                        "enum": ["covered", "not_applicable", "uncovered"],
+                    },
+                    "question": _OPTIONAL_TEXT,
+                },
+                "required": ["area", "status", "question"],
+            },
+        },
         "ready": {"type": "boolean"},
         "missing": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["ready", "missing"],
+    "required": ["areas", "ready", "missing"],
 }
 STORY_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -248,9 +267,11 @@ def make_checklist(llm: LlmClient) -> Node:
         except ClientError as exc:
             return {"error": str(exc)}
 
+        missing = uncovered_questions(data.get("areas"))
         raw_missing = data.get("missing")
-        missing = [str(m).strip() for m in raw_missing if str(m).strip()] if raw_missing else []
-        # The model proposes; the rule decides: no "ready" while something is missing.
+        if isinstance(raw_missing, list):
+            missing += [str(m).strip() for m in raw_missing if str(m).strip()]
+        # The model proposes; the rule decides: no "ready" while an area is uncovered.
         ready = data.get("ready") is True and not missing
         return {"ready": ready, "missing": missing, "usage": [usage_entry("checklist", response)]}
 
@@ -265,6 +286,7 @@ def confirm_close(state: RefineState) -> dict[str, Any]:
             "decisions": state.get("decisions", []),
             "out_of_scope": state.get("out_of_scope", []),
             "items": state.get("items", []),
+            "gaps": state.get("missing", []) if state.get("outcome") == "stalled" else [],
         }
     )
     action = value.get("action") if isinstance(value, dict) else None
@@ -273,20 +295,29 @@ def confirm_close(state: RefineState) -> dict[str, Any]:
 
 def make_compose(llm: LlmClient, store: StoryStore) -> Node:
     def compose(state: RefineState) -> dict[str, Any]:
+        gaps = state.get("missing", []) if state.get("outcome") == "stalled" else []
+        usage: list[dict[str, Any]] = []
         try:
-            response = llm.complete(build_story_prompt(state), "Medium", STORY_SCHEMA)
-            markdown = str(parse_json(response.response).get("markdown", "")).strip()
-            if not markdown:
-                raise ClientError("The LLM returned an empty story.")
+            markdown = ""
+            for _attempt in range(STORY_ATTEMPTS):
+                response = llm.complete(build_story_prompt(state, gaps), "Medium", STORY_SCHEMA)
+                usage.append(usage_entry("compose", response))
+                markdown = str(parse_json(response.response).get("markdown", "")).strip()
+                if is_valid_story(markdown):
+                    break
+            else:
+                raise ClientError("The LLM did not return a valid story.")
             path = store.save(state["card_id"], STORY_FILENAME, markdown + "\n")
-            store.save(state["card_id"], PROGRESS_FILENAME, render_refinement(state, ready=True))
+            store.save(
+                state["card_id"], PROGRESS_FILENAME, render_refinement(state, ready=not gaps)
+            )
         except ClientError as exc:
             return {"error": str(exc)}
 
         return {
             "story_path": str(path),
-            "outcome": "ready",
-            "usage": [usage_entry("compose", response)],
+            "outcome": "closed_with_gaps" if gaps else "ready",
+            "usage": usage,
         }
 
     return compose

@@ -1,6 +1,7 @@
 from langgraph.types import Command
 
 from tests.refine_feature.conftest import (
+    VALID_STORY,
     apply_json,
     checklist_json,
     question,
@@ -44,7 +45,7 @@ def test_ok_confirms_the_proposals_without_calling_the_llm_to_read_the_reply(mak
 
 def test_closing_writes_the_story_after_the_user_confirms(make_graph, store, config):
     graph, _ = make_graph(
-        [round_json(question("Who?", "Both")), checklist_json(True), story_json("# My story")]
+        [round_json(question("Who?", "Both")), checklist_json(True), story_json()]
     )
     start(graph, config)
     graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
@@ -54,7 +55,7 @@ def test_closing_writes_the_story_after_the_user_confirms(make_graph, store, con
     result = graph.invoke(Command(resume={"action": "close"}), config)
 
     assert result["outcome"] == "ready"
-    assert store.files[(39, "story.en.md")] == "# My story\n"
+    assert store.files[(39, "story.en.md")] == VALID_STORY
 
 
 def test_a_blocking_question_without_proposal_sends_the_graph_to_another_round(make_graph, config):
@@ -218,22 +219,44 @@ def test_a_numbered_reply_with_free_text_asks_the_model_only_about_those_lines(m
     assert "Q three" not in apply_prompt
 
 
-def test_a_round_that_only_repeats_decided_questions_stops_instead_of_asking_again(
-    make_graph, config
-):
+def test_a_round_with_nothing_new_to_ask_offers_to_close_with_the_gaps(make_graph, store, config):
     graph, llm = make_graph(
         [
             round_json(question("Who can generate the list?", "Both"), question("Menu part?")),
             round_json(question("Who can generate the list?")),
+            story_json(),
         ]
     )
     start(graph, config)
 
     result = graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
 
+    payload = interrupt_payload(result)
+    assert payload["kind"] == "close"
+    assert payload["gaps"] == ["Menu part?"]
+
+    final = graph.invoke(Command(resume={"action": "close"}), config)
+
+    assert final["outcome"] == "closed_with_gaps"
+    assert "Needs refinement" in llm.calls[-1][0]
+    assert "- Menu part?" in llm.calls[-1][0]
+    assert "**Status:** Needs refinement" in store.files[(39, "refinement.md")]
+
+
+def test_declining_to_close_a_stalled_refinement_ends_without_a_story(make_graph, store, config):
+    graph, _ = make_graph(
+        [
+            round_json(question("Who can generate the list?", "Both"), question("Menu part?")),
+            round_json(question("Who can generate the list?")),
+        ]
+    )
+    start(graph, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    result = graph.invoke(Command(resume={"action": "continue"}), config)
+
     assert "__interrupt__" not in result
-    assert result["outcome"] == "stalled"
-    assert len(llm.calls) == 2
+    assert (39, "story.en.md") not in store.files
 
 
 def test_closing_saves_the_progress_as_ready(make_graph, store, config):
@@ -257,3 +280,40 @@ def test_the_first_round_prompt_asks_for_the_basics_before_the_edge_cases(make_g
     assert "Ask the basics first" in prompt
     assert "This is round 1." in prompt
     assert 'Never add notes such as "pending' in prompt
+
+
+def test_a_degenerate_story_is_asked_again_once(make_graph, store, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Who?", "Both")),
+            checklist_json(True),
+            story_json("placeholder"),
+            story_json(),
+        ]
+    )
+    start(graph, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    result = graph.invoke(Command(resume={"action": "close"}), config)
+
+    assert result["outcome"] == "ready"
+    assert store.files[(39, "story.en.md")] == VALID_STORY
+    assert [u["node"] for u in result["usage"]].count("compose") == 2
+
+
+def test_two_degenerate_stories_end_with_an_error_and_no_file(make_graph, store, config):
+    graph, _ = make_graph(
+        [
+            round_json(question("Who?", "Both")),
+            checklist_json(True),
+            story_json("placeholder"),
+            story_json("placeholder"),
+        ]
+    )
+    start(graph, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    result = graph.invoke(Command(resume={"action": "close"}), config)
+
+    assert "valid story" in result["error"]
+    assert (39, "story.en.md") not in store.files

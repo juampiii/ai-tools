@@ -8,7 +8,7 @@ from typing import Any
 from devflow.refine_feature.state import Decision, Item, RefineState
 from devflow.shared.errors import ClientError
 
-MAX_QUESTIONS = 5
+MAX_QUESTIONS = 8
 OK_WORDS = {"ok", "okay", "vale", "si", "sí", "de acuerdo", "dale", "perfecto", "adelante"}
 OUT_OF_SCOPE_PHRASES = {
     "fuera de alcance",
@@ -120,6 +120,29 @@ def drop_repeated(
             continue
         kept.append({**item, "id": len(kept) + 1})
     return kept
+
+
+def is_valid_story(markdown: str) -> bool:
+    """A story has at least a title and one section; anything else is a degenerate answer."""
+    lines = [line for line in markdown.splitlines() if line.strip()]
+    return (
+        len(lines) >= 5
+        and lines[0].startswith("#")
+        and any(line.startswith("## ") for line in lines)
+    )
+
+
+def uncovered_questions(areas: Any) -> list[str]:
+    """The questions of the areas that the checklist reviewed and found uncovered."""
+    questions: list[str] = []
+    if not isinstance(areas, list):
+        return questions
+    for entry in areas:
+        if not isinstance(entry, dict) or entry.get("status") != "uncovered":
+            continue
+        question = str(entry.get("question") or "").strip()
+        questions.append(question or f"The area '{entry.get('area', 'unknown')}' is not covered.")
+    return questions
 
 
 def normalize_questions(raw: Any) -> list[Item]:

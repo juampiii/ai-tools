@@ -1,0 +1,50 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": false
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Either member can generate the list \"with the same permissions\" (extra permission rule)",
+    "Menu with recipes absent (\"has no recipes\") treated as empty — minor extension"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 9,
+  "facts_covered": 8
+}

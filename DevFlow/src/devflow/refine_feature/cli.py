@@ -60,7 +60,14 @@ def prompt_reply(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def prompt_close(payload: dict[str, Any]) -> dict[str, Any]:
-    print("\nNo blocking point is left. Confirmed decisions:")
+    if payload.get("gaps"):
+        print("\nNothing new to ask, but the review still sees these gaps:")
+        for gap in payload["gaps"]:
+            print(f"- {gap}")
+        print("If you close, the story is written as 'Needs refinement' with them as questions.")
+    else:
+        print("\nNo blocking point is left.")
+    print("Confirmed decisions:")
     for decision in payload["decisions"]:
         print(f"- {decision['question']} -> {decision['decision']}")
     if payload.get("out_of_scope"):
@@ -108,6 +115,9 @@ def run(
         return 1
     if result.get("outcome") == "ready":
         print(f"\nStory written: {result['story_path']}")
+        return 0
+    if result.get("outcome") == "closed_with_gaps":
+        print(f"\nStory written with open questions: {result['story_path']}")
         return 0
     if result.get("outcome") == "stalled":
         print(f"\nNothing new to ask, but the story is not ready. Missing: {result.get('missing')}")

@@ -1,0 +1,94 @@
+{
+  "variant": "graph-v4",
+  "scenario": "normal",
+  "run": "2",
+  "closed": true,
+  "outcome": "ready",
+  "error": null,
+  "interactions": 4,
+  "calls": 11,
+  "seconds": 153.2,
+  "input_tokens": 55965,
+  "output_tokens": 16484,
+  "cost": 0.2615,
+  "story": "39\\story.en.md",
+  "by_node": [
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 7193,
+      "output_tokens": 2911,
+      "cost": 0.03944249999999999
+    },
+    {
+      "node": "apply",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2933,
+      "output_tokens": 1209,
+      "cost": 0.00108089
+    },
+    {
+      "node": "checklist",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 3334,
+      "output_tokens": 756,
+      "cost": 0.018489600000000002
+    },
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 9592,
+      "output_tokens": 2768,
+      "cost": 0.0485328
+    },
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4330,
+      "output_tokens": 1595,
+      "cost": 0.030957199999999997
+    },
+    {
+      "node": "apply",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3049,
+      "output_tokens": 1644,
+      "cost": 0.00132159
+    },
+    {
+      "node": "checklist",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4321,
+      "output_tokens": 888,
+      "cost": 0.023757600000000004
+    },
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4509,
+      "output_tokens": 378,
+      "cost": 0.019503200000000002
+    },
+    {
+      "node": "apply",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2188,
+      "output_tokens": 515,
+      "cost": 0.00058489
+    },
+    {
+      "node": "checklist",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4405,
+      "output_tokens": 661,
+      "cost": 0.0218236
+    },
+    {
+      "node": "compose",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10111,
+      "output_tokens": 3159,
+      "cost": 0.056032
+    }
+  ]
+}

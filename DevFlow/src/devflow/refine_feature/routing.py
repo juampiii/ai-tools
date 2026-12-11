@@ -14,8 +14,11 @@ def route_after_read_context(state: RefineState) -> str:
 
 
 def route_after_round(state: RefineState) -> str:
-    if state.get("error") or state.get("outcome") == "stalled":
+    if state.get("error"):
         return END
+    if state.get("outcome") == "stalled":
+        # Nothing new to ask: the user decides whether to close with the gaps listed.
+        return "confirm_close" if state.get("decisions") else END
     return "save_progress"
 
 
@@ -40,4 +43,6 @@ def route_after_checklist(state: RefineState) -> str:
 
 
 def route_after_confirm_close(state: RefineState) -> str:
-    return "compose" if state.get("close_action") == "close" else "round"
+    if state.get("close_action") == "close":
+        return "compose"
+    return END if state.get("outcome") == "stalled" else "round"

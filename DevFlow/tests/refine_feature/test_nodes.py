@@ -75,3 +75,22 @@ def test_checklist_returns_an_error_when_the_llm_answer_is_not_json():
     result = make_checklist(llm)({"items": [], "decisions": [decision()]})
 
     assert "error" in result
+
+
+def test_checklist_is_not_ready_when_an_area_is_uncovered_even_if_the_model_says_ready():
+    llm = FakeLlmClient(responses=[checklist_json(True, uncovered=["Who can remove a member?"])])
+
+    result = make_checklist(llm)({"items": [], "decisions": [decision()]})
+
+    assert result["ready"] is False
+    assert result["missing"] == ["Who can remove a member?"]
+
+
+def test_checklist_prompt_lists_the_areas_to_review():
+    llm = FakeLlmClient(responses=[checklist_json(True)])
+
+    make_checklist(llm)({"items": [], "decisions": [decision()]})
+
+    prompt = llm.calls[0][0]
+    for area in ("actors", "lifecycle", "ownership_and_data", "benefit_and_success"):
+        assert area in prompt

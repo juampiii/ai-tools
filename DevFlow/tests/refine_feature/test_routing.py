@@ -49,5 +49,18 @@ def test_route_after_confirm_close_composes_only_when_the_user_closes():
     assert route_after_confirm_close({"close_action": "continue"}) == "round"
 
 
-def test_route_after_round_ends_when_there_is_nothing_new_to_ask():
+def test_route_after_round_offers_to_close_when_there_is_nothing_new_to_ask():
+    assert (
+        route_after_round({"outcome": "stalled", "decisions": [{"question": "q"}]})
+        == "confirm_close"
+    )
+
+
+def test_route_after_round_ends_when_it_stalls_without_any_decision():
     assert route_after_round({"outcome": "stalled"}) == END
+
+
+def test_route_after_confirm_close_ends_when_stalled_and_the_user_does_not_close():
+    state = {"close_action": "continue", "outcome": "stalled"}
+
+    assert route_after_confirm_close(state) == END

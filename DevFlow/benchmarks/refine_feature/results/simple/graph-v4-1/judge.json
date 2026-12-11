@@ -1,0 +1,39 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": false
+    },
+    {
+      "id": 2,
+      "covered": false
+    },
+    {
+      "id": 3,
+      "covered": false
+    },
+    {
+      "id": 4,
+      "covered": false
+    },
+    {
+      "id": 5,
+      "covered": false
+    },
+    {
+      "id": 6,
+      "covered": false
+    },
+    {
+      "id": 7,
+      "covered": false
+    }
+  ],
+  "invented": [],
+  "technical": false,
+  "clarity": 1,
+  "testable": 1,
+  "complete": 1,
+  "facts_total": 7,
+  "facts_covered": 0
+}

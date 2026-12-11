@@ -17,11 +17,19 @@ def round_json(*questions: dict, summary: str = "Summary") -> str:
     return json.dumps({"summary": summary, "questions": list(questions)})
 
 
-def checklist_json(ready: bool, missing: list[str] | None = None) -> str:
-    return json.dumps({"ready": ready, "missing": missing or []})
+def checklist_json(
+    ready: bool, missing: list[str] | None = None, uncovered: list[str] | None = None
+) -> str:
+    """`uncovered` are the questions of the areas that the model found uncovered."""
+    areas = [{"area": "actors", "status": "covered", "question": None}]
+    areas += [{"area": "other", "status": "uncovered", "question": q} for q in uncovered or []]
+    return json.dumps({"areas": areas, "ready": ready, "missing": missing or []})
 
 
-def story_json(markdown: str = "# Story") -> str:
+VALID_STORY = "# Story\n\n## User story\nAs a user\nI want x\nSo that y\n\n## Rules\n- a rule\n"
+
+
+def story_json(markdown: str = VALID_STORY) -> str:
     return json.dumps({"markdown": markdown})
 
 

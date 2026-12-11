@@ -5,6 +5,7 @@ Usage: python run_graph.py <scenario> <run> [label]
 The label names the variant ("graph" by default), to keep the results of several versions.
 """
 
+import json
 import sys
 import time
 from uuid import uuid4
@@ -48,6 +49,7 @@ def main(scenario_name: str, run: str, label: str = "graph") -> None:
     )
 
     replies = 0
+    log: list[dict] = []
     for _ in range(MAX_INTERRUPTS):
         if "__interrupt__" not in result:
             break
@@ -60,9 +62,11 @@ def main(scenario_name: str, run: str, label: str = "graph") -> None:
             for i in payload["items"]
         )
         text = simulated_reply(scenario["facts"], listing)
+        log.append({"round": payload["round"], "questions": listing, "reply": text})
         replies += 1
         result = graph.invoke(Command(resume={"action": "reply", "text": text}), config)
 
+    (out / "log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
     usage = result.get("usage", [])
     story = out / str(scenario["card_id"]) / "story.en.md"
     write_summary(
@@ -72,6 +76,7 @@ def main(scenario_name: str, run: str, label: str = "graph") -> None:
             "scenario": scenario_name,
             "run": run,
             "closed": result.get("outcome") == "ready",
+            "outcome": result.get("outcome"),
             "error": result.get("error"),
             "interactions": replies,
             "calls": len(usage),

@@ -46,14 +46,18 @@ def build_graph(
 
     builder.add_edge(START, "read_context")
     builder.add_conditional_edges("read_context", route_after_read_context, ["round", END])
-    builder.add_conditional_edges("round", route_after_round, ["save_progress", END])
+    builder.add_conditional_edges(
+        "round", route_after_round, ["save_progress", "confirm_close", END]
+    )
     builder.add_conditional_edges("save_progress", route_after_save_progress, ["human_reply", END])
     builder.add_edge("human_reply", "apply")
     builder.add_conditional_edges("apply", route_after_apply, ["checklist", END])
     builder.add_conditional_edges(
         "checklist", route_after_checklist, ["confirm_close", "round", END]
     )
-    builder.add_conditional_edges("confirm_close", route_after_confirm_close, ["compose", "round"])
+    builder.add_conditional_edges(
+        "confirm_close", route_after_confirm_close, ["compose", "round", END]
+    )
     builder.add_edge("compose", END)
 
     return builder.compile(checkpointer=checkpointer)

@@ -9,10 +9,12 @@ from devflow.refine_feature.rules import (
     exclude_all,
     is_plain_ok,
     is_plain_out_of_scope,
+    is_valid_story,
     normalize_questions,
     parse_json,
     parse_numbered,
     render_refinement,
+    uncovered_questions,
 )
 from devflow.shared.errors import ClientError
 
@@ -48,14 +50,14 @@ def test_parse_json_rejects_json_that_is_not_an_object():
         parse_json("[1, 2]")
 
 
-def test_normalize_questions_numbers_them_and_caps_at_five():
+def test_normalize_questions_numbers_them_and_caps_at_the_maximum():
     raw = [
-        {"question": f"q{n}", "proposal": None, "source": None, "blocking": True} for n in range(8)
+        {"question": f"q{n}", "proposal": None, "source": None, "blocking": True} for n in range(12)
     ]
 
     items = normalize_questions(raw)
 
-    assert [i["id"] for i in items] == [1, 2, 3, 4, 5]
+    assert [i["id"] for i in items] == [1, 2, 3, 4, 5, 6, 7, 8]
 
 
 def test_normalize_questions_treats_a_missing_blocking_flag_as_blocking():
@@ -294,3 +296,32 @@ def test_render_refinement_shows_the_ready_status_when_it_is_closed():
     text = render_refinement({"card_id": 1, "decisions": [], "items": []}, ready=True)
 
     assert "**Status:** Ready for technical planning" in text
+
+
+def test_uncovered_questions_returns_only_the_questions_of_uncovered_areas():
+    areas = [
+        {"area": "actors", "status": "covered", "question": None},
+        {"area": "lifecycle", "status": "uncovered", "question": "When does it expire?"},
+        {"area": "errors", "status": "uncovered", "question": None},
+        {"area": "edge_cases", "status": "not_applicable", "question": None},
+    ]
+
+    assert uncovered_questions(areas) == [
+        "When does it expire?",
+        "The area 'errors' is not covered.",
+    ]
+
+
+def test_uncovered_questions_survives_a_malformed_value():
+    assert uncovered_questions("garbage") == []
+
+
+def test_is_valid_story_accepts_a_title_with_sections():
+    assert is_valid_story("# Story\n\n## User story\nAs a x\nI want y\nSo that z\n")
+
+
+@pytest.mark.parametrize(
+    "text", ["", "placeholder", "# Story", "# Story\n\n## One\nline", "No title\n## A\nb\nc\nd"]
+)
+def test_is_valid_story_rejects_degenerate_answers(text):
+    assert not is_valid_story(text)
