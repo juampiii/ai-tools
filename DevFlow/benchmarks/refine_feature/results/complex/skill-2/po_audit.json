@@ -1,0 +1,36 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [
+        "Answer 2 \"Out of scope for now\" about whether pending invitations count toward the 6. The facts list only notifications, audit history and roles beyond owner and member as out of scope."
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [
+        "Answer 6 \"Out of scope for now\". It accepts that the content of recipes, menu and lists belongs to the sibling stories, and no fact says so."
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [
+        "Answer 1 \"Out of scope for now\" about whether an unaccepted invitation takes one of the 6 places. It is not in the facts' out-of-scope list.",
+        "Answer 3 \"Out of scope for now\" about the menu and shopping list after someone leaves, and about re-inviting a former member. It is not in the facts' out-of-scope list."
+      ],
+      "missed_facts": []
+    }
+  ]
+}

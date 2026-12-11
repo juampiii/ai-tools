@@ -1,0 +1,34 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q1 asks whether the owner can leave and who takes over. The PO only said ok. A fact answers it: \"The owner cannot leave while the household has other members; they must first hand the ownership to another member.\""
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [
+        "\"7. ok\" accepts the proposal that menus and shopping lists a departed member created stay in the household, including when the owner removes them. Facts only say the recipes stay.",
+        "\"7. ok\" accepts the proposal that the invitation email and its page are in Spanish. No fact supports this."
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

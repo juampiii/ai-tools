@@ -1,0 +1,26 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": [
+        "Q2 answered \"Out of scope for now\", but the fact \"items already marked as bought are kept\" bears on it: a bought item is kept as is."
+      ]
+    }
+  ]
+}

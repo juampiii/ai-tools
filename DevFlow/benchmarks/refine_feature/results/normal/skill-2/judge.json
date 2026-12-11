@@ -34,14 +34,14 @@
     },
     {
       "id": 9,
-      "covered": false
+      "covered": true
     }
   ],
   "invented": [],
   "technical": false,
-  "clarity": 4,
-  "testable": 4,
-  "complete": 4,
+  "clarity": 5,
+  "testable": 5,
+  "complete": 5,
   "facts_total": 9,
-  "facts_covered": 8
+  "facts_covered": 9
 }

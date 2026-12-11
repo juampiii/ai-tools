@@ -3,70 +3,78 @@
   "scenario": "simple",
   "run": "2",
   "closed": true,
+  "outcome": "ready",
   "error": null,
   "interactions": 3,
-  "calls": 8,
-  "seconds": 92.0,
-  "input_tokens": 32028,
-  "output_tokens": 8336,
-  "cost": 0.1452,
+  "calls": 9,
+  "seconds": 101.3,
+  "input_tokens": 45318,
+  "output_tokens": 11053,
+  "cost": 0.1878,
   "story": "101\\story.en.md",
   "by_node": [
     {
       "node": "round",
       "model": "claude-sonnet-5-5",
-      "input_tokens": 2418,
-      "output_tokens": 697,
-      "cost": 0.0098403
-    },
-    {
-      "node": "round",
-      "model": "claude-sonnet-5-5",
-      "input_tokens": 2978,
-      "output_tokens": 764,
-      "cost": 0.0172392
+      "input_tokens": 6307,
+      "output_tokens": 1705,
+      "cost": 0.024482
     },
     {
       "node": "apply",
       "model": "claude-haiku-5-5",
-      "input_tokens": 2688,
-      "output_tokens": 687,
-      "cost": 0.00077089
+      "input_tokens": 2463,
+      "output_tokens": 605,
+      "cost": 0.0006848900000000001
     },
     {
       "node": "checklist",
       "model": "claude-sonnet-5-5",
-      "input_tokens": 2710,
-      "output_tokens": 869,
-      "cost": 0.019526
+      "input_tokens": 3013,
+      "output_tokens": 708,
+      "cost": 0.0167256
     },
     {
       "node": "round",
       "model": "claude-sonnet-5-5",
-      "input_tokens": 8143,
-      "output_tokens": 1942,
-      "cost": 0.0361967
+      "input_tokens": 8208,
+      "output_tokens": 1950,
+      "cost": 0.0362325
     },
     {
       "node": "apply",
       "model": "claude-haiku-5-5",
-      "input_tokens": 2292,
-      "output_tokens": 383,
-      "cost": 0.00053969
+      "input_tokens": 2239,
+      "output_tokens": 1038,
+      "cost": 0.0008565900000000001
     },
     {
       "node": "checklist",
       "model": "claude-sonnet-5-5",
-      "input_tokens": 2991,
-      "output_tokens": 366,
-      "cost": 0.01562
+      "input_tokens": 3500,
+      "output_tokens": 743,
+      "cost": 0.019023599999999998
+    },
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 7752,
+      "output_tokens": 756,
+      "cost": 0.022019999999999998
+    },
+    {
+      "node": "checklist",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 3550,
+      "output_tokens": 566,
+      "cost": 0.0174536
     },
     {
       "node": "compose",
       "model": "claude-sonnet-5-5",
-      "input_tokens": 7808,
-      "output_tokens": 2628,
-      "cost": 0.045429500000000005
+      "input_tokens": 8286,
+      "output_tokens": 2982,
+      "cost": 0.0503121
     }
   ]
 }

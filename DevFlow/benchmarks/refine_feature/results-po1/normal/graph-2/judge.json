@@ -1,0 +1,49 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": false
+    },
+    {
+      "id": 7,
+      "covered": false
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": false
+    }
+  ],
+  "invented": [
+    "Edge case: \"2 huevos\" and \"3 huevos\" (quantity without unit) are not added. This decides how a missing unit is treated, which the story itself lists as out of scope."
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 9,
+  "facts_covered": 6
+}

@@ -4,42 +4,45 @@
 **Status:** Ready for technical planning
 
 ## User story
-As a member of a two-person household, I want to mark a recipe as favourite and filter the recipe list to show only favourites, so that I can quickly find the recipes we cook most without browsing the whole recipe book.
+As a member of a household (the owner or their partner), I want to mark recipes as favourites and filter the recipe list to show only them, so that I can find the recipes we cook most without scrolling the whole book.
 
 ## Context and problem
-This work item belongs to epic #33, "Shared household meal planning and shopping". In that epic, two people (the owner and their partner) share one household and speak Spanish. They keep recipes, plan the week's menu and get a shopping list from it. Today there is no way to single out the recipes they cook most. They have to go through the whole recipe book to find them.
+Two people (the owner and their partner) share one household. They keep recipes, plan the week's menu and obtain a shopping list from it. This story is part of the epic "Shared household meal planning and shopping" (#33). Today they have to scroll the whole recipe book to find the recipes they cook most.
 
 ## Business rules
-- Favourites are shared by the household. Both people see the same favourites.
-- Both people in the household can mark and unmark a recipe as favourite.
-- A recipe is marked or unmarked with one tap from the recipe page.
+- Both the owner and their partner can mark and unmark recipes as favourites.
+- Favourites belong to the household: if one person marks a recipe, both see it as a favourite.
+- A person marks or unmarks a recipe from the recipe page, with one tap.
 - The recipe list can be filtered to show only favourites.
-- There is no limit on the number of favourites.
-- If a recipe is deleted, it also disappears from the favourites.
+- There is no limit to the number of favourites.
+- When a recipe is deleted, it is also removed from the favourites.
 - Favourites do not change the weekly menu or the shopping list.
 
 ## Acceptance criteria
 ### Happy path
-- Given a recipe that is not a favourite, when either person taps the favourite control on the recipe page, then the recipe is marked as favourite.
+- Given a recipe that is not a favourite, when either person taps the favourite control on the recipe page, then the recipe is marked as a favourite.
 - Given a recipe that is a favourite, when either person taps the favourite control on the recipe page, then the recipe is no longer a favourite.
-- Given a recipe marked as favourite by one person, when the other person in the household views the recipes, then they see it as a favourite too.
-- Given a household with favourite recipes, when a person filters the recipe list by favourites, then only the favourite recipes are shown.
-- Given a household that already has favourites, when a person marks another recipe as favourite, then it is marked without any limit on the number of favourites.
-- Given a recipe is marked or unmarked as favourite, when the person views the weekly menu and the shopping list, then neither has changed because of it.
+- Given one person has marked a recipe as a favourite, when their partner views that recipe, then the partner sees it as a favourite.
+- Given the household has favourite recipes, when a person filters the recipe list to show only favourites, then only the household's favourite recipes are listed.
+- Given a recipe is marked or unmarked as a favourite, when the weekly menu and the shopping list are viewed, then they are unchanged.
 
 ### Edge cases
-- Given a recipe that is a favourite, when it is deleted, then it no longer appears among the favourites.
+- Given the household already has favourite recipes, when a person marks another recipe as a favourite, then it is marked, because there is no maximum number of favourites.
+- Given a recipe is a favourite, when it is deleted, then it is also removed from the favourites.
 
 ## Out of scope
-- What the person sees when filtering by favourites and there are none yet.
-- What the person sees, and the state the recipe is left in, when the favourite change cannot be saved or the recipe no longer exists when it is marked.
+- What happens to the household's favourite recipes if the partners stop sharing the household or one of them leaves.
+- Whether deleting a recipe that the partner had marked as a favourite is allowed without more, or whether the partner must be notified.
+- What the person sees when a recipe cannot be marked or unmarked (for example, because of a connection failure or because the recipe no longer exists).
+- What is shown when filtering by favourites and there are none.
 - The expected result when both people mark or unmark the same recipe at almost the same time.
+- Whether a recipe disappears from a favourites-filtered list immediately or on reload when the partner unmarks it.
+- Whether an edited favourite recipe (for example, a change of name or ingredients) keeps its favourite mark.
 
 ## Confirmed decisions
-- Favourites are shared by the household, not kept per person.
-- The expected benefit is to quickly find the recipes they cook most, without going through the whole recipe book.
-- This story covers marking and unmarking with one tap from the recipe page, and filtering the list to show only favourites.
-- Favourites do not change the weekly menu or the shopping list, so that is not part of this story.
-- Both people in the household can mark and unmark a recipe as favourite.
-- There is no limit on the number of favourites.
-- If a recipe is deleted, it also disappears from the favourites.
+- Both the owner and their partner can mark and unmark recipes as favourites.
+- Favourites belong to the household: if one person marks a recipe, both see it as favourite.
+- Success is: they find the recipes they cook most without scrolling the whole book. The recipe list can be filtered to show only favourites.
+- Either person can mark and unmark a recipe from the recipe page, with one tap. The recipe list can be filtered to show only favourites. Favourites do not change the weekly menu or the shopping list.
+- There is no limit to the number of favourites.
+- If a recipe is deleted, it is also removed from the favourites.

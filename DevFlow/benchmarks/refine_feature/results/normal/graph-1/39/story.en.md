@@ -4,52 +4,55 @@
 **Status:** Ready for technical planning
 
 ## User story
-As a member of a household that plans its meals together, I want to generate a shopping list from the weekly menu, so that I know what to buy for the week's recipes without compiling it by hand.
+As a member of the household (the owner or their partner), I want to generate a shopping list from the weekly menu, so that we no longer have to calculate by hand what to buy.
 
 ## Context and problem
-This story belongs to epic #33, "Shared household meal planning and shopping". Two people (the owner and their partner) share one household and speak Spanish. They keep recipes, plan the week's menu and obtain a shopping list from it. They use the list on a phone in the supermarket.
+This story belongs to epic #33, "Shared household meal planning and shopping". Two people, the owner and their partner, share one household and speak Spanish. They keep recipes, plan the week's menu and obtain a shopping list from it. The list is used on a phone in the supermarket.
 
-Each recipe ingredient has a name, an optional quantity and an optional unit. For example, a line like "sal al gusto" has no number. Without this feature, the household would have to go through every recipe in the menu and collect the ingredients themselves.
+Recipe ingredients have a name, an optional quantity and an optional unit. For example, a line like "sal al gusto" has no number. Today the two people have to work out by hand what to buy from the recipes in the menu. This story covers only generating the list from the menu. Managing the list afterwards belongs to #40, "Manage the household shopping list".
 
 ## Business rules
-- The shopping list is generated from the ingredients of the recipes in the weekly menu.
-- An ingredient without quantity or unit (for example, "sal al gusto") is included in the list as it is, without a quantity. It is not omitted.
-- When the same ingredient appears in several recipes with the same unit, the list shows one line with the quantities added together.
-- When the same ingredient appears with different units (for example, grams and tablespoons), the list shows separate lines. No unit conversion is done.
-- An ingredient without quantity appears only once, without a number.
-- If the weekly menu is empty, the user sees a message saying there is nothing to generate.
-- If the menu changes after the list has been generated, the user can generate the list again whenever they ask.
-- When the list is generated again, products already marked as purchased are kept.
+- Both the owner and their partner can generate the shopping list, because they share the same household.
+- The shopping list is shared by the whole household. Either person can generate it, and both see the same one.
+- The list covers every recipe of the whole planned week.
+- Equal ingredients from different recipes are added up into one line when the unit is the same.
+- Equal ingredients with different units stay as separate lines. Nothing is converted.
+- An ingredient without quantity (for example "sal al gusto") appears once, without a number.
+- If the menu changes after the list was generated, the list is not changed automatically. The user regenerates it on request.
+- When the list is regenerated, items already marked as bought are kept as they are.
 
 ## Acceptance criteria
 ### Happy path
-- Given a weekly menu with recipes whose ingredients have quantities and units, when the user generates the shopping list, then the list shows the ingredients of those recipes.
-- Given the same ingredient appears in two recipes of the menu with the same unit, when the user generates the list, then it shows a single line with the quantities added together.
-- Given an ingredient without quantity or unit (for example, "sal al gusto") is in a recipe of the menu, when the user generates the list, then the ingredient appears in the list without a quantity.
+- Given a planned week with recipes, when the owner or their partner generates the shopping list, then the list contains the ingredients of every recipe of the whole planned week.
+- Given the same ingredient with the same unit in several recipes, when the list is generated, then it appears as one line with the quantities added up.
+- Given the list has been generated, when the other person of the household opens the shopping list, then they see the same list.
+- Given the menu changed after the list was generated, when a user asks to regenerate the list, then the list reflects the current menu.
 
 ### Errors
-- Given the weekly menu is empty, when the user tries to generate the shopping list, then the user sees a message saying there is nothing to generate.
+- Given the menu is empty, when a user tries to generate the shopping list, then they see a message saying there is nothing to generate.
 
 ### Edge cases
-- Given the same ingredient appears in several recipes with different units (for example, grams and tablespoons), when the user generates the list, then each unit appears on its own line and no quantities are converted or added across units.
-- Given the same ingredient without quantity appears in several recipes, when the user generates the list, then it appears only once, without a number.
-- Given the menu changed after the list was generated, when the user asks to generate the list again, then the list is generated again.
-- Given some products were already marked as purchased, when the user generates the list again after a menu change, then those products remain marked as purchased.
+- Given the same ingredient appears with different units in different recipes, when the list is generated, then each unit appears as a separate line and no quantity is converted.
+- Given an ingredient without quantity (for example "sal al gusto"), when the list is generated, then it appears once, without a number.
+- Given the menu changed after the list was generated, when no one asks to regenerate, then the existing list stays as it was.
+- Given items were marked as bought, when the list is regenerated, then those items are kept as they are.
 
 ## Out of scope
-- Excluding or subtracting what the household already has at home. Whether the list does this or includes all menu ingredients is not decided.
-- How the generation treats an existing shopping list that already has products (adding to it, replacing it or creating a new list).
-- How to show an ingredient that appears with a quantity in one recipe and without a quantity in another (one line with the quantity, or one line with and one without).
-- The criteria for deciding that two ingredients are "the same" so they can be added together (for example, "Tomate" and "tomate", or "tomate" and "tomates").
-- What happens with meals in the menu that have no recipe.
-- What happens when the list is generated again with products not marked as purchased that no longer match the menu, or with quantity changes.
-- What happens to products marked as purchased whose ingredient is no longer in the menu or whose quantity changes.
+- Counting a recipe's ingredients each time the same recipe appears several times in the week, multiplying the quantities.
+- Behavior when two people generate the list at the same time, including avoiding duplicates or confusion.
+- The order or grouping of the list for supermarket use, such as by product type or alphabetical order.
+- The criteria for considering two ingredients from different recipes as equal, such as differences in capitalization or plural forms (for example "tomate" and "Tomates").
+- What the user sees when a recipe in the menu has no ingredients, whether it is ignored silently or a notice is shown.
+- Managing the list after generation (adding, removing or marking products), which belongs to #40, "Manage the household shopping list".
 
 ## Confirmed decisions
-- Ingredients without quantity or unit (such as "sal al gusto") appear in the list as they are, without a quantity, instead of being omitted.
-- If the same ingredient appears in several recipes with the same unit, it is shown on a single line with the quantities added together.
-- If the units differ, the ingredient is shown on separate lines, without conversion.
-- An ingredient without quantity (for example, "sal al gusto") appears only once, without a number.
-- If the weekly menu is empty, the user sees a message saying there is nothing to generate.
-- If the menu changes after the list is generated, the user can generate it again whenever they ask.
-- Products already marked as purchased are kept when the list is generated again.
+- Both the owner and their partner can generate the shopping list, because they share the same household.
+- Equal ingredients from different recipes are added up into one line when the unit is the same. Different units stay as separate lines, and nothing is converted.
+- An ingredient without quantity (for example "sal al gusto") appears once, without a number.
+- The list covers every recipe of the whole planned week.
+- Success means the two people no longer calculate by hand what to buy.
+- This story covers only generating the list from the menu. Managing the list afterwards belongs to #40, "Manage the household shopping list".
+- The shopping list is shared by the whole household. Either person can generate it, and both see the same one.
+- If the menu changes after the list was generated, the user regenerates it on request. Items already marked as bought are kept.
+- If the menu is empty, the user sees a message saying there is nothing to generate.
+- Items already marked as bought are kept as they are when the list is regenerated.

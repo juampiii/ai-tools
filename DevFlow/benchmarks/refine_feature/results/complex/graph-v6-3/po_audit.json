@@ -1,0 +1,39 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": [
+        "A household can have at most 6 people, owner included (answers the question about the household reaching 6 people before the invitation is accepted)"
+      ]
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": [
+        "A member can leave the household whenever they want, and the recipes they created stay in the household (answers what happens to content when a member leaves)",
+        "The owner cannot leave while the household has other members; they must first hand the ownership to another member (answers whether the owner can leave)"
+      ]
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

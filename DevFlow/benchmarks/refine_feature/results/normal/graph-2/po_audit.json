@@ -1,0 +1,23 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q5 (scope): \"What the household already has at home is NOT subtracted in this story (out of scope)\""
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": [
+        "Q3: \"different units stay as separate lines, nothing is converted\" (answers whether \"g\" and \"gramos\" are treated as equal; the PO said out of scope)"
+      ]
+    }
+  ]
+}

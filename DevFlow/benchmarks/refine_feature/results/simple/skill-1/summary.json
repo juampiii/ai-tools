@@ -3,25 +3,31 @@
   "scenario": "simple",
   "run": "1",
   "closed": true,
-  "interactions": 1,
-  "calls": 2,
-  "seconds": 68.2,
-  "input_tokens": 266466,
-  "output_tokens": 6629,
-  "cost": 0.1836,
+  "interactions": 2,
+  "calls": 3,
+  "seconds": 70.3,
+  "input_tokens": 368145,
+  "output_tokens": 7664,
+  "cost": 0.2126,
   "story": "docs\\stories\\101\\story.en.md",
   "by_turn": [
     {
       "turn": 1,
-      "input_tokens": 172850,
-      "output_tokens": 3110,
-      "cost_so_far": 0.1276287
+      "input_tokens": 175786,
+      "output_tokens": 2708,
+      "cost_so_far": 0.12608239999999998
     },
     {
       "turn": 2,
-      "input_tokens": 93616,
-      "output_tokens": 3519,
-      "cost_so_far": 0.183568
+      "input_tokens": 94036,
+      "output_tokens": 2198,
+      "cost_so_far": 0.1674887
+    },
+    {
+      "turn": 3,
+      "input_tokens": 98323,
+      "output_tokens": 2758,
+      "cost_so_far": 0.21262659999999997
     }
   ]
 }

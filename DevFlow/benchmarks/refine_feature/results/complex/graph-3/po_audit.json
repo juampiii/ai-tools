@@ -1,0 +1,36 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [
+        "Q4 \"ok\": rejecting an invitation to an email that already belongs to a household, \"incluido el del propietario\". The facts only say invitations are rejected for an address that belongs to another household."
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

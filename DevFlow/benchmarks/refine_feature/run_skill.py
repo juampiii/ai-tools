@@ -4,6 +4,7 @@ Usage: python run_skill.py <scenario> <run>
 The skill is the user-level `refine-feature` skill, as it would be used in a real session.
 """
 
+import json
 import shutil
 import sys
 import time
@@ -44,6 +45,7 @@ def main(scenario_name: str, run: str) -> None:
     out.mkdir(parents=True)
 
     turns: list[dict] = []
+    log: list[dict] = []
     session_id = None
     prompt = first_prompt(scenario)
     started = time.time()
@@ -67,8 +69,11 @@ def main(scenario_name: str, run: str) -> None:
             closed = True
             break
         if turn < MAX_TURNS:
-            prompt = simulated_reply(scenario["facts"], str(data.get("result", "")))
+            question = str(data.get("result", ""))
+            prompt = simulated_reply(scenario["facts"], question)
+            log.append({"round": turn, "questions": question, "reply": prompt})
 
+    (out / "log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
     story = find_story(out)
     write_summary(
         out,

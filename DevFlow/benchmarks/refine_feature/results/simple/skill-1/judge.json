@@ -30,12 +30,13 @@
     }
   ],
   "invented": [
-    "Removing the filter shows all recipes again (criterion not directly supported, though a trivial consequence)",
-    "Levels or categories of favourites do not exist (stated as a business rule/decision; not in facts)"
+    "Status: Ready for technical planning",
+    "Out of scope: no visible favourite mark on recipes in the list, and no specific message for empty filter results, presented as 'by the user's decision' (not supported by facts)",
+    "Dependency decision that the order of delivery is decided during technical planning"
   ],
   "technical": false,
   "clarity": 5,
-  "testable": 5,
+  "testable": 4,
   "complete": 5,
   "facts_total": 7,
   "facts_covered": 7

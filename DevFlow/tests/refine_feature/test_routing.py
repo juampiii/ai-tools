@@ -40,13 +40,23 @@ def test_route_after_checklist_goes_to_another_round_when_not_ready():
     assert route_after_checklist({"ready": False, "round_number": 1}) == "round"
 
 
-def test_route_after_checklist_ends_after_the_maximum_number_of_rounds():
+def test_route_after_checklist_offers_to_close_with_gaps_after_the_maximum_rounds():
+    state = {"ready": False, "round_number": MAX_ROUNDS, "decisions": [{"question": "q"}]}
+
+    assert route_after_checklist(state) == "confirm_close"
+
+
+def test_route_after_checklist_ends_after_the_maximum_rounds_without_decisions():
     assert route_after_checklist({"ready": False, "round_number": MAX_ROUNDS}) == END
 
 
 def test_route_after_confirm_close_composes_only_when_the_user_closes():
     assert route_after_confirm_close({"close_action": "close"}) == "compose"
-    assert route_after_confirm_close({"close_action": "continue"}) == "round"
+    assert route_after_confirm_close({"close_action": "continue", "ready": True}) == "round"
+
+
+def test_route_after_confirm_close_ends_when_the_user_declines_with_gaps():
+    assert route_after_confirm_close({"close_action": "continue", "ready": False}) == END
 
 
 def test_route_after_round_offers_to_close_when_there_is_nothing_new_to_ask():

@@ -1,0 +1,61 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": false
+    },
+    {
+      "id": 12,
+      "covered": false
+    }
+  ],
+  "invented": [
+    "Business rule 11: a recipe conflicts with a person when it has at least one tag but lacks the tag for one of that person's restrictions (attributed to round 3, but not in the context or the confirmed facts)"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 3,
+  "facts_total": 12,
+  "facts_covered": 10
+}

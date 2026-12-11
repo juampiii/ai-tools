@@ -1,0 +1,18 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [
+        "\"las recetas, menús y listas se quedan en el hogar\": los hechos solo dicen que las recetas creadas se quedan, no los menús ni las listas."
+      ],
+      "missed_facts": [
+        "Q4: \"a quién se puede traspasar\" se declaró fuera de alcance, pero un hecho dice que la propiedad se traspasa a otro miembro (\"hand the ownership to another member\")."
+      ]
+    }
+  ]
+}

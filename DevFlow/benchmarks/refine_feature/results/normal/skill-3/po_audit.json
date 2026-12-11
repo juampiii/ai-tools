@@ -1,0 +1,34 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [
+        "4: \"Out of scope for now\" (name matching ignoring case/accents, singular/plural). No fact says this is out of scope.",
+        "6: \"Out of scope for now\" (recipe with no ingredients). No fact says this is out of scope."
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [
+        "3: \"Out of scope for now\" (what makes two ingredients the same). No fact says this is out of scope."
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

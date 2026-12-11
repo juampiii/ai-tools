@@ -1,0 +1,34 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Each person of the household has their own dietary profile, and each person edits only their own (answers proposal 1, who edits profiles)",
+        "Guests and meals with people outside the household are out of scope (answers proposal 5 exclusions)"
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [
+        "\"Out of scope for now.\" (editing a recipe's tags after creation is not stated as out of scope in the facts)"
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

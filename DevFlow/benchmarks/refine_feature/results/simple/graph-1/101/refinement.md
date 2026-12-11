@@ -1,25 +1,29 @@
 # Refinement of #101: Mark a recipe as favourite
 
-**Status:** Needs refinement
-**Round:** 4
+**Status:** Ready for technical planning
+**Round:** 3
 
 ## Confirmed decisions
 
-- ¿Quién puede marcar y desmarcar una receta como favorita: solo el titular, o también su pareja? -> Que ambas personas del hogar puedan marcar y desmarcar. Base: el epic #33 describe a dos personas que comparten el hogar. No es una regla confirmada. (round 1)
-- ¿Las recetas favoritas son compartidas por todo el hogar (lo que marca una persona lo ve la otra) o cada persona tiene sus propias favoritas? -> Favoritas compartidas por todo el hogar. (round 2)
-- ¿Qué beneficio busca el hogar al marcar favoritas: encontrarlas más rápido en el recetario, priorizarlas al planificar el menú semanal u otro uso? -> El beneficio es encontrar más rápido las recetas que más cocinan en el recetario, sin tener que recorrer todo el libro. Priorizarlas en el menú semanal está fuera de alcance por ahora, porque las favoritas no cambian el menú semanal ni la lista de compras. (round 3)
-- ¿Qué alcance tiene esta historia: solo marcar y desmarcar, o también ver la lista de favoritas y usarlas al planificar el menú? -> El alcance incluye marcar y desmarcar desde la página de la receta con un toque, y filtrar la lista de recetas para ver solo las favoritas. Usarlas al planificar el menú está fuera de alcance por ahora. (round 3)
-- ¿Hay reglas o límites, por ejemplo un número máximo de favoritas? -> No hay límite de favoritas. Las favoritas son del hogar: si una persona marca una receta, las dos la ven como favorita, y cualquiera de las dos puede marcarla o desmarcarla. (round 3)
-- ¿Qué debe pasar con una favorita si la receta se elimina del recetario? -> Si la receta se elimina, también desaparece de las favoritas. (round 3)
+- ¿Quién puede marcar una receta como favorita: solo la persona propietaria del hogar, o también su pareja? -> Either person can mark and unmark a recipe from the recipe page, with one tap. (round 1)
+- ¿Las favoritas son compartidas por todo el hogar (ambas personas ven las mismas) o cada persona tiene su propia lista de favoritas? -> Favourites belong to the household: if one person marks a recipe, both see it as favourite. (round 1)
+- Además de marcar una receta como favorita, ¿qué más debe poder hacer la persona: quitar la marca, ver solo sus favoritas, buscarlas o filtrarlas? -> Either person can mark and unmark a recipe from the recipe page, with one tap. The recipe list can be filtered to show only favourites. (round 1)
+- ¿Qué beneficio busca la persona al marcar favoritas (por ejemplo, encontrar rápido las recetas que más cocinan o elegirlas al planificar el menú)? -> Success is: they find the recipes they cook most without scrolling the whole book. Favourites do not change the weekly menu or the shopping list. (round 1)
+- ¿Cómo sabrán la pareja y el propietario que la función cumple su objetivo? ¿Qué debe poder verse o hacerse para dar la historia por buena? -> Success is: they find the recipes they cook most without scrolling the whole book. (round 1)
+- ¿Qué queda dentro del alcance de esta historia? ¿Solo marcar y desmarcar, o también usar las favoritas al planificar el menú semanal? -> In scope: either person can mark and unmark a recipe from the recipe page, with one tap, and filter the recipe list to show only favourites. Out of scope: favourites do not change the weekly menu or the shopping list. (round 1)
+- ¿Hay un número máximo de recetas favoritas por hogar? Si lo hay, ¿cuál es y qué debe ver la persona al intentar marcar una más? -> No hay límite en el número de recetas favoritas. (round 2)
+- Si las dos personas marcan o desmarcan la misma receta casi al mismo tiempo, ¿qué resultado debe quedar y qué deben ver ambas? -> Las favoritas pertenecen al hogar: si una persona marca una receta, ambas la ven como favorita. Cualquiera de las dos puede marcar o desmarcar una receta desde la página de la receta con un solo toque. (round 2)
+- Cuando se elimina una receta que es favorita, ¿qué debe pasar con su marca y con el filtro de favoritas? -> Al eliminar una receta, desaparece también de las favoritas. (round 2)
 
 ## Out of scope (chosen by the user)
 
-None.
+- Si se edita una receta favorita, ¿debe conservar la marca de favorita? (round 2)
+- Si la pareja deja de compartir el hogar o una de las dos personas sale, ¿qué pasa con las recetas favoritas del hogar? ¿Quién conserva el acceso a ellas? (round 2)
+- Si no se puede marcar o desmarcar una receta, por ejemplo por un fallo de conexión, ¿qué debe ver la persona y cómo queda la marca? (round 2)
+- Si se filtra por favoritas y todavía no hay ninguna marcada, ¿qué debe ver la persona? (round 2)
+- Si una persona desmarca una receta mientras la otra tiene el filtro de favoritas activo, ¿la receta debe desaparecer de su lista de inmediato o seguir visible hasta que actualice? (round 2)
+- Si una persona marca una receta como favorita y la otra la desmarca casi al mismo tiempo, ¿cuál debe ser el resultado final (favorita o no) y qué deben ver ambas personas? (round 3)
 
 ## Pending proposals and open questions
 
-1. [blocking] ¿Cómo se activa y se quita el filtro de favoritas en la lista de recetas, y la lista indica de algún modo cuáles son favoritas cuando no se filtra?
-2. [blocking] Tras marcar o desmarcar con un toque, ¿qué debe ver la persona en la página de la receta para saber que quedó guardado, y debe ver la otra persona el cambio al abrir la receta o la lista? Proposal, pending confirmation: Que la página muestre claramente si la receta es favorita o no, y que la otra persona vea el mismo estado, porque las favoritas son compartidas por todo el hogar.
-3. [blocking] Si no se puede guardar el cambio de favorita, ¿qué debe pasar? Por ejemplo, ¿se avisa a la persona de que el cambio no se aplicó y la receta conserva su estado anterior?
-4. [blocking] Al filtrar por favoritas cuando el hogar todavía no tiene ninguna, ¿qué debe mostrarse?
-5. [non-blocking] Si las dos personas marcan o desmarcan la misma receta casi a la vez, ¿qué estado debe quedar? Y si una persona elimina una receta mientras la otra la tiene abierta, ¿qué debe ver la segunda al intentar marcarla?
+None.

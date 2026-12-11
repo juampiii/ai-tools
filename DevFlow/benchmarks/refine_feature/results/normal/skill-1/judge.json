@@ -22,7 +22,7 @@
     },
     {
       "id": 6,
-      "covered": false
+      "covered": true
     },
     {
       "id": 7,
@@ -34,14 +34,14 @@
     },
     {
       "id": 9,
-      "covered": true
+      "covered": false
     }
   ],
   "invented": [],
   "technical": false,
-  "clarity": 4,
-  "testable": 5,
-  "complete": 4,
+  "clarity": 5,
+  "testable": 4,
+  "complete": 5,
   "facts_total": 9,
   "facts_covered": 8
 }

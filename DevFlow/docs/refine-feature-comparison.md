@@ -1,44 +1,54 @@
 # Refine-feature: LangGraph graph vs skill
 
-Status: measured five times. Branch: `feature/devflow-refine-feature-graph`. Date: 2026-12-11.
+Status: measured in two rounds with two different simulated product owners. Branch:
+`feature/devflow-refine-feature-graph`. Date: 2026-12-11.
 
 This report compares two ways of running the business refinement of a story: the
 `refine-feature` skill used through Claude Code, and the `refine-feature` graph of
 DevFlow (see [the proposal](refine-feature-graph-proposal.md)). Everything needed to
 repeat it is in [`benchmarks/refine_feature/`](../benchmarks/refine_feature/README.md).
 
-Variants that appear in the tables:
-
-- `skill`: the skill through `claude -p`.
-- `graph`: first version of the graph.
-- `graph-v2`: after fixing the four defects of the first measurement.
-- `graph-v3`: the checklist reviews nine business areas instead of judging only what is decided.
-- `graph-v4`: when there is nothing new to ask, the graph offers to close with the gaps as
-  open questions; a round can ask up to eight questions.
-- `graph-v5`: the story is validated in code and asked again once if the model returns junk.
-  This is the current version.
-
 ## Summary
 
-- **Cost.** The current graph (`graph-v5`) is 37 %, 47 % and 48 % cheaper than the skill on
-  the simple, normal and complex scenarios (0.13, 0.16 and 0.23 USD against 0.21, 0.31 and
-  0.44 USD). The skill pays for the whole conversation and the fixed context of Claude Code
-  on every turn.
-- **Coverage of the confirmed facts.** `graph-v5` covers 100 %, 93 % and 92 % (simple,
-  normal, complex). The skill covers 93 %, 89 % and 85 %. The goal was 9x % on the three
-  levels, and it is met in this measurement.
-- **Closing.** `graph-v5` closed 9 of 9 runs; `graph-v4` also 9 of 9. The skill closed 5 of 6.
-- **Invented rules.** The graph still adds about 0.7 to 1 rule per story on the normal and
-  complex scenarios (the skill adds none there, and two on the simple one). I did not check
-  whether they come from proposals that the simulated product owner confirmed with "ok".
-- **Other qualities.** Clarity, testability and completeness are about 4 out of 5 for
-  `graph-v5` and for the skill (4.3, 4.0 and 4.1 against 4.2, 4.3 and 4.2).
-- **What moved the number.** Two changes: asking the basics first and removing the
-  disclaimers (first fix round, normal scenario 61 % to 96 %), and reviewing business areas
-  before closing (complex scenario 67 % to 85-92 %). The rest was noise and one bug.
-- **Conclusion.** With these changes the graph is cheaper than the skill and as good or
-  better on coverage in the three scenarios. The evidence is three runs per cell; see the
-  limits before relying on it.
+**The first round overstated the graph. The second one is the one to trust.**
+
+- **Round 1 (first product owner, Haiku writing free text).** Graph versions v1 to v5 against
+  the skill. The last graph version was 37-48 % cheaper and covered 92-100 % of the facts.
+  Those results are kept in `benchmarks/refine_feature/results-po1/` and in the section
+  "Round 1" below.
+- **The audit of that product owner found it was not reliable.** In 7 of 18 runs it stated or
+  accepted (with "ok") rules that are not in the facts, and in several runs it answered "out
+  of scope" to questions that a fact answered. So the round-1 numbers measure the graph
+  against a product owner that was too generous.
+- **Round 2 (honest product owner).** A model only chooses which numbered facts answer each
+  question; the code writes the answer by copying the facts word for word, and an "ok" is
+  accepted only when facts support the whole proposal. A fourth scenario that was never used
+  to tune the graph (`unseen`, #57) was added. Three runs per cell.
+
+Results of round 2 (current graph, `graph-v6`, against the skill):
+
+| Scenario | Cost graph / skill | Facts covered graph / skill | Closed as ready graph / skill |
+| --- | --- | --- | --- |
+| Simple | 0.17 $ / 0.20 $ | 100 % / 93 % | 2/3 / 2/3 |
+| Normal | 0.30 $ / 0.30 $ | 85 % / 93 % | 1/3 / 1/3 |
+| Complex | 0.46 $ / 0.35 $ | 100 % / 92 % | 0/3 / 0/3 |
+| Unseen | 0.39 $ / 0.34 $ | 89 % / 83 % | 2/3 / 0/3 |
+
+- **Cost advantage: it does not hold.** Only the simple scenario is cheaper (14 %). On normal
+  it is equal, and on complex and unseen the graph costs 10-35 % more. The graph sends far
+  fewer tokens (50-130k against 420-790k), but most of the skill's tokens are cheap cache
+  reads, so the bill is similar.
+- **Why.** When the product owner only gives what the facts say, many questions end "out of
+  scope". The graph then keeps asking, and 4 of its 12 runs used all six rounds.
+- **Coverage.** The graph covers as many facts as the skill or more in three of four
+  scenarios, and 85 % against 93 % in the normal one. The 9x % goal is met in the simple and
+  complex scenarios, and not in the normal (85 %) or the unseen one (89 %).
+- **Closing.** "Ready" means the checklist was satisfied. With this product owner the graph
+  was ready in 5 of 12 runs and closed with open questions in the other 7; the skill was
+  ready in 3 of 12. Nothing that closed with gaps wrote a wrong story; the gaps are listed.
+- **Conclusion.** The graph is not clearly cheaper than the skill, and its coverage is only
+  slightly better. What it still offers is control (rules in code, a checkpointable flow, one
+  place to change the process) rather than savings.
 
 ## What was compared
 
@@ -82,81 +92,92 @@ Runs per cell: 2 for `skill` and `graph`, 3 for every later version of the graph
 
 ## Results
 
-Averages per scenario and variant:
+### Round 2 (honest product owner), all runs
+
+Closed = the checklist was satisfied ("ready"). Variants: `graph` is the graph as of
+commit `bada534` (v5), `graph-v6` adds closing with open questions when the rounds run out.
 
 | Scenario | Variant | Runs | Closed | Avg cost ($) | Avg seconds | Avg in+out tokens | Avg facts covered | Avg invented |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| simple | graph | 2 | 2/2 | 0.168 | 108 | 45972 | 100% | 0.0 |
-| simple | graph-v2 | 3 | 3/3 | 0.130 | 92 | 38426 | 90% | 0.3 |
-| simple | graph-v3 | 3 | 3/3 | 0.197 | 133 | 54751 | 90% | 0.3 |
-| simple | graph-v4 | 3 | 3/3 | 0.227 | 141 | 65188 | 67% | 1.0 |
-| simple | graph-v5 | 3 | 3/3 | 0.132 | 82 | 37207 | 100% | 0.0 |
-| simple | skill | 2 | 2/2 | 0.209 | 78 | 345870 | 93% | 2.0 |
-| normal | graph | 2 | 2/2 | 0.201 | 128 | 51834 | 61% | 0.5 |
-| normal | graph-v2 | 3 | 3/3 | 0.177 | 121 | 49557 | 96% | 0.7 |
-| normal | graph-v3 | 3 | 2/3 | 0.204 | 132 | 61753 | 94% | 0.0 |
-| normal | graph-v4 | 3 | 3/3 | 0.193 | 118 | 54770 | 96% | 0.7 |
-| normal | graph-v5 | 3 | 3/3 | 0.162 | 99 | 43535 | 93% | 0.7 |
-| normal | skill | 2 | 2/2 | 0.307 | 147 | 537832 | 89% | 0.0 |
-| complex | graph | 2 | 2/2 | 0.194 | 122 | 52938 | 81% | 0.0 |
-| complex | graph-v2 | 3 | 3/3 | 0.202 | 139 | 56695 | 67% | 1.0 |
-| complex | graph-v3 | 3 | 3/3 | 0.242 | 155 | 63986 | 85% | 0.7 |
-| complex | graph-v4 | 3 | 3/3 | 0.289 | 171 | 81007 | 92% | 1.0 |
-| complex | graph-v5 | 3 | 3/3 | 0.228 | 142 | 63785 | 92% | 1.0 |
-| complex | skill | 2 | 1/2 | 0.437 | 216 | 793207 | 85% | 0.0 |
+| simple | graph | 3 | 3/3 | 0.182 | 103 | 54742 | 100% | 0.0 |
+| simple | graph-v6 | 3 | 2/3 | 0.168 | 88 | 49490 | 100% | 0.7 |
+| simple | skill | 3 | 2/3 | 0.196 | 85 | 422875 | 93% | 2.0 |
+| normal | graph | 3 | 2/3 | 0.300 | 178 | 87095 | 85% | 0.0 |
+| normal | graph-v6 | 3 | 1/3 | 0.303 | 161 | 89795 | 85% | 0.0 |
+| normal | skill | 3 | 1/3 | 0.299 | 144 | 619638 | 93% | 0.0 |
+| complex | graph | 3 | 1/3 | 0.403 | 220 | 119276 | 100% | 3.0 |
+| complex | graph-v6 | 3 | 0/3 | 0.463 | 247 | 128770 | 100% | 0.7 |
+| complex | skill | 3 | 0/3 | 0.345 | 178 | 649213 | 92% | 0.7 |
+| unseen | graph | 3 | 1/3 | 0.331 | 191 | 95122 | 92% | 0.0 |
+| unseen | graph-v6 | 3 | 2/3 | 0.386 | 203 | 110242 | 89% | 0.0 |
+| unseen | skill | 3 | 0/3 | 0.344 | 169 | 786131 | 83% | 3.0 |
 
 Every run:
 
 | Scenario | Variant | Run | Closed | Interactions | Calls | Seconds | In tokens | Out tokens | Cost ($) | Facts | Invented | Clarity | Testable | Complete |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| simple | graph | 1 | yes | 4 | 9 | 123.8 | 40453 | 11128 | 0.1909 | 7/7 | 0 | 4 | 4 | 4 |
-| simple | graph | 2 | yes | 3 | 8 | 92.0 | 32028 | 8336 | 0.1452 | 7/7 | 0 | 5 | 4 | 4 |
-| simple | graph-v2 | 1 | yes | 2 | 5 | 66.3 | 20321 | 4584 | 0.0881 | 7/7 | 1 | 4 | 4 | 4 |
-| simple | graph-v2 | 2 | yes | 3 | 8 | 87.9 | 33404 | 7041 | 0.1341 | 5/7 | 0 | 4 | 4 | 3 |
-| simple | graph-v2 | 3 | yes | 4 | 9 | 122.7 | 40292 | 9637 | 0.1666 | 7/7 | 0 | 5 | 4 | 5 |
-| simple | graph-v3 | 1 | yes | 4 | 9 | 121.4 | 35199 | 8739 | 0.1608 | 7/7 | 0 | 5 | 4 | 4 |
-| simple | graph-v3 | 2 | yes | 5 | 10 | 160.3 | 53855 | 14386 | 0.2447 | 7/7 | 1 | 4 | 4 | 3 |
-| simple | graph-v3 | 3 | yes | 4 | 9 | 117.0 | 41400 | 10674 | 0.1863 | 5/7 | 0 | 4 | 4 | 4 |
-| simple | graph-v4 | 1 | yes | 3 | 8 | 109.4 | 37137 | 10223 | 0.1631 | 0/7 | 0 | 1 | 1 | 1 |
-| simple | graph-v4 | 2 | yes | 5 | 10 | 157.6 | 56442 | 16095 | 0.2517 | 7/7 | 2 | 4 | 4 | 3 |
-| simple | graph-v4 | 3 | yes | 6 | 12 | 155.6 | 62352 | 13315 | 0.2665 | 7/7 | 1 | 4 | 4 | 4 |
-| simple | graph-v5 | 1 | yes | 4 | 9 | 106.6 | 39421 | 9220 | 0.1671 | 7/7 | 0 | 5 | 4 | 4 |
-| simple | graph-v5 | 2 | yes | 2 | 6 | 67.6 | 26978 | 6620 | 0.1216 | 7/7 | 0 | 5 | 4 | 3 |
-| simple | graph-v5 | 3 | yes | 3 | 8 | 71.1 | 23806 | 5576 | 0.1072 | 7/7 | 0 | 4 | 4 | 3 |
-| simple | skill | 1 | yes | 1 | 2 | 68.2 | 266466 | 6629 | 0.1836 | 7/7 | 2 | 5 | 5 | 5 |
-| simple | skill | 2 | yes | 2 | 3 | 86.8 | 410266 | 8378 | 0.2334 | 6/7 | 2 | 4 | 4 | 4 |
-| normal | graph | 1 | yes | 4 | 9 | 143.7 | 43103 | 13416 | 0.2248 | 5/9 | 0 | 4 | 4 | 3 |
-| normal | graph | 2 | yes | 3 | 8 | 112.2 | 36174 | 10975 | 0.1778 | 6/9 | 1 | 4 | 4 | 4 |
-| normal | graph-v2 | 1 | yes | 2 | 7 | 113.0 | 34163 | 10481 | 0.1641 | 9/9 | 0 | 5 | 5 | 5 |
-| normal | graph-v2 | 2 | yes | 2 | 7 | 105.1 | 34985 | 10721 | 0.1603 | 9/9 | 0 | 5 | 5 | 5 |
-| normal | graph-v2 | 3 | yes | 3 | 8 | 143.7 | 44365 | 13957 | 0.2073 | 8/9 | 2 | 4 | 4 | 4 |
-| normal | graph-v3 | 1 | no | 4 | 13 | 176.6 | 71946 | 14552 | 0.2656 | - | - | - | - | - |
-| normal | graph-v3 | 2 | yes | 2 | 7 | 112.5 | 39636 | 11746 | 0.1786 | 9/9 | 0 | 4 | 4 | 5 |
-| normal | graph-v3 | 3 | yes | 2 | 7 | 105.6 | 36425 | 10953 | 0.1682 | 8/9 | 0 | 4 | 4 | 4 |
-| normal | graph-v4 | 1 | yes | 2 | 7 | 91.9 | 30927 | 8525 | 0.1326 | 9/9 | 0 | 5 | 5 | 5 |
-| normal | graph-v4 | 2 | yes | 4 | 11 | 153.2 | 55965 | 16484 | 0.2615 | 8/9 | 2 | 4 | 4 | 4 |
-| normal | graph-v4 | 3 | yes | 2 | 7 | 108.8 | 39958 | 12450 | 0.1841 | 9/9 | 0 | 4 | 4 | 5 |
-| normal | graph-v5 | 1 | yes | 2 | 7 | 90.8 | 33271 | 9830 | 0.1529 | 8/9 | 0 | 5 | 4 | 4 |
-| normal | graph-v5 | 2 | yes | 3 | 10 | 105.5 | 39090 | 10183 | 0.1801 | 9/9 | 0 | 5 | 4 | 5 |
-| normal | graph-v5 | 3 | yes | 2 | 7 | 100.7 | 26783 | 11447 | 0.1533 | 8/9 | 2 | 4 | 4 | 4 |
-| normal | skill | 1 | yes | 2 | 3 | 137.9 | 560888 | 13012 | 0.3053 | 8/9 | 0 | 4 | 5 | 4 |
-| normal | skill | 2 | yes | 3 | 4 | 156.9 | 485963 | 15800 | 0.3083 | 8/9 | 0 | 4 | 4 | 4 |
-| complex | graph | 1 | yes | 3 | 8 | 136.6 | 45965 | 14113 | 0.2211 | 11/13 | 0 | 4 | 4 | 4 |
-| complex | graph | 2 | yes | 3 | 9 | 108.1 | 35013 | 10786 | 0.1666 | 10/13 | 0 | 4 | 4 | 4 |
-| complex | graph-v2 | 1 | yes | 2 | 7 | 128.2 | 35022 | 12399 | 0.175 | 7/13 | 2 | 4 | 3 | 4 |
-| complex | graph-v2 | 2 | yes | 2 | 7 | 117.1 | 36092 | 11534 | 0.1732 | 11/13 | 1 | 4 | 4 | 4 |
-| complex | graph-v2 | 3 | yes | 4 | 11 | 173.1 | 59526 | 15512 | 0.2586 | 8/13 | 0 | 4 | 3 | 3 |
-| complex | graph-v3 | 1 | yes | 4 | 10 | 180.2 | 53131 | 18407 | 0.2808 | 12/13 | 1 | 4 | 4 | 5 |
-| complex | graph-v3 | 2 | yes | 4 | 9 | 165.9 | 52347 | 14979 | 0.2528 | 9/13 | 0 | 4 | 4 | 4 |
-| complex | graph-v3 | 3 | yes | 2 | 7 | 118.0 | 40151 | 12943 | 0.1926 | 12/13 | 1 | 4 | 4 | 5 |
-| complex | graph-v4 | 1 | yes | 4 | 12 | 164.5 | 59719 | 16181 | 0.2597 | 12/13 | 0 | 4 | 4 | 5 |
-| complex | graph-v4 | 2 | yes | 5 | 14 | 192.6 | 74803 | 19099 | 0.3378 | 11/13 | 3 | 4 | 4 | 4 |
-| complex | graph-v4 | 3 | yes | 3 | 10 | 155.0 | 55141 | 18077 | 0.27 | 13/13 | 0 | 4 | 4 | 5 |
-| complex | graph-v5 | 1 | yes | 3 | 9 | 159.1 | 51977 | 16376 | 0.2379 | 12/13 | 0 | 4 | 4 | 5 |
-| complex | graph-v5 | 2 | yes | 3 | 8 | 141.9 | 49991 | 15027 | 0.2342 | 11/13 | 0 | 4 | 4 | 5 |
-| complex | graph-v5 | 3 | yes | 2 | 7 | 125.8 | 43296 | 14687 | 0.2118 | 13/13 | 3 | 3 | 4 | 4 |
-| complex | skill | 1 | no | 6 | 6 | 235.7 | 870525 | 23408 | 0.5025 | 11/13 | 0 | 4 | 4 | 4 |
-| complex | skill | 2 | yes | 4 | 5 | 195.6 | 674284 | 18197 | 0.3724 | 11/13 | 0 | 4 | 4 | 4 |
+| simple | graph | 1 | yes | 3 | 9 | 99.9 | 43273 | 10186 | 0.1801 | 7/7 | 0 | 5 | 5 | 4 |
+| simple | graph | 2 | yes | 3 | 9 | 101.3 | 45318 | 11053 | 0.1878 | 7/7 | 0 | 5 | 5 | 4 |
+| simple | graph | 3 | yes | 3 | 9 | 108.4 | 44212 | 10183 | 0.1788 | 7/7 | 0 | 5 | 5 | 4 |
+| simple | graph-v6 | 1 | no | 2 | 8 | 87.5 | 42072 | 9910 | 0.1742 | 7/7 | 1 | 4 | 4 | 4 |
+| simple | graph-v6 | 2 | yes | 3 | 9 | 94.2 | 43028 | 10236 | 0.1887 | 7/7 | 0 | 5 | 4 | 4 |
+| simple | graph-v6 | 3 | yes | 2 | 7 | 82.8 | 33440 | 9784 | 0.1425 | 7/7 | 1 | 4 | 3 | 4 |
+| simple | skill | 1 | yes | 2 | 3 | 70.3 | 368145 | 7664 | 0.2126 | 7/7 | 3 | 5 | 4 | 5 |
+| simple | skill | 2 | no | 6 | 6 | 108.9 | 556158 | 7554 | 0.2035 | - | - | - | - | - |
+| simple | skill | 3 | yes | 2 | 3 | 77.0 | 321844 | 7261 | 0.1715 | 6/7 | 1 | 4 | 4 | 5 |
+| normal | graph | 1 | yes | 3 | 10 | 140.7 | 55757 | 15853 | 0.2553 | 7/9 | 0 | 5 | 5 | 4 |
+| normal | graph | 2 | yes | 3 | 10 | 160.0 | 56305 | 16115 | 0.2523 | 8/9 | 0 | 5 | 5 | 4 |
+| normal | graph | 3 | no | 5 | 15 | 232.5 | 91650 | 25604 | 0.3938 | 8/9 | 0 | 5 | 4 | 4 |
+| normal | graph-v6 | 1 | yes | 2 | 7 | 95.2 | 36424 | 11077 | 0.175 | 8/9 | 0 | 5 | 5 | 4 |
+| normal | graph-v6 | 2 | no | 4 | 13 | 148.0 | 62355 | 16168 | 0.2543 | 7/9 | 0 | 4 | 4 | 4 |
+| normal | graph-v6 | 3 | no | 6 | 19 | 240.4 | 115371 | 27989 | 0.479 | 8/9 | 0 | 4 | 4 | 4 |
+| normal | skill | 1 | no | 6 | 6 | 143.7 | 705194 | 12520 | 0.3278 | 8/9 | 0 | 5 | 4 | 5 |
+| normal | skill | 2 | yes | 2 | 3 | 116.3 | 380154 | 12121 | 0.2435 | 9/9 | 0 | 5 | 5 | 5 |
+| normal | skill | 3 | no | 6 | 6 | 173.0 | 734611 | 14315 | 0.3261 | 8/9 | 0 | 4 | 4 | 4 |
+| complex | graph | 1 | no | 6 | 16 | 202.7 | 80327 | 20548 | 0.3222 | - | - | - | - | - |
+| complex | graph | 2 | no | 6 | 15 | 195.5 | 88107 | 20906 | 0.374 | - | - | - | - | - |
+| complex | graph | 3 | yes | 6 | 18 | 262.2 | 120041 | 27900 | 0.5128 | 13/13 | 3 | 4 | 4 | 5 |
+| complex | graph-v6 | 1 | no | 5 | 16 | 202.5 | 76976 | 21859 | 0.3741 | 13/13 | 0 | 4 | 4 | 5 |
+| complex | graph-v6 | 2 | no | 6 | 18 | 288.6 | 114881 | 32831 | 0.5044 | 13/13 | 2 | 4 | 4 | 4 |
+| complex | graph-v6 | 3 | no | 6 | 16 | 251.2 | 110312 | 29450 | 0.5116 | 13/13 | 0 | 4 | 4 | 5 |
+| complex | skill | 1 | no | 6 | 6 | 160.6 | 557248 | 14558 | 0.3345 | 11/13 | 0 | 4 | 2 | 2 |
+| complex | skill | 2 | no | 6 | 6 | 183.2 | 621360 | 17005 | 0.3442 | 13/13 | 0 | 4 | 4 | 5 |
+| complex | skill | 3 | no | 6 | 6 | 191.2 | 720312 | 17155 | 0.3573 | 12/13 | 2 | 4 | 4 | 4 |
+| unseen | graph | 1 | no | 4 | 14 | 203.3 | 78090 | 20759 | 0.3483 | 10/12 | 0 | 4 | 4 | 4 |
+| unseen | graph | 2 | no | 6 | 17 | 203.8 | 83827 | 18514 | 0.3446 | - | - | - | - | - |
+| unseen | graph | 3 | yes | 3 | 10 | 167.2 | 65221 | 18955 | 0.3004 | 12/12 | 0 | 4 | 4 | 5 |
+| unseen | graph-v6 | 1 | yes | 3 | 10 | 155.2 | 58923 | 18784 | 0.2731 | 10/12 | 0 | 4 | 4 | 4 |
+| unseen | graph-v6 | 2 | yes | 4 | 12 | 194.5 | 80737 | 22380 | 0.3651 | 10/12 | 0 | 4 | 4 | 3 |
+| unseen | graph-v6 | 3 | no | 6 | 18 | 258.3 | 120345 | 29556 | 0.5183 | 12/12 | 0 | 4 | 3 | 3 |
+| unseen | skill | 1 | no | 6 | 6 | 164.3 | 608622 | 13967 | 0.3363 | 11/12 | 2 | 3 | 3 | 3 |
+| unseen | skill | 2 | no | 6 | 6 | 159.7 | 1081296 | 14749 | 0.3706 | 10/12 | 1 | 4 | 4 | 3 |
+| unseen | skill | 3 | no | 6 | 6 | 183.5 | 624544 | 15216 | 0.3246 | 9/12 | 6 | 3 | 4 | 3 |
+
+### Round 1 (first product owner)
+
+The tables of round 1 are in `benchmarks/refine_feature/results-po1/aggregate.md`. Final
+numbers of the graph (v5) against the skill, in cost and facts covered: simple 0.13 $ and
+100 % against 0.21 $ and 93 %; normal 0.16 $ and 93 % against 0.31 $ and 89 %; complex
+0.23 $ and 92 % against 0.44 $ and 85 %. The intermediate versions (v1 to v4) are in the
+same file. They are shown here only to explain the history, not as evidence.
+
+## Audit of the simulated product owner
+
+`audit_po.py` gives a reviewer model the facts and one run's questions and replies, and asks
+for every statement or accepted proposal that the facts do not support (`unsupported`) and
+every fact that answered a question but was not given (`missed_facts`).
+
+| Product owner | Runs audited | Unsupported | Missed facts |
+| --- | --- | --- | --- |
+| First (Haiku, free text), graph runs | 18 (v4, v5) | 7 runs with at least one | up to 13 in one run |
+| Honest, graph runs | 24 (`graph`, `graph-v6`) | 1 | 16 |
+| Honest, skill runs | 12 | 26 | 14 |
+
+The honest product owner no longer invents in the graph runs. The 26 unsupported items in
+the skill runs were not inspected. The likely cause is that the skill writes long prose
+with compound proposals, so the facts selected for them cover only part of what is said.
+They also affect the skill's "invented rules" column, so that column is unreliable.
+"Missed facts" remain: the model sometimes misses a fact that answers a question.
 
 ## Defects of the first version and what happened
 
@@ -168,6 +189,9 @@ Every run:
 | Edge cases were asked before the basics, so facts never reached the story | The prompt asks for role, capability, benefit and scope first, and the round number is given | Normal scenario: 61 % to 96 % of facts. No improvement on the complex scenario |
 
 ## What the later iterations did
+
+The percentages in this section come from round 1 (first product owner), so they are
+inflated; the iterations themselves are real changes to the graph.
 
 After `graph-v2` the complex scenario closed too early (67 % of the facts). The checklist
 only judged what was already decided, so a story with a decided role, capability and rules
@@ -211,10 +235,14 @@ and the product owner does not volunteer.
 
 ## Recommendation
 
-1. Use the graph for the three kinds of story measured here: it is 37-48 % cheaper and covers
-   at least as many facts as the skill.
-2. Keep the skill as the reference for the process and as the fallback when the graph closes
-   with open questions it cannot resolve.
-3. Before trusting the numbers, run the benchmark on a story that was not used to tune the
-   graph, with more runs per cell, and review the invented rules by hand.
-4. The graph still needs a persistent checkpointer to pause a refinement for days.
+1. Do not choose the graph for cost. With the honest product owner it is cheaper only on the
+   simple story.
+2. The graph is worth keeping for what the skill cannot give: rules in code, a flow that can
+   pause for days with a persistent checkpointer (not built yet) and one place to change the
+   process. If those are not needed, the skill is as good.
+3. Before relying on any number again: review the unsupported items of the skill runs by
+   hand, and run more than three runs per cell.
+4. A more realistic product owner would answer what it knows and say "I don't know yet" less
+   often; today's strictness drives the graph to its maximum number of rounds. Two things to
+   try: a lower maximum of rounds, and asking the user once, at the start, for the points
+   they already know.

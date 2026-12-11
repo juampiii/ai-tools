@@ -286,16 +286,21 @@ def confirm_close(state: RefineState) -> dict[str, Any]:
             "decisions": state.get("decisions", []),
             "out_of_scope": state.get("out_of_scope", []),
             "items": state.get("items", []),
-            "gaps": state.get("missing", []) if state.get("outcome") == "stalled" else [],
+            "gaps": _gaps(state),
         }
     )
     action = value.get("action") if isinstance(value, dict) else None
     return {"close_action": "close" if action == "close" else "continue"}
 
 
+def _gaps(state: RefineState) -> list[str]:
+    """The points still missing when the story is closed before the checklist is satisfied."""
+    return [] if state.get("ready") else list(state.get("missing", []))
+
+
 def make_compose(llm: LlmClient, store: StoryStore) -> Node:
     def compose(state: RefineState) -> dict[str, Any]:
-        gaps = state.get("missing", []) if state.get("outcome") == "stalled" else []
+        gaps = _gaps(state)
         usage: list[dict[str, Any]] = []
         try:
             markdown = ""

@@ -46,18 +46,18 @@
     },
     {
       "id": 12,
-      "covered": false
+      "covered": true
     },
     {
       "id": 13,
-      "covered": true
+      "covered": false
     }
   ],
   "invented": [],
   "technical": false,
   "clarity": 4,
-  "testable": 4,
-  "complete": 4,
+  "testable": 2,
+  "complete": 2,
   "facts_total": 13,
   "facts_covered": 11
 }

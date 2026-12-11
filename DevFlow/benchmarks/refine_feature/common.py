@@ -10,17 +10,43 @@ from typing import Any
 
 HERE = Path(__file__).parent
 SCENARIOS = HERE / "scenarios"
-RESULTS = HERE / "results"
+RESULTS = Path(os.environ.get("BENCH_RESULTS", HERE / "results"))
 CLAUDE = shutil.which("claude") or "claude"
 # Without the API key the CLI uses the subscription login.
 ENV = {key: value for key, value in os.environ.items() if key != "ANTHROPIC_API_KEY"}
 
-PO_INSTRUCTIONS = (
-    "You are the product owner of a household app. Answer in Spanish, briefly, as a chat "
-    "message, to the numbered questions. Use ONLY these facts. If a question is not covered "
-    "by the facts, answer that it is out of scope for now. If the assistant offers proposals "
-    "and you accept ALL of them as they are, reply with exactly: ok"
-)
+PO_INSTRUCTIONS = """\
+You are the product owner of a household app. You are given numbered FACTS and a message from
+an assistant that asks questions, with or without proposals. Split the message into its
+questions (a numbered list, or the separate questions of a paragraph) and, for each one, give
+an answer of one of these kinds:
+- "fact": the facts answer the question. Put the numbers of ALL the facts that answer it.
+- "accept": the assistant gives a proposal and EVERY part of it is stated by the facts. Put the
+  numbers of the facts that support it. If any part of the proposal is not in the facts, use
+  "fact" with the facts that do apply, or "out_of_scope".
+- "out_of_scope": no fact answers it. Never guess and never add details of your own.
+"""
+
+ANSWER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answers": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "question": {"type": "integer"},
+                    "kind": {"type": "string", "enum": ["fact", "accept", "out_of_scope"]},
+                    "facts": {"type": "array", "items": {"type": "integer"}},
+                },
+                "required": ["question", "kind", "facts"],
+            },
+        }
+    },
+    "required": ["answers"],
+}
+
+OUT_OF_SCOPE = "Out of scope for now."
 
 
 def load_scenario(name: str) -> dict[str, Any]:
@@ -62,27 +88,55 @@ def token_counts(data: dict[str, Any]) -> tuple[int, int]:
     return inputs, usage.get("output_tokens", 0)
 
 
+def fact_list(facts: str) -> list[str]:
+    return [line[2:].strip() for line in facts.splitlines() if line.startswith("- ")]
+
+
+def compose_reply(answers: list[dict[str, Any]], facts: list[str]) -> str:
+    """Builds the reply in code, with the text of the facts word for word.
+
+    The model only chooses which facts answer each question, so the reply cannot say anything
+    that is not a fact. An "accept" without a supporting fact is not accepted.
+    """
+    if not answers:
+        return OUT_OF_SCOPE
+    lines: list[str] = []
+    everything_accepted = bool(answers)
+    for answer in sorted(answers, key=lambda a: a["question"]):
+        ids = [i for i in answer["facts"] if 1 <= i <= len(facts)]
+        kind = answer["kind"] if ids or answer["kind"] == "out_of_scope" else "out_of_scope"
+        if kind == "accept":
+            lines.append(f"{answer['question']}. ok")
+            continue
+        everything_accepted = False
+        text = " ".join(facts[i - 1] for i in ids) if kind == "fact" else OUT_OF_SCOPE
+        lines.append(f"{answer['question']}. {text}")
+    return "ok" if everything_accepted else "\n".join(lines)
+
+
 def simulated_reply(facts: str, assistant_text: str) -> str:
-    """The product owner's chat reply, written by a small model from the scenario facts."""
-    prompt = (
-        f"{PO_INSTRUCTIONS}\n\n# Facts\n{facts}\n\n# Assistant message\n{assistant_text}\n\n"
-        "Reply with the chat message only."
-    )
+    """The product owner's chat reply: a model picks the facts, the code writes the text."""
+    known = fact_list(facts)
+    numbered = "\n".join(f"{n}. {fact}" for n, fact in enumerate(known, start=1))
+    prompt = f"{PO_INSTRUCTIONS}\n# FACTS\n{numbered}\n\n# Assistant message\n{assistant_text}\n"
     neutral = Path(tempfile.gettempdir())
     data = claude(
         prompt,
         neutral,
         [
             "--model",
-            "haiku",
+            "sonnet",
             "--tools",
             "",
             "--no-session-persistence",
+            "--json-schema",
+            json.dumps(ANSWER_SCHEMA),
             "--system-prompt",
-            "You are a product owner.",
+            "You are a careful product owner.",
         ],
     )
-    return str(data["result"]).strip()
+    answers = data["structured_output"]["answers"]
+    return compose_reply(answers, known)
 
 
 def write_summary(out: Path, summary: dict[str, Any]) -> None:

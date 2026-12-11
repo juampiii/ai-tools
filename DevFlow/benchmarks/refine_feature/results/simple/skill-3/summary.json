@@ -1,0 +1,33 @@
+{
+  "variant": "skill",
+  "scenario": "simple",
+  "run": "3",
+  "closed": true,
+  "interactions": 2,
+  "calls": 3,
+  "seconds": 77.0,
+  "input_tokens": 321844,
+  "output_tokens": 7261,
+  "cost": 0.1715,
+  "story": "docs\\stories\\101\\story.en.md",
+  "by_turn": [
+    {
+      "turn": 1,
+      "input_tokens": 131338,
+      "output_tokens": 2247,
+      "cost_so_far": 0.08450170000000001
+    },
+    {
+      "turn": 2,
+      "input_tokens": 93123,
+      "output_tokens": 2161,
+      "cost_so_far": 0.12543500000000002
+    },
+    {
+      "turn": 3,
+      "input_tokens": 97383,
+      "output_tokens": 2853,
+      "cost_so_far": 0.1714679
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [
+        "\"ok\" accepts: if the person already belongs to another household when accepting, it is rejected with a clear message (the facts only cover rejecting the invitation for such an address, not acceptance time)"
+      ],
+      "missed_facts": [
+        "The owner cannot leave while the household has other members; they must first hand ownership to another member"
+      ]
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

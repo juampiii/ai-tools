@@ -2,7 +2,7 @@
   "facts": [
     {
       "id": 1,
-      "covered": false
+      "covered": true
     },
     {
       "id": 2,
@@ -46,7 +46,7 @@
     },
     {
       "id": 12,
-      "covered": false
+      "covered": true
     },
     {
       "id": 13,
@@ -57,7 +57,7 @@
   "technical": false,
   "clarity": 4,
   "testable": 4,
-  "complete": 4,
+  "complete": 5,
   "facts_total": 13,
-  "facts_covered": 11
+  "facts_covered": 13
 }

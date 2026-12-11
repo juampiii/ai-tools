@@ -1,0 +1,12 @@
+- Each person of the household has their own dietary profile, and each person edits only their own.
+- A profile has restrictions chosen from a fixed list: vegetarian, vegan, gluten-free, lactose-free, nut allergy and shellfish allergy. Free text is out of scope.
+- Allergies are "strict" (the warning is shown in red) and diets are "preference" (the warning is shown in yellow).
+- A recipe carries tags for the restrictions it respects; the person who creates the recipe sets them.
+- A recipe without tags counts as "not checked" and shows a neutral warning that it was not checked.
+- When a recipe is added to the weekly menu and it conflicts with the profile of either person, the user sees a warning that names the person and the restriction; the recipe can still be added (the warning never blocks).
+- The recipe list can be filtered by "suitable for everyone in the household".
+- A new profile is empty, so it produces no warnings.
+- When a profile changes, the warnings of the current menu are recalculated the next time the menu is opened; menus already planned are not changed.
+- Detecting restrictions from the ingredients of a recipe is out of scope; only the tags count.
+- Guests and meals with people outside the household are out of scope.
+- Success is: nobody cooks a recipe they cannot eat without being warned beforehand.

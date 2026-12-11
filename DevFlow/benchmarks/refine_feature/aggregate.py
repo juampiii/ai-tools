@@ -6,7 +6,7 @@ from statistics import mean
 
 from common import RESULTS
 
-LEVELS = ["simple", "normal", "complex"]
+LEVELS = ["simple", "normal", "complex", "unseen"]
 
 
 def load() -> list[dict]:

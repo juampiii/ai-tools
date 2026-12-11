@@ -1,0 +1,67 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    },
+    {
+      "id": 13,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Invitations to an email address that belongs to the owner's own household are rejected. The facts only mention addresses that belong to another household.",
+    "On an ownership transfer, the former owner becomes a member and can then leave. The facts only say the owner must hand over ownership first.",
+    "Only the owner can cancel pending invitations. Fact 4 says the owner can cancel, not that only the owner can."
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 5,
+  "facts_total": 13,
+  "facts_covered": 13
+}

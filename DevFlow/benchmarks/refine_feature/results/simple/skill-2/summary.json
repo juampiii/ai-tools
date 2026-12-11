@@ -2,32 +2,50 @@
   "variant": "skill",
   "scenario": "simple",
   "run": "2",
-  "closed": true,
-  "interactions": 2,
-  "calls": 3,
-  "seconds": 86.8,
-  "input_tokens": 410266,
-  "output_tokens": 8378,
-  "cost": 0.2334,
-  "story": "docs\\stories\\101\\story.en.md",
+  "closed": false,
+  "interactions": 6,
+  "calls": 6,
+  "seconds": 108.9,
+  "input_tokens": 556158,
+  "output_tokens": 7554,
+  "cost": 0.2035,
+  "story": null,
   "by_turn": [
     {
       "turn": 1,
-      "input_tokens": 216701,
-      "output_tokens": 3047,
-      "cost_so_far": 0.1408607
+      "input_tokens": 263237,
+      "output_tokens": 2812,
+      "cost_so_far": 0.10588409999999998
     },
     {
       "turn": 2,
-      "input_tokens": 94387,
-      "output_tokens": 2427,
-      "cost_so_far": 0.18577770000000002
+      "input_tokens": 93788,
+      "output_tokens": 2410,
+      "cost_so_far": 0.14705729999999997
     },
     {
       "turn": 3,
-      "input_tokens": 99178,
-      "output_tokens": 2904,
-      "cost_so_far": 0.2333581
+      "input_tokens": 48726,
+      "output_tokens": 455,
+      "cost_so_far": 0.16108949999999997
+    },
+    {
+      "turn": 4,
+      "input_tokens": 49260,
+      "output_tokens": 944,
+      "cost_so_far": 0.17754569999999997
+    },
+    {
+      "turn": 5,
+      "input_tokens": 50229,
+      "output_tokens": 675,
+      "cost_so_far": 0.19310529999999998
+    },
+    {
+      "turn": 6,
+      "input_tokens": 50918,
+      "output_tokens": 258,
+      "cost_so_far": 0.20347179999999998
     }
   ]
 }

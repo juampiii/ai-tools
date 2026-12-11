@@ -317,3 +317,28 @@ def test_two_degenerate_stories_end_with_an_error_and_no_file(make_graph, store,
 
     assert "valid story" in result["error"]
     assert (39, "story.en.md") not in store.files
+
+
+def test_after_the_maximum_rounds_the_user_can_close_with_the_gaps(make_graph, store, config):
+    from devflow.refine_feature.routing import MAX_ROUNDS
+
+    responses = [round_json(question("Q0?", "p"))]
+    for number in range(1, MAX_ROUNDS):
+        responses += [
+            checklist_json(False, uncovered=[f"Gap {number}?"]),
+            round_json(question(f"Q{number}?", "p")),
+        ]
+    responses += [checklist_json(False, uncovered=["Last gap?"]), story_json()]
+    graph, llm = make_graph(responses)
+    result = start(graph, config)
+    for _ in range(MAX_ROUNDS):
+        result = graph.invoke(Command(resume={"action": "reply", "text": "1. ok"}), config)
+
+    payload = interrupt_payload(result)
+    assert payload["kind"] == "close"
+    assert payload["gaps"] == ["Last gap?"]
+
+    final = graph.invoke(Command(resume={"action": "close"}), config)
+
+    assert final["outcome"] == "closed_with_gaps"
+    assert "- Last gap?" in llm.calls[-1][0]

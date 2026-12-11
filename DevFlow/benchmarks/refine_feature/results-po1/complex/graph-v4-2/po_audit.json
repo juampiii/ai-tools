@@ -1,0 +1,34 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [
+        "\"Hoy son dos, pero el hogar puede crecer hasta 6\" (the fact that the household currently has two people is not in the facts)"
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [
+        "\"Solo la propietaria puede transferir la propiedad a otro miembro\" (the facts say only that the owner must hand over ownership before leaving, not who starts a transfer)",
+        "\"la antigua propietaria pasa a ser miembro\" (not in the facts)"
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}
