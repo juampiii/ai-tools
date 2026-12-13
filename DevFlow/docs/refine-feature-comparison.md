@@ -38,7 +38,7 @@ Results of round 2 (current graph, `graph-v7`, against the skill):
 - **Cost: about the same on average.** The graph is cheaper on the simple and complex
   stories, equal on the normal one and 55 % more expensive on the unseen one. The graph
   sends far fewer tokens, but most of the skill's tokens are cheap cache reads.
-- **Coverage: the graph is better on average** (96 % against 90 %). It reaches 9x % on
+- **Coverage: higher for the graph in this harness** (96 % against 90 %; see the limits below). It reaches 9x % on
   three scenarios and 89 % on the normal one.
 - **Invented rules.** 0.4 per story for the graph and 1.4 for the skill.
 - **Closing.** "Ready" means the checklist was satisfied. The graph was ready in 6 of 12
@@ -46,8 +46,32 @@ Results of round 2 (current graph, `graph-v7`, against the skill):
 - **Noise.** Between `graph-v6` and `graph-v7` (one routing rule apart) one scenario got
   much cheaper and another much more expensive, where the new rule cannot have added cost.
   Differences of that size between cells of three runs are not meaningful.
-- **Conclusion.** The graph covers more, invents less and keeps the rules in code, at about
-  the same cost as the skill. It is not a saving.
+- **Conclusion.** The graph keeps the rules in code at about the same cost as the skill. It
+  is not a saving, and its coverage advantage is not proven.
+
+### How far to trust this comparison
+
+An independent review pointed out that the two variants are not measured alike. Read the
+table with this in mind:
+
+- **Different budgets.** The skill gets at most 5 replies from the product owner; the graph
+  gets up to 6 rounds. "Interactions" counts calls for the skill and replies for the graph.
+- **Closing is not comparable.** The harness always accepts the graph's close question, so
+  the graph always writes a story. The product owner cannot answer the skill's close
+  question, and the skill's story is the draft that existed after its last turn. "Ready 6/12
+  against 3/12" and part of the coverage gap come from the harness.
+- **The product owner missed more facts in skill runs** (about 1.2 per run against 0.6),
+  which lowers the skill's coverage.
+- **"Invented rules" is shaky.** One skill run alone has 6, and 3 of the product owner's
+  wrong "ok" answers were in skill runs.
+- **Coverage averages only include runs with a story.** The complex and unseen rows of
+  `graph` (v5) come from fewer than 3 runs.
+- **The code changed after the measurement.** The review also found defects that are now
+  fixed (answers not saved on some endings, free text dropped, "ready" without approval,
+  overwriting an earlier refinement). The benchmark was not run again.
+
+So the data supports "about the same cost" and "coverage at least similar". It does not
+prove that the graph covers more or closes more often.
 
 The last change (`graph-v7`): when a round confirms no new decision and nothing blocking is
 left, the graph offers to close before spending another round.
@@ -75,8 +99,9 @@ answers that it is out of scope for now.
 | Simple | #101 Mark a recipe as favourite | 7 | One capability, few rules. |
 | Normal | #39 Generate a shopping list from the weekly menu | 9 | Rules about quantities, units, regeneration and the boundary with a sibling story. |
 | Complex | #102 Invite people to the household and manage their access | 13 | Roles, invitation lifecycle, limits, leaving and removal, ownership transfer. |
+| Unseen | #57 Dietary restrictions per person (round 2 only) | 12 | Never used to tune the graph. |
 
-Runs per cell: 2 for `skill` and `graph`, 3 for every later version of the graph. Up to three ran at the same time.
+Runs per cell: 3 in round 2; in round 1, 2 for `skill` and `graph` and 3 for later versions. Up to three ran at the same time.
 
 ### Measures
 
@@ -90,7 +115,8 @@ Runs per cell: 2 for `skill` and `graph`, 3 for every later version of the graph
   which variant wrote it. It marks which confirmed facts the story states, lists every
   rule not supported by the context or the facts ("invented"), and scores clarity,
   testability and completeness from 1 to 5.
-- The product owner is simulated by Haiku from the facts. It is not counted in the cost.
+- The product owner is simulated from the facts (Haiku in round 1, Sonnet choosing facts in
+  round 2). It is not counted in the cost.
 
 ## Results
 
@@ -246,7 +272,8 @@ and the product owner does not volunteer.
   and one complex cell ranged from 54 % to 100 % between runs. The ranking of `graph-v4` and
   `graph-v5` against each other is not meaningful; both are "about 93 %".
 - The graph was tuned against these three scenarios and their facts. Its 9x % is a result
-  on these scenarios; a fourth, unseen story is the real test.
+  on these scenarios. The fourth, unseen story of round 2 is a first check of this, with three
+  runs only.
 - The product owner and the judge are language models. The judge belongs to the same
   family as every variant, and it was not checked against a human reviewer.
 - The tracker is a text extract; real tracker reading, branches and pull requests were not
@@ -261,10 +288,9 @@ and the product owner does not volunteer.
 ## Recommendation
 
 1. Do not choose the graph for cost: on average it costs the same as the skill.
-2. The graph is worth it for what it does better in this benchmark (more facts covered,
-   fewer invented rules) and for what the skill cannot give: rules in code and a flow that
-   can pause for days with a persistent checkpointer (not built yet).
-3. Before relying on the numbers: run more than three runs per cell, and check a few stories
-   by hand, because the judge is a language model.
+2. The graph is worth it for what the skill cannot give: rules in code and, once it has a
+   persistent checkpointer (not built yet), a flow that can pause for days.
+3. Before claiming better coverage: give both variants the same budget and a close question
+   the product owner can answer, run more than three runs per cell, and check stories by hand.
 4. To lower the cost, try a lower maximum of rounds, and ask the user once, at the start,
    for the points they already know.

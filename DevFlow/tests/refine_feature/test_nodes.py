@@ -1,5 +1,5 @@
 from devflow.refine_feature.nodes import make_checklist, make_read_context
-from tests.fakes import FakeLlmClient, FakeTrackerClient
+from tests.fakes import FakeLlmClient, FakeStoryStore, FakeTrackerClient
 from tests.refine_feature.conftest import checklist_json
 
 
@@ -8,7 +8,9 @@ def decision(text="Both"):
 
 
 def test_read_context_builds_the_context_from_the_card_and_the_extra_text(tracker):
-    result = make_read_context(tracker)({"card_id": 39, "extra_context": "Epic: shared home"})
+    result = make_read_context(tracker, FakeStoryStore())(
+        {"card_id": 39, "extra_context": "Epic: shared home"}
+    )
 
     assert result["card_title"] == "Generate a shopping list"
     assert "Work item #39" in result["context"]
@@ -18,7 +20,7 @@ def test_read_context_builds_the_context_from_the_card_and_the_extra_text(tracke
 def test_read_context_returns_an_error_when_the_tracker_fails():
     tracker = FakeTrackerClient(error="not found")
 
-    result = make_read_context(tracker)({"card_id": 1})
+    result = make_read_context(tracker, FakeStoryStore())({"card_id": 1})
 
     assert result == {"error": "not found"}
 

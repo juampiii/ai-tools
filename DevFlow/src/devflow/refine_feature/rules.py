@@ -63,14 +63,23 @@ def parse_numbered(text: str) -> dict[int, str]:
     return {int(number): line for number, line in _NUMBERED_LINE.findall(text)}
 
 
+def has_free_text(items: list[Item], text: str) -> bool:
+    """True when a numbered reply also has lines that do not belong to any open question."""
+    known = {item["id"] for item in items}
+    lines = [line for line in text.splitlines() if line.strip()]
+    matched = [_NUMBERED_LINE.match(line) for line in lines]
+    numbered = [bool(m) and int(m.group(1)) in known for m in matched]
+    return any(numbered) and not all(numbered)
+
+
 def classify_trivial(items: list[Item], text: str) -> dict[int, dict[str, Any]]:
     """Reads in code the numbered lines that are only an "ok" or only "out of scope"."""
-    known = {item["id"] for item in items}
+    proposals = {item["id"]: item["proposal"] for item in items}
     entries: dict[int, dict[str, Any]] = {}
     for number, line in parse_numbered(text).items():
-        if number not in known:
+        if number not in proposals:
             continue
-        if is_plain_ok(line):
+        if is_plain_ok(line) and proposals[number]:
             entries[number] = {"id": number, "status": "confirmed", "answer": None}
         elif is_plain_out_of_scope(line):
             entries[number] = {"id": number, "status": "out_of_scope", "answer": None}

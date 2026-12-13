@@ -141,6 +141,9 @@ class FakeStoryStore:
         self.error = error
         self.files: dict[tuple[int, str], str] = {}
 
+    def exists(self, work_item_id: int, filename: str) -> bool:
+        return (work_item_id, filename) in self.files
+
     def save(self, work_item_id: int, filename: str, content: str) -> Path:
         if self.error:
             raise ClientError(self.error)

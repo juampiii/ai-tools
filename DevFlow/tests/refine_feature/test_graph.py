@@ -1,3 +1,4 @@
+import pytest
 from langgraph.types import Command
 
 from tests.refine_feature.conftest import (
@@ -342,3 +343,90 @@ def test_after_the_maximum_rounds_the_user_can_close_with_the_gaps(make_graph, s
 
     assert final["outcome"] == "closed_with_gaps"
     assert "- Last gap?" in llm.calls[-1][0]
+
+
+def test_the_answers_are_on_disk_when_the_user_declines_to_close(make_graph, store, config):
+    graph, _ = make_graph(
+        [
+            round_json(question("Who?", "Both"), question("Menu part?")),
+            round_json(question("Who?")),
+        ]
+    )
+    start(graph, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    graph.invoke(Command(resume={"action": "continue"}), config)
+
+    assert "Who? -> Both" in store.files[(39, "refinement.md")]
+
+
+def test_an_existing_refinement_is_not_overwritten(make_graph, store, config):
+    graph, llm = make_graph([])
+    store.files[(39, "refinement.md")] = "earlier work"
+
+    result = start(graph, config)
+
+    assert "--overwrite" in result["error"]
+    assert store.files[(39, "refinement.md")] == "earlier work"
+    assert llm.calls == []
+
+
+def test_overwrite_starts_again_over_an_existing_story(make_graph, store, config):
+    graph, _ = make_graph([round_json(question("Who?", "Both"))])
+    store.files[(39, "story.en.md")] = "earlier story"
+
+    result = graph.invoke({"card_id": 39, "overwrite": True}, config)
+
+    assert interrupt_payload(result)["kind"] == "reply"
+
+
+@pytest.mark.parametrize(
+    "reply",
+    ["1. ok\n2. ok\n3: ten at most", "1. ok\n2. ok\nthe third one: ten at most"],
+)
+def test_text_outside_the_numbered_lines_reaches_the_model(make_graph, config, reply):
+    graph, llm = make_graph(
+        [
+            round_json(question("A?", "a"), question("B?", "b"), question("How many?")),
+            apply_json({"id": 3, "status": "answered", "answer": "Ten at most"}),
+            checklist_json(True),
+        ]
+    )
+    start(graph, config)
+
+    graph.invoke(Command(resume={"action": "reply", "text": reply}), config)
+
+    assert "ten at most" in llm.calls[1][0]
+
+
+def test_a_yes_to_a_question_without_a_proposal_reaches_the_model(make_graph, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Can guests see it?")),
+            apply_json({"id": 1, "status": "answered", "answer": "Guests can see it"}),
+            checklist_json(True),
+        ]
+    )
+    start(graph, config)
+
+    result = graph.invoke(Command(resume={"action": "reply", "text": "1. yes"}), config)
+
+    assert interrupt_payload(result)["decisions"][0]["decision"] == "Guests can see it"
+
+
+def test_not_ready_without_a_reason_never_closes_as_ready(make_graph, config):
+    graph, _ = make_graph(
+        [
+            round_json(question("Who?", "Both")),
+            checklist_json(False),
+            round_json(),
+            story_json(),
+        ]
+    )
+    start(graph, config)
+    result = graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+
+    assert interrupt_payload(result)["gaps"]
+    final = graph.invoke(Command(resume={"action": "close"}), config)
+
+    assert final["outcome"] == "closed_with_gaps"

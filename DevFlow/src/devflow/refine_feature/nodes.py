@@ -15,6 +15,7 @@ from devflow.refine_feature.rules import (
     confirm_proposals,
     drop_repeated,
     exclude_all,
+    has_free_text,
     is_plain_ok,
     is_plain_out_of_scope,
     is_valid_story,
@@ -119,8 +120,16 @@ def usage_entry(node: str, response: LlmResponse) -> dict[str, Any]:
     }
 
 
-def make_read_context(tracker: TrackerClient) -> Node:
+def make_read_context(tracker: TrackerClient, store: StoryStore) -> Node:
     def read_context(state: RefineState) -> dict[str, Any]:
+        # A run starts from scratch, so it must not replace the work of an earlier one.
+        if not state.get("overwrite") and any(
+            store.exists(state["card_id"], name) for name in (PROGRESS_FILENAME, STORY_FILENAME)
+        ):
+            return {
+                "error": f"Work item {state['card_id']} already has a saved refinement. "
+                "Use --overwrite to start again from scratch."
+            }
         try:
             card = tracker.get_card(state["card_id"])
         except ClientError as exc:
@@ -188,8 +197,21 @@ def human_reply(state: RefineState) -> dict[str, Any]:
     return {"reply": reply}
 
 
-def make_apply(llm: LlmClient) -> Node:
+def make_apply(llm: LlmClient, store: StoryStore) -> Node:
     def apply(state: RefineState) -> dict[str, Any]:
+        update = interpret(state)
+        if "items" not in update:
+            return update
+        # The answers are written at once: the graph may end before the next round.
+        try:
+            path = store.save(
+                state["card_id"], PROGRESS_FILENAME, render_refinement({**state, **update})
+            )
+        except ClientError as exc:
+            return {**update, "error": str(exc)}
+        return {**update, "saved_path": str(path)}
+
+    def interpret(state: RefineState) -> dict[str, Any]:
         reply = state.get("reply") or {}
         if reply.get("action") == "stop":
             return {"outcome": "stopped"}
@@ -202,7 +224,8 @@ def make_apply(llm: LlmClient) -> Node:
         if not text:
             return {}
 
-        if is_plain_ok(text):
+        # With no proposal to confirm, a "yes" is an answer that the model has to read.
+        if is_plain_ok(text) and any(item["proposal"] for item in items):
             confirmed, remaining = confirm_proposals(items, decisions, round_number)
             return {"decisions": confirmed, "items": remaining}
         if is_plain_out_of_scope(text):
@@ -214,7 +237,10 @@ def make_apply(llm: LlmClient) -> Node:
         entries = classify_trivial(items, text)
         numbered = parse_numbered(text)
         known = {item["id"] for item in items}
-        if numbered:
+        if has_free_text(items, text):
+            # Text outside the numbered lines may answer or qualify any question.
+            entries, to_ask, need_model = {}, items, True
+        elif numbered:
             to_ask = [
                 item for item in items if item["id"] in numbered and item["id"] not in entries
             ]
@@ -273,6 +299,8 @@ def make_checklist(llm: LlmClient) -> Node:
             missing += [str(m).strip() for m in raw_missing if str(m).strip()]
         # The model proposes; the rule decides: no "ready" while an area is uncovered.
         ready = data.get("ready") is True and not missing
+        if not ready and not missing:
+            missing = ["The review did not approve the story and gave no reason."]
         return {"ready": ready, "missing": missing, "usage": [usage_entry("checklist", response)]}
 
     return checklist

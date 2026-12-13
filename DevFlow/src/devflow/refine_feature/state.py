@@ -25,6 +25,7 @@ class RefineState(TypedDict, total=False):
     card_id: int
     card_title: str
     extra_context: str
+    overwrite: bool
     context: str
     round_number: int
     summary: str

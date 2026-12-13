@@ -37,6 +37,11 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--language", default="Spanish", help="Language of the questions")
     parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Start again from scratch when the work item already has a saved refinement",
+    )
+    parser.add_argument(
         "--stories-dir",
         type=Path,
         default=DEFAULT_STORIES_DIR,
@@ -53,7 +58,7 @@ def prompt_reply(payload: dict[str, Any]) -> dict[str, Any]:
         if item["proposal"]:
             source = f" (from: {item['source']})" if item["source"] else ""
             print(f"   Proposal, pending confirmation: {item['proposal']}{source}")
-    text = input("\nYour reply ('ok' confirms all proposals, '/stop' pauses): ").strip()
+    text = input("\nYour reply ('ok' confirms all proposals, '/stop' stops): ").strip()
     if text.lower() == "/stop":
         return {"action": "stop"}
     return {"action": "reply", "text": text}
@@ -121,13 +126,20 @@ def run(
         return 0
     if result.get("outcome") == "stalled":
         print(f"\nNothing new to ask, but the story is not ready. Missing: {result.get('missing')}")
-        print(f"Progress saved in: {result.get('saved_path')}")
+        _print_saved(result)
         return 0
     if result.get("outcome") == "stopped":
-        print(f"\nPaused. Progress saved in: {result.get('saved_path')}")
+        print("\nStopped. A new run cannot resume it: it starts from scratch.")
+        _print_saved(result)
         return 0
-    print(f"\nStopped without closing. Progress saved in: {result.get('saved_path')}")
+    print("\nStopped without closing.")
+    _print_saved(result)
     return 0
+
+
+def _print_saved(result: dict[str, Any]) -> None:
+    if path := result.get("saved_path"):
+        print(f"Progress saved in: {path}")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -166,7 +178,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
 
     try:
-        return run(graph, {"card_id": args.card_id, "extra_context": extra_context})
+        initial = {
+            "card_id": args.card_id,
+            "extra_context": extra_context,
+            "overwrite": args.overwrite,
+        }
+        return run(graph, initial)
     except (KeyboardInterrupt, EOFError):
         print("\nCancelled.", file=sys.stderr)
         return 130

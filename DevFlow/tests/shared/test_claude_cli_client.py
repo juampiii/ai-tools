@@ -100,12 +100,13 @@ def test_complete_passes_the_json_schema_only_when_given():
 def test_complete_removes_the_api_key_so_the_subscription_login_is_used():
     runner = FakeRunner()
 
-    make_client(runner, environ={"ANTHROPIC_API_KEY": "secret", "PATH": "x"}).complete(
-        "p", "Low", None
-    )
+    make_client(
+        runner, environ={"ANTHROPIC_API_KEY": "secret", "ANTHROPIC_AUTH_TOKEN": "t", "PATH": "x"}
+    ).complete("p", "Low", None)
 
     env = runner.calls[0][1]["env"]
     assert "ANTHROPIC_API_KEY" not in env
+    assert "ANTHROPIC_AUTH_TOKEN" not in env
     assert env["PATH"] == "x"
 
 

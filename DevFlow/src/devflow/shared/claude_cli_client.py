@@ -108,9 +108,10 @@ class ClaudeCliLlmClient:
         return args
 
     def _build_env(self) -> dict[str, str]:
-        """The environment without ANTHROPIC_API_KEY, so the CLI uses the subscription login."""
+        """The environment without API credentials, so the CLI uses the subscription login."""
         source = self._environ if self._environ is not None else os.environ
-        return {key: value for key, value in source.items() if key != "ANTHROPIC_API_KEY"}
+        credentials = {"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"}
+        return {key: value for key, value in source.items() if key not in credentials}
 
     @staticmethod
     def _parse(stdout: str, requested_model: str, with_schema: bool) -> LlmResponse:
