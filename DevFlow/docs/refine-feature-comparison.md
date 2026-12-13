@@ -10,7 +10,7 @@ repeat it is in [`benchmarks/refine_feature/`](../benchmarks/refine_feature/READ
 
 ## Summary
 
-**The first round overstated the graph. The second one is the one to trust.**
+**The first round overstated the graph. The second one is better, but read its limits.**
 
 - **Round 1 (first product owner, Haiku writing free text).** Graph versions v1 to v5 against
   the skill. The last graph version was 37-48 % cheaper and covered 92-100 % of the facts.
@@ -33,7 +33,7 @@ Results of round 2 (current graph, `graph-v7`, against the skill):
 | Normal | 0.30 $ / 0.30 $ | 89 % / 93 % | 0/3 / 1/3 |
 | Complex | 0.31 $ / 0.35 $ | 97 % / 92 % | 2/3 / 0/3 |
 | Unseen | 0.53 $ / 0.34 $ | 100 % / 83 % | 1/3 / 0/3 |
-| Average | 0.33 $ / 0.31 $ | 96 % / 90 % | 6/12 / 3/12 |
+| Average | 0.32 $ / 0.31 $ | 96 % / 90 % | 6/12 / 3/12 |
 
 - **Cost: about the same on average.** The graph is cheaper on the simple and complex
   stories, equal on the normal one and 55 % more expensive on the unseen one. The graph

@@ -45,7 +45,12 @@ def main(scenario_name: str, run: str, label: str = "graph") -> None:
     config = {"configurable": {"thread_id": str(uuid4())}}
     started = time.time()
     result = graph.invoke(
-        {"card_id": scenario["card_id"], "extra_context": scenario["context"]}, config
+        {
+            "card_id": scenario["card_id"],
+            "extra_context": scenario["context"],
+            "overwrite": True,
+        },
+        config,
     )
 
     replies = 0

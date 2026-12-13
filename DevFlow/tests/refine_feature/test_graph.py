@@ -409,7 +409,7 @@ def test_a_yes_to_a_question_without_a_proposal_reaches_the_model(make_graph, co
     )
     start(graph, config)
 
-    result = graph.invoke(Command(resume={"action": "reply", "text": "1. yes"}), config)
+    result = graph.invoke(Command(resume={"action": "reply", "text": "1. ok"}), config)
 
     assert interrupt_payload(result)["decisions"][0]["decision"] == "Guests can see it"
 
