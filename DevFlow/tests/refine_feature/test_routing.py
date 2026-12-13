@@ -55,8 +55,39 @@ def test_route_after_confirm_close_composes_only_when_the_user_closes():
     assert route_after_confirm_close({"close_action": "continue", "ready": True}) == "round"
 
 
-def test_route_after_confirm_close_ends_when_the_user_declines_with_gaps():
-    assert route_after_confirm_close({"close_action": "continue", "ready": False}) == END
+def test_route_after_confirm_close_continues_when_rounds_are_left():
+    state = {"close_action": "continue", "ready": False, "round_number": 2}
+
+    assert route_after_confirm_close(state) == "round"
+
+
+def test_route_after_confirm_close_ends_when_the_user_declines_and_no_round_is_left():
+    state = {"close_action": "continue", "round_number": MAX_ROUNDS}
+
+    assert route_after_confirm_close(state) == END
+
+
+def test_route_after_checklist_offers_to_close_when_the_round_added_nothing():
+    state = {"ready": False, "round_number": 2, "items": [], "decisions": [{"round": 1}]}
+
+    assert route_after_checklist(state) == "confirm_close"
+
+
+def test_route_after_checklist_asks_again_when_the_round_added_a_decision():
+    state = {"ready": False, "round_number": 2, "items": [], "decisions": [{"round": 2}]}
+
+    assert route_after_checklist(state) == "round"
+
+
+def test_route_after_checklist_asks_again_while_something_is_blocking():
+    state = {
+        "ready": False,
+        "round_number": 2,
+        "items": [{"blocking": True}],
+        "decisions": [{"round": 1}],
+    }
+
+    assert route_after_checklist(state) == "round"
 
 
 def test_route_after_round_offers_to_close_when_there_is_nothing_new_to_ask():

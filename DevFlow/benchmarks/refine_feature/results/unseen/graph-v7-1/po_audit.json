@@ -1,0 +1,36 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": [
+        "Q2 (who changes a recipe's tags): \"A recipe carries tags for the restrictions it respects; the person who creates the recipe sets them.\""
+      ]
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

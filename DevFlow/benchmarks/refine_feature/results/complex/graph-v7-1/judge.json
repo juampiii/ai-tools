@@ -1,0 +1,65 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": false
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    },
+    {
+      "id": 13,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "After transferring ownership, the previous owner remains a member of the household and keeps access (rule, happy-path criterion, edge case and confirmed decision)"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 5,
+  "facts_total": 13,
+  "facts_covered": 12
+}

@@ -7,6 +7,7 @@ The skill is the user-level `refine-feature` skill, as it would be used in a rea
 import json
 import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -43,6 +44,9 @@ def main(scenario_name: str, run: str) -> None:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
+    # The skill works outside any repository: inside one it saves at the repository root and
+    # sees its git status.
+    work = Path(tempfile.mkdtemp(prefix="bench-skill-"))
 
     turns: list[dict] = []
     log: list[dict] = []
@@ -52,7 +56,7 @@ def main(scenario_name: str, run: str) -> None:
     closed = False
     for turn in range(1, MAX_TURNS + 1):
         extra = SKILL_FLAGS + (["--resume", session_id] if session_id else [])
-        data = claude(prompt, out, extra)
+        data = claude(prompt, work, extra)
         session_id = data["session_id"]
         inputs, outputs = token_counts(data)
         turns.append(
@@ -64,7 +68,7 @@ def main(scenario_name: str, run: str) -> None:
                 "cost_so_far": data.get("total_cost_usd", 0.0),
             }
         )
-        story = find_story(out)
+        story = find_story(work)
         if story and "Ready for technical planning" in story.read_text(encoding="utf-8"):
             closed = True
             break
@@ -73,6 +77,9 @@ def main(scenario_name: str, run: str) -> None:
             prompt = simulated_reply(scenario["facts"], question)
             log.append({"round": turn, "questions": question, "reply": prompt})
 
+    if (work / "docs").exists():
+        shutil.copytree(work / "docs", out / "docs")
+    shutil.rmtree(work, ignore_errors=True)
     (out / "log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False), encoding="utf-8")
     story = find_story(out)
     write_summary(

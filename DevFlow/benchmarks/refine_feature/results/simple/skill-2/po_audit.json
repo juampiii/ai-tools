@@ -7,41 +7,23 @@
     },
     {
       "round": 2,
-      "unsupported": [
-        "\"1. Out of scope for now.\" (declares something out of scope; no fact supports it)"
-      ],
+      "unsupported": [],
       "missed_facts": []
     },
     {
       "round": 3,
-      "unsupported": [
-        "\"3. Out of scope for now.\"",
-        "\"4. Out of scope for now.\""
-      ],
+      "unsupported": [],
       "missed_facts": []
     },
     {
       "round": 4,
-      "unsupported": [
-        "\"1. Out of scope for now.\"",
-        "\"2. Out of scope for now.\""
-      ],
-      "missed_facts": [
-        "The recipe list can be filtered to show only favourites (option a is in scope).",
-        "There is no limit to the number of favourites (option b is in scope).",
-        "If a recipe is deleted, it disappears from the favourites too (option c is in scope)."
-      ]
+      "unsupported": [],
+      "missed_facts": []
     },
     {
       "round": 5,
-      "unsupported": [
-        "\"1. Out of scope for now.\""
-      ],
-      "missed_facts": [
-        "The recipe list can be filtered to show only favourites (option a is in scope).",
-        "There is no limit to the number of favourites (option b is in scope).",
-        "If a recipe is deleted, it disappears from the favourites too (option c is in scope)."
-      ]
+      "unsupported": [],
+      "missed_facts": []
     }
   ]
 }

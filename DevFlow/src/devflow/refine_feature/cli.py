@@ -61,7 +61,7 @@ def prompt_reply(payload: dict[str, Any]) -> dict[str, Any]:
 
 def prompt_close(payload: dict[str, Any]) -> dict[str, Any]:
     if payload.get("gaps"):
-        print("\nNothing new to ask, but the review still sees these gaps:")
+        print("\nThe review still sees these gaps:")
         for gap in payload["gaps"]:
             print(f"- {gap}")
         print("If you close, the story is written as 'Needs refinement' with them as questions.")

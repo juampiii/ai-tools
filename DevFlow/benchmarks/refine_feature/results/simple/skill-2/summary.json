@@ -5,47 +5,47 @@
   "closed": false,
   "interactions": 6,
   "calls": 6,
-  "seconds": 108.9,
-  "input_tokens": 556158,
-  "output_tokens": 7554,
-  "cost": 0.2035,
-  "story": null,
+  "seconds": 175.2,
+  "input_tokens": 568645,
+  "output_tokens": 14846,
+  "cost": 0.4163,
+  "story": "docs\\stories\\101\\story.en.md",
   "by_turn": [
     {
       "turn": 1,
-      "input_tokens": 263237,
-      "output_tokens": 2812,
-      "cost_so_far": 0.10588409999999998
+      "input_tokens": 122934,
+      "output_tokens": 2133,
+      "cost_so_far": 0.19716180000000003
     },
     {
       "turn": 2,
-      "input_tokens": 93788,
-      "output_tokens": 2410,
-      "cost_so_far": 0.14705729999999997
+      "input_tokens": 88325,
+      "output_tokens": 3257,
+      "cost_so_far": 0.2524909
     },
     {
       "turn": 3,
-      "input_tokens": 48726,
-      "output_tokens": 455,
-      "cost_so_far": 0.16108949999999997
+      "input_tokens": 95397,
+      "output_tokens": 3339,
+      "cost_so_far": 0.30972160000000004
     },
     {
       "turn": 4,
-      "input_tokens": 49260,
-      "output_tokens": 944,
-      "cost_so_far": 0.17754569999999997
+      "input_tokens": 101740,
+      "output_tokens": 2693,
+      "cost_so_far": 0.3579871
     },
     {
       "turn": 5,
-      "input_tokens": 50229,
-      "output_tokens": 675,
-      "cost_so_far": 0.19310529999999998
+      "input_tokens": 106174,
+      "output_tokens": 1391,
+      "cost_so_far": 0.3887269
     },
     {
       "turn": 6,
-      "input_tokens": 50918,
-      "output_tokens": 258,
-      "cost_so_far": 0.20347179999999998
+      "input_tokens": 54075,
+      "output_tokens": 2033,
+      "cost_so_far": 0.41626599999999997
     }
   ]
 }

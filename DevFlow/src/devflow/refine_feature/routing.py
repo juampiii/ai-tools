@@ -1,5 +1,6 @@
 from langgraph.graph import END
 
+from devflow.refine_feature.rules import round_added_nothing
 from devflow.refine_feature.state import RefineState
 
 MAX_ROUNDS = 6
@@ -40,10 +41,15 @@ def route_after_checklist(state: RefineState) -> str:
     if state.get("round_number", 0) >= MAX_ROUNDS:
         # No more rounds: the user decides whether to close with the gaps listed.
         return "confirm_close" if state.get("decisions") else END
+    if round_added_nothing(state):
+        # Another round is unlikely to help: offer to close before spending it.
+        return "confirm_close"
     return "round"
 
 
 def route_after_confirm_close(state: RefineState) -> str:
     if state.get("close_action") == "close":
         return "compose"
-    return "round" if state.get("ready") else END
+    if state.get("outcome") == "stalled" or state.get("round_number", 0) >= MAX_ROUNDS:
+        return END
+    return "round"

@@ -41,6 +41,8 @@ For each round report:
   all the proposals) that is NOT supported by the facts. Quote it briefly.
 - "missed_facts": every fact that answers one of the questions but that the PO did not give
   (it answered "out of scope" or left it out). Quote it briefly.
+Answering "Out of scope for now" is the PO's way of saying the facts do not answer: never
+report it as unsupported (report it under "missed_facts" if a fact did answer).
 Be strict but fair: a proposal that restates a fact is supported. Return empty lists when
 there is nothing to report.
 """

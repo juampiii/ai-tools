@@ -132,6 +132,18 @@ def is_valid_story(markdown: str) -> bool:
     )
 
 
+def round_added_nothing(state: RefineState) -> bool:
+    """True when the last round confirmed no decision and left nothing blocking.
+
+    It needs at least one earlier decision, so there is something to close with.
+    """
+    decisions = state.get("decisions", [])
+    if not decisions or any(item["blocking"] for item in state.get("items", [])):
+        return False
+    current = state.get("round_number", 0)
+    return all(decision["round"] != current for decision in decisions)
+
+
 def uncovered_questions(areas: Any) -> list[str]:
     """The questions of the areas that the checklist reviewed and found uncovered."""
     questions: list[str] = []

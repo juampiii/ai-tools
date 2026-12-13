@@ -25,30 +25,32 @@ repeat it is in [`benchmarks/refine_feature/`](../benchmarks/refine_feature/READ
   accepted only when facts support the whole proposal. A fourth scenario that was never used
   to tune the graph (`unseen`, #57) was added. Three runs per cell.
 
-Results of round 2 (current graph, `graph-v6`, against the skill):
+Results of round 2 (current graph, `graph-v7`, against the skill):
 
 | Scenario | Cost graph / skill | Facts covered graph / skill | Closed as ready graph / skill |
 | --- | --- | --- | --- |
-| Simple | 0.17 $ / 0.20 $ | 100 % / 93 % | 2/3 / 2/3 |
-| Normal | 0.30 $ / 0.30 $ | 85 % / 93 % | 1/3 / 1/3 |
-| Complex | 0.46 $ / 0.35 $ | 100 % / 92 % | 0/3 / 0/3 |
-| Unseen | 0.39 $ / 0.34 $ | 89 % / 83 % | 2/3 / 0/3 |
+| Simple | 0.16 $ / 0.27 $ | 95 % / 95 % | 3/3 / 2/3 |
+| Normal | 0.30 $ / 0.30 $ | 89 % / 93 % | 0/3 / 1/3 |
+| Complex | 0.31 $ / 0.35 $ | 97 % / 92 % | 2/3 / 0/3 |
+| Unseen | 0.53 $ / 0.34 $ | 100 % / 83 % | 1/3 / 0/3 |
+| Average | 0.33 $ / 0.31 $ | 96 % / 90 % | 6/12 / 3/12 |
 
-- **Cost advantage: it does not hold.** Only the simple scenario is cheaper (14 %). On normal
-  it is equal, and on complex and unseen the graph costs 10-35 % more. The graph sends far
-  fewer tokens (50-130k against 420-790k), but most of the skill's tokens are cheap cache
-  reads, so the bill is similar.
-- **Why.** When the product owner only gives what the facts say, many questions end "out of
-  scope". The graph then keeps asking, and 4 of its 12 runs used all six rounds.
-- **Coverage.** The graph covers as many facts as the skill or more in three of four
-  scenarios, and 85 % against 93 % in the normal one. The 9x % goal is met in the simple and
-  complex scenarios, and not in the normal (85 %) or the unseen one (89 %).
-- **Closing.** "Ready" means the checklist was satisfied. With this product owner the graph
-  was ready in 5 of 12 runs and closed with open questions in the other 7; the skill was
-  ready in 3 of 12. Nothing that closed with gaps wrote a wrong story; the gaps are listed.
-- **Conclusion.** The graph is not clearly cheaper than the skill, and its coverage is only
-  slightly better. What it still offers is control (rules in code, a checkpointable flow, one
-  place to change the process) rather than savings.
+- **Cost: about the same on average.** The graph is cheaper on the simple and complex
+  stories, equal on the normal one and 55 % more expensive on the unseen one. The graph
+  sends far fewer tokens, but most of the skill's tokens are cheap cache reads.
+- **Coverage: the graph is better on average** (96 % against 90 %). It reaches 9x % on
+  three scenarios and 89 % on the normal one.
+- **Invented rules.** 0.4 per story for the graph and 1.4 for the skill.
+- **Closing.** "Ready" means the checklist was satisfied. The graph was ready in 6 of 12
+  runs and closed with open questions in the other 6; the skill was ready in 3 of 12.
+- **Noise.** Between `graph-v6` and `graph-v7` (one routing rule apart) one scenario got
+  much cheaper and another much more expensive, where the new rule cannot have added cost.
+  Differences of that size between cells of three runs are not meaningful.
+- **Conclusion.** The graph covers more, invents less and keeps the rules in code, at about
+  the same cost as the skill. It is not a saving.
+
+The last change (`graph-v7`): when a round confirms no new decision and nothing blocking is
+left, the graph offers to close before spending another round.
 
 ## What was compared
 
@@ -95,21 +97,26 @@ Runs per cell: 2 for `skill` and `graph`, 3 for every later version of the graph
 ### Round 2 (honest product owner), all runs
 
 Closed = the checklist was satisfied ("ready"). Variants: `graph` is the graph as of
-commit `bada534` (v5), `graph-v6` adds closing with open questions when the rounds run out.
+commit `bada534` (v5), `graph-v6` adds closing with open questions when the rounds run out,
+`graph-v7` also offers to close after a round that confirms nothing.
 
 | Scenario | Variant | Runs | Closed | Avg cost ($) | Avg seconds | Avg in+out tokens | Avg facts covered | Avg invented |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | simple | graph | 3 | 3/3 | 0.182 | 103 | 54742 | 100% | 0.0 |
 | simple | graph-v6 | 3 | 2/3 | 0.168 | 88 | 49490 | 100% | 0.7 |
-| simple | skill | 3 | 2/3 | 0.196 | 85 | 422875 | 93% | 2.0 |
+| simple | graph-v7 | 3 | 3/3 | 0.158 | 79 | 44712 | 95% | 0.0 |
+| simple | skill | 3 | 2/3 | 0.267 | 108 | 429468 | 95% | 2.0 |
 | normal | graph | 3 | 2/3 | 0.300 | 178 | 87095 | 85% | 0.0 |
 | normal | graph-v6 | 3 | 1/3 | 0.303 | 161 | 89795 | 85% | 0.0 |
+| normal | graph-v7 | 3 | 0/3 | 0.300 | 164 | 85327 | 89% | 0.7 |
 | normal | skill | 3 | 1/3 | 0.299 | 144 | 619638 | 93% | 0.0 |
 | complex | graph | 3 | 1/3 | 0.403 | 220 | 119276 | 100% | 3.0 |
 | complex | graph-v6 | 3 | 0/3 | 0.463 | 247 | 128770 | 100% | 0.7 |
+| complex | graph-v7 | 3 | 2/3 | 0.309 | 171 | 85786 | 97% | 0.3 |
 | complex | skill | 3 | 0/3 | 0.345 | 178 | 649213 | 92% | 0.7 |
 | unseen | graph | 3 | 1/3 | 0.331 | 191 | 95122 | 92% | 0.0 |
 | unseen | graph-v6 | 3 | 2/3 | 0.386 | 203 | 110242 | 89% | 0.0 |
+| unseen | graph-v7 | 3 | 1/3 | 0.531 | 265 | 155527 | 100% | 0.7 |
 | unseen | skill | 3 | 0/3 | 0.344 | 169 | 786131 | 83% | 3.0 |
 
 Every run:
@@ -122,8 +129,11 @@ Every run:
 | simple | graph-v6 | 1 | no | 2 | 8 | 87.5 | 42072 | 9910 | 0.1742 | 7/7 | 1 | 4 | 4 | 4 |
 | simple | graph-v6 | 2 | yes | 3 | 9 | 94.2 | 43028 | 10236 | 0.1887 | 7/7 | 0 | 5 | 4 | 4 |
 | simple | graph-v6 | 3 | yes | 2 | 7 | 82.8 | 33440 | 9784 | 0.1425 | 7/7 | 1 | 4 | 3 | 4 |
+| simple | graph-v7 | 1 | yes | 3 | 9 | 94.2 | 41517 | 10520 | 0.1938 | 6/7 | 0 | 4 | 4 | 3 |
+| simple | graph-v7 | 2 | yes | 3 | 9 | 79.2 | 36483 | 8996 | 0.1641 | 7/7 | 0 | 5 | 4 | 4 |
+| simple | graph-v7 | 3 | yes | 2 | 7 | 64.6 | 29082 | 7539 | 0.1174 | 7/7 | 0 | 4 | 4 | 3 |
 | simple | skill | 1 | yes | 2 | 3 | 70.3 | 368145 | 7664 | 0.2126 | 7/7 | 3 | 5 | 4 | 5 |
-| simple | skill | 2 | no | 6 | 6 | 108.9 | 556158 | 7554 | 0.2035 | - | - | - | - | - |
+| simple | skill | 2 | no | 6 | 6 | 175.2 | 568645 | 14846 | 0.4163 | 7/7 | 2 | 4 | 4 | 4 |
 | simple | skill | 3 | yes | 2 | 3 | 77.0 | 321844 | 7261 | 0.1715 | 6/7 | 1 | 4 | 4 | 5 |
 | normal | graph | 1 | yes | 3 | 10 | 140.7 | 55757 | 15853 | 0.2553 | 7/9 | 0 | 5 | 5 | 4 |
 | normal | graph | 2 | yes | 3 | 10 | 160.0 | 56305 | 16115 | 0.2523 | 8/9 | 0 | 5 | 5 | 4 |
@@ -131,6 +141,9 @@ Every run:
 | normal | graph-v6 | 1 | yes | 2 | 7 | 95.2 | 36424 | 11077 | 0.175 | 8/9 | 0 | 5 | 5 | 4 |
 | normal | graph-v6 | 2 | no | 4 | 13 | 148.0 | 62355 | 16168 | 0.2543 | 7/9 | 0 | 4 | 4 | 4 |
 | normal | graph-v6 | 3 | no | 6 | 19 | 240.4 | 115371 | 27989 | 0.479 | 8/9 | 0 | 4 | 4 | 4 |
+| normal | graph-v7 | 1 | no | 4 | 12 | 177.1 | 76321 | 20183 | 0.3447 | 9/9 | 0 | 5 | 5 | 5 |
+| normal | graph-v7 | 2 | no | 4 | 14 | 187.3 | 82091 | 19772 | 0.3435 | 7/9 | 1 | 4 | 4 | 4 |
+| normal | graph-v7 | 3 | no | 4 | 9 | 126.8 | 43176 | 14439 | 0.2131 | 8/9 | 1 | 4 | 5 | 4 |
 | normal | skill | 1 | no | 6 | 6 | 143.7 | 705194 | 12520 | 0.3278 | 8/9 | 0 | 5 | 4 | 5 |
 | normal | skill | 2 | yes | 2 | 3 | 116.3 | 380154 | 12121 | 0.2435 | 9/9 | 0 | 5 | 5 | 5 |
 | normal | skill | 3 | no | 6 | 6 | 173.0 | 734611 | 14315 | 0.3261 | 8/9 | 0 | 4 | 4 | 4 |
@@ -140,6 +153,9 @@ Every run:
 | complex | graph-v6 | 1 | no | 5 | 16 | 202.5 | 76976 | 21859 | 0.3741 | 13/13 | 0 | 4 | 4 | 5 |
 | complex | graph-v6 | 2 | no | 6 | 18 | 288.6 | 114881 | 32831 | 0.5044 | 13/13 | 2 | 4 | 4 | 4 |
 | complex | graph-v6 | 3 | no | 6 | 16 | 251.2 | 110312 | 29450 | 0.5116 | 13/13 | 0 | 4 | 4 | 5 |
+| complex | graph-v7 | 1 | yes | 3 | 10 | 151.4 | 57102 | 16456 | 0.2678 | 12/13 | 1 | 4 | 4 | 5 |
+| complex | graph-v7 | 2 | no | 4 | 12 | 186.6 | 74248 | 21761 | 0.3456 | 13/13 | 0 | 4 | 4 | 5 |
+| complex | graph-v7 | 3 | yes | 4 | 12 | 174.7 | 67244 | 20548 | 0.3125 | 13/13 | 0 | 5 | 4 | 5 |
 | complex | skill | 1 | no | 6 | 6 | 160.6 | 557248 | 14558 | 0.3345 | 11/13 | 0 | 4 | 2 | 2 |
 | complex | skill | 2 | no | 6 | 6 | 183.2 | 621360 | 17005 | 0.3442 | 13/13 | 0 | 4 | 4 | 5 |
 | complex | skill | 3 | no | 6 | 6 | 191.2 | 720312 | 17155 | 0.3573 | 12/13 | 2 | 4 | 4 | 4 |
@@ -149,6 +165,9 @@ Every run:
 | unseen | graph-v6 | 1 | yes | 3 | 10 | 155.2 | 58923 | 18784 | 0.2731 | 10/12 | 0 | 4 | 4 | 4 |
 | unseen | graph-v6 | 2 | yes | 4 | 12 | 194.5 | 80737 | 22380 | 0.3651 | 10/12 | 0 | 4 | 4 | 3 |
 | unseen | graph-v6 | 3 | no | 6 | 18 | 258.3 | 120345 | 29556 | 0.5183 | 12/12 | 0 | 4 | 3 | 3 |
+| unseen | graph-v7 | 1 | yes | 6 | 19 | 238.9 | 117301 | 27693 | 0.5059 | 12/12 | 0 | 4 | 4 | 5 |
+| unseen | graph-v7 | 2 | no | 6 | 17 | 259.8 | 113297 | 30772 | 0.488 | 12/12 | 1 | 4 | 3 | 4 |
+| unseen | graph-v7 | 3 | no | 6 | 19 | 297.2 | 141378 | 36139 | 0.6001 | 12/12 | 1 | 4 | 3 | 4 |
 | unseen | skill | 1 | no | 6 | 6 | 164.3 | 608622 | 13967 | 0.3363 | 11/12 | 2 | 3 | 3 | 3 |
 | unseen | skill | 2 | no | 6 | 6 | 159.7 | 1081296 | 14749 | 0.3706 | 10/12 | 1 | 4 | 4 | 3 |
 | unseen | skill | 3 | no | 6 | 6 | 183.5 | 624544 | 15216 | 0.3246 | 9/12 | 6 | 3 | 4 | 3 |
@@ -170,14 +189,20 @@ every fact that answered a question but was not given (`missed_facts`).
 | Product owner | Runs audited | Unsupported | Missed facts |
 | --- | --- | --- | --- |
 | First (Haiku, free text), graph runs | 18 (v4, v5) | 7 runs with at least one | up to 13 in one run |
-| Honest, graph runs | 24 (`graph`, `graph-v6`) | 1 | 16 |
-| Honest, skill runs | 12 | 26 | 14 |
+| Honest, graph runs | 36 (`graph`, `graph-v6`, `graph-v7`) | 1 | 20 |
+| Honest, skill runs | 12 (one repeated) | 26 flagged, 3 real | 14 |
 
-The honest product owner no longer invents in the graph runs. The 26 unsupported items in
-the skill runs were not inspected. The likely cause is that the skill writes long prose
-with compound proposals, so the facts selected for them cover only part of what is said.
-They also affect the skill's "invented rules" column, so that column is unreliable.
-"Missed facts" remain: the model sometimes misses a fact that answers a question.
+The 26 items flagged in the skill runs were reviewed by hand. 23 are false positives: the
+reviewer counted an "Out of scope for now" answer as an invention, which is the right
+answer when no fact applies (its instructions are fixed now). 3 are real: the product owner
+accepted with "ok" a proposal that the facts do not support (two in the complex scenario,
+one in the unseen one). "Missed facts" remain: the model sometimes misses a fact that
+answers a question.
+
+One isolation defect was also found: the skill ran inside this repository, and one run
+saved its story at the repository root, so it was counted as missing. No run read the facts
+or the results. The skill now runs in a temporary folder outside git, and that run was
+repeated.
 
 ## Defects of the first version and what happened
 
@@ -235,14 +260,11 @@ and the product owner does not volunteer.
 
 ## Recommendation
 
-1. Do not choose the graph for cost. With the honest product owner it is cheaper only on the
-   simple story.
-2. The graph is worth keeping for what the skill cannot give: rules in code, a flow that can
-   pause for days with a persistent checkpointer (not built yet) and one place to change the
-   process. If those are not needed, the skill is as good.
-3. Before relying on any number again: review the unsupported items of the skill runs by
-   hand, and run more than three runs per cell.
-4. A more realistic product owner would answer what it knows and say "I don't know yet" less
-   often; today's strictness drives the graph to its maximum number of rounds. Two things to
-   try: a lower maximum of rounds, and asking the user once, at the start, for the points
-   they already know.
+1. Do not choose the graph for cost: on average it costs the same as the skill.
+2. The graph is worth it for what it does better in this benchmark (more facts covered,
+   fewer invented rules) and for what the skill cannot give: rules in code and a flow that
+   can pause for days with a persistent checkpointer (not built yet).
+3. Before relying on the numbers: run more than three runs per cell, and check a few stories
+   by hand, because the judge is a language model.
+4. To lower the cost, try a lower maximum of rounds, and ask the user once, at the start,
+   for the points they already know.
