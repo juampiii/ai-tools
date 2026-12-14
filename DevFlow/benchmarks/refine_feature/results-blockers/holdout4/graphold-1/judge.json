@@ -1,0 +1,61 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Anyone who has the link (including people it was forwarded to) can see the recipe, read-only, until the 30 days have passed — stated as a business rule, an edge-case criterion and a confirmed decision, but not supported by the facts"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 5,
+  "facts_total": 12,
+  "facts_covered": 12
+}

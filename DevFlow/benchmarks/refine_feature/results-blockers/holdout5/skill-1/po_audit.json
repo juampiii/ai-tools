@@ -1,0 +1,46 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [
+        "\"4. ok\" accepts proposal 4: anything the page does not provide is left empty to fill in by hand. The facts only say an ingredient line with no number gets no quantity."
+      ],
+      "missed_facts": [
+        "Proposal 1 (role): \"Either person in the household can import a recipe... shared recipe book that both of them see\"",
+        "Proposal 2 (input): \"the user pastes the address of a web page; one address imports exactly one recipe\"",
+        "Proposal 3 (review): \"Before saving, the user sees the imported recipe and can correct any field; nothing is added... until the user confirms\"",
+        "Question 4 (origin): \"The original web address is kept with the recipe\"",
+        "Proposal 5 (out of scope): \"Importing from photos, PDFs or social media posts is out of scope; editing or deleting... story #42\""
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [
+        "\"4. ok\" accepts that anything the page does not provide is left empty to fill in by hand. The facts only cover ingredient lines with no quantity."
+      ],
+      "missed_facts": [
+        "Proposal 1 (role and benefit): \"Either person in the household can import a recipe, and the imported recipe goes into the shared recipe book\""
+      ]
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

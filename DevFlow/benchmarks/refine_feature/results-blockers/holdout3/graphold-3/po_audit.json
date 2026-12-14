@@ -1,0 +1,24 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "An item counts as expiring soon when its expiry date is within the next 3 days, including today.",
+        "Phone notifications or reminders about expiring food are out of scope for this story.",
+        "Each pantry item has a name, a quantity with an optional unit and an optional expiry date (quantity, edit and remove were asked about in Q2).",
+        "The pantry list can be sorted by expiry date, with the soonest dates first and items without a date at the end."
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

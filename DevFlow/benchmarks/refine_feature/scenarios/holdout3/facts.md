@@ -1,0 +1,12 @@
+- The pantry is shared by the whole household; either person can add, edit or remove items, and both see the same pantry.
+- Each pantry item has a name, a quantity with an optional unit and an optional expiry date.
+- Items without an expiry date, such as salt or rice, are allowed and never show up as expiring.
+- An item counts as expiring soon when its expiry date is within the next 3 days, including today.
+- Items whose expiry date has already passed are shown as expired, and they stay in the pantry until someone removes them.
+- The pantry list can be sorted by expiry date, with the soonest dates first and items without a date at the end.
+- If the same product is bought twice with different expiry dates, it is kept as two separate items, one per date.
+- Saving an item without a name, or with a quantity of zero or less, is not allowed, and the user sees a message explaining why.
+- An expiry date in the past can be entered, and the item is shown as expired right away.
+- Phone notifications or reminders about expiring food are out of scope for this story.
+- Removing pantry items automatically after cooking a recipe, and subtracting the pantry from the shopping list, are out of scope.
+- Success is: the household throws away less food because they forgot it was there.

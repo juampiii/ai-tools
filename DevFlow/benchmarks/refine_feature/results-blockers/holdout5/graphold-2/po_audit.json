@@ -1,0 +1,37 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [],
+      "missed_facts": [
+        "Q3 (incomplete recipe): \"An ingredient line without a number on the page (such as 'sal al gusto') is imported with no quantity.\"",
+        "Q4 (page with several recipes): \"one address imports exactly one recipe.\""
+      ]
+    }
+  ]
+}

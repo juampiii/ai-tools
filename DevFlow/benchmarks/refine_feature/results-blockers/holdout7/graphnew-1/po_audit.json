@@ -1,0 +1,13 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q2: \"An ingredient without a quantity, such as \\\"sal al gusto\\\", stays exactly as it is, without a number.\"",
+        "Q2: \"Units are never converted: 1500 g stays as 1500 g and is not shown as 1.5 kg.\"",
+        "Q2: \"Quantities are shown with at most one decimal, and ingredients counted in pieces, such as eggs, are rounded up to the next whole piece.\""
+      ]
+    }
+  ]
+}

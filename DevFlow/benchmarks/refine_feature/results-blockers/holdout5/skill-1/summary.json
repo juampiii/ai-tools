@@ -1,0 +1,58 @@
+{
+  "variant": "skill",
+  "scenario": "holdout5",
+  "run": "1",
+  "closed": true,
+  "interactions": 6,
+  "questions": 25,
+  "calls": 7,
+  "seconds": 186.2,
+  "input_tokens": 648826,
+  "output_tokens": 19395,
+  "cost": 0.4038,
+  "story": "docs\\stories\\41\\story.en.md",
+  "by_turn": [
+    {
+      "turn": 1,
+      "input_tokens": 124713,
+      "output_tokens": 2413,
+      "cost_so_far": 0.1144879
+    },
+    {
+      "turn": 2,
+      "input_tokens": 90841,
+      "output_tokens": 4110,
+      "cost_so_far": 0.182444
+    },
+    {
+      "turn": 3,
+      "input_tokens": 99575,
+      "output_tokens": 3902,
+      "cost_so_far": 0.2481756
+    },
+    {
+      "turn": 4,
+      "input_tokens": 106381,
+      "output_tokens": 2263,
+      "cost_so_far": 0.2919227
+    },
+    {
+      "turn": 5,
+      "input_tokens": 55042,
+      "output_tokens": 849,
+      "cost_so_far": 0.30990639999999997
+    },
+    {
+      "turn": 6,
+      "input_tokens": 56004,
+      "output_tokens": 581,
+      "cost_so_far": 0.3250762
+    },
+    {
+      "turn": 7,
+      "input_tokens": 116270,
+      "output_tokens": 5277,
+      "cost_so_far": 0.40375079999999997
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": false
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "When a fourth preparation step is added, the user is told that the maximum is three (no confirmed fact defines this message).",
+    "Both household members are treated the same way in every respect. This is broader than the confirmed fact that either person can add, edit or remove preparation steps."
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 11,
+  "facts_covered": 10
+}

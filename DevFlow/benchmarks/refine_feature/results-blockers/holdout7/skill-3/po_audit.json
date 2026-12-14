@@ -1,0 +1,31 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [
+        "4. \"Yes, close the story and mark it ready.\" No fact supports closing the story or marking it ready, and the two blocking points (piece recognition and rounding of tiny values) are still undecided."
+      ],
+      "missed_facts": []
+    }
+  ]
+}

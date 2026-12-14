@@ -1,0 +1,62 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": false
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Business rule 6: 'To send the new version, the household sends it again' (this resending behavior is still listed as a pending, blocking proposal)",
+    "Acceptance criterion: opening a link to a deleted recipe shows the same 'no longer available' message (fact 8 only says the links stop working)"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 3,
+  "facts_total": 12,
+  "facts_covered": 11
+}

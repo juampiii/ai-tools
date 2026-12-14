@@ -1,0 +1,18 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q3: \"ingredients keep their quantity and unit exactly as written, nothing is converted\"",
+        "Q3: \"An ingredient line without a number on the page (such as \\\"sal al gusto\\\") is imported with no quantity\"",
+        "Q6: \"the imported recipe goes into the shared recipe book that both of them see\""
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

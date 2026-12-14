@@ -8,6 +8,27 @@ This report compares two ways of running the business refinement of a story: the
 (see [the proposal](refine-feature-graph-proposal.md)). Everything needed to repeat it is in
 [`benchmarks/refine_feature/`](../benchmarks/refine_feature/README.md).
 
+## Trial 2026-12-14: only blocking gaps keep a story open
+
+The checklist marks each gap as blocking or minor, and minor ones become open questions. Six
+new scenarios, three runs each, criteria fixed before running
+(`benchmarks/refine_feature/results-blockers/criteria.md`).
+
+| Measure | Graph with the change | Previous graph | Skill |
+| --- | --- | --- | --- |
+| Ready stories | 16 of 18 | 11 of 18 | 10 of 18 |
+| Coverage of the facts | 0.83 | 0.90 | 0.88 |
+| Invented rules per story | 0.39 | 0.78 | 1.39 |
+| Judge completeness (1 to 5) | 3.4 | 3.9 | 3.8 |
+| Questions per story | 8.9 | 16.6 | 19.9 |
+| Cost per story (USD) | 0.16 | 0.27 | 0.40 |
+
+**Not a success by those criteria:** the rise in ready stories is not significant against the
+previous graph, and coverage fell by more than allowed. The change asks half as many questions,
+so it closes sooner and collects less. The simulated product owner made unsupported statements
+only in the skill runs (11), which may count against the skill. The change was discarded; it is
+kept in `benchmarks/refine_feature/results-blockers/change.patch`.
+
 ## Update 2026-12-14: after fixing the two defects
 
 The two defects below (contradictions and mixed languages) were fixed, and the graph also

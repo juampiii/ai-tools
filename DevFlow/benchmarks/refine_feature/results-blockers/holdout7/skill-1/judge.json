@@ -1,0 +1,58 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": false
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": false
+    }
+  ],
+  "invented": [
+    "Confirmed decisions claims the user decided that how pieces are recognized and how very small results are shown are out of scope, and asked to close the story with this exclusion; no fact supports this.",
+    "Confirmed decisions claims the user separately confirmed that rule 8 stays as written, including rounding pieces up, and that rules 3 to 8 came from round-1 answers; no fact supports these process claims."
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 3,
+  "facts_total": 11,
+  "facts_covered": 9
+}

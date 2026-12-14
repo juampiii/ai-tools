@@ -1,0 +1,21 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": [
+        "Q6: \"if it does not match, nothing is deleted and an error message is shown\" (error shown when deletion does not go through) was not given; PO said out of scope"
+      ]
+    }
+  ]
+}

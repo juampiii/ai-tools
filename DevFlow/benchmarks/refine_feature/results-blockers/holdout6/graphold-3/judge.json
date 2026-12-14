@@ -1,0 +1,57 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": false
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": false
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "If the same recipe is planned in several meals, each planned meal gets its own independent reminder, calculated from the time of that meal (also presented as a confirmed decision, but no fact supports it)"
+  ],
+  "technical": false,
+  "clarity": 3,
+  "testable": 4,
+  "complete": 3,
+  "facts_total": 11,
+  "facts_covered": 9
+}

@@ -1,0 +1,14 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Items without an expiry date, such as salt or rice, are allowed and never show up as expiring.",
+        "If the same product is bought twice with different expiry dates, it is kept as two separate items, one per date.",
+        "Saving an item without a name, or with a quantity of zero or less, is not allowed, and the user sees a message explaining why.",
+        "An expiry date in the past can be entered, and the item is shown as expired right away."
+      ]
+    }
+  ]
+}

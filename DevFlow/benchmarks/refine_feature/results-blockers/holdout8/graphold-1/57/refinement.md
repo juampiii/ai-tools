@@ -1,0 +1,33 @@
+# Refinement of #57: Download and delete my data when I leave the app
+
+**Status:** Needs refinement
+**Round:** 6
+
+## Confirmed decisions
+
+- ¿Quién puede descargar y borrar sus datos: cualquiera de las dos personas del hogar (la propietaria y su pareja) o solo la propietaria? -> Solo la persona que se va puede descargar o borrar sus propios datos; nadie más del hogar puede hacerlo por ella. (round 1)
+- ¿Qué significa «dejar la aplicación»: que una persona se salga del hogar compartido, que borre su cuenta y deje de usar la aplicación, o que se cierre el hogar entero? -> Los menús y la lista de la compra del hogar no se borran cuando una persona se va. Si se va la propietaria y se queda la pareja, la pareja pasa a ser automáticamente la propietaria del hogar. Si la última persona del hogar borra sus datos, se borran también el hogar completo y todo lo que contiene. La persona que se queda recibe un aviso de que la otra ha dejado el hogar la próxima vez que abre la aplicación. (round 1)
+- ¿Qué entra en «mis datos»? ¿Solo los datos personales de quien se va, o también lo que se comparte en el hogar (recetas, menús semanales y lista de la compra)? -> La descarga contiene el perfil de la persona, las recetas que creó y los menús que planificó, en un archivo que se puede abrir y leer sin la aplicación. Las recetas creadas por quien se va permanecen en el recetario compartido del hogar, pero ya no muestran quién las creó. Los menús y la lista de la compra del hogar no se borran cuando una persona se va. (round 1)
+- ¿Qué beneficio busca la persona con esta función? Por ejemplo, llevarse sus recetas, tener control sobre su información o dejar de aparecer en la aplicación. -> Que quien se va pueda llevarse sus datos y tener la certeza de que han desaparecido de la aplicación, sin perjudicar lo que sigue usando la otra persona. (round 1)
+- ¿Cómo sabrá la persona que la descarga y el borrado han funcionado? ¿Qué debe ver o recibir para darlos por buenos? -> La descarga contiene el perfil de la persona, las recetas que creó y los menús que planificó, en un archivo que se puede abrir y leer sin la aplicación. Antes del borrado, la aplicación pide confirmar escribiendo el correo electrónico; si no coincide, no se borra nada y se muestra un mensaje de error. El borrado es permanente e irreversible, y la aplicación lo advierte antes de que la persona confirme. Se considera un éxito que quien se va pueda llevarse sus datos y tener la certeza de que han desaparecido de la aplicación, sin perjudicar lo que sigue usando la otra persona. (round 1)
+- ¿Esta historia incluye a la vez la descarga y el borrado, o se tratan por separado? ¿Queda fuera algo, como la gestión de la lista de la compra (#40) o la invitación de la pareja (#58)? -> Quedan fuera de esta historia borrar un hogar mientras ambas personas siguen en él, y recuperar una cuenta tras su borrado. Se considera un éxito que quien se va pueda llevarse sus datos y tener la certeza de que han desaparecido de la aplicación, sin perjudicar lo que sigue usando la otra persona. (round 1)
+- ¿Qué reglas tienen la descarga y el borrado? Por ejemplo, ¿cuántas veces se puede descargar, en qué formato exacto se entrega el archivo y hay un plazo de espera antes de que el borrado sea efectivo? -> La descarga contiene el perfil de la persona, las recetas que creó y los menús que planificó, en un archivo que se puede abrir y leer sin la aplicación. Se puede solicitar la descarga como máximo una vez al día; una segunda solicitud el mismo día muestra un mensaje que indica que se intente de nuevo mañana. El borrado es permanente e irreversible, y la aplicación lo advierte antes de que la persona confirme. (round 2)
+- ¿Los menús que planificó la persona que se va se conservan en el hogar y dejan de mostrar quién los planificó, igual que las recetas? -> Los menús y la lista de la compra del hogar no se borran cuando una persona se va. (round 3)
+- ¿Qué pasa con los productos de la lista de la compra que añadió la persona que se va? ¿Se conservan sin mostrar su nombre o se eliminan? -> Los menús y la lista de la compra del hogar no se borran cuando una persona se va. (round 3)
+- ¿Qué ocurre si quien se va es la propietaria y la pareja aún no ha aceptado la invitación o no existe todavía? ¿Y si las dos personas piden borrar sus datos a la vez? -> Si la última persona del hogar borra sus datos, se borran también el hogar completo y todo lo que contiene. (round 3)
+- Cuando una persona se va, ¿los menús que planificó y los productos de la lista de la compra que añadió siguen mostrando su nombre o pasan a ser anónimos, como las recetas? -> Los menús y la lista de la compra del hogar no se borran cuando una persona se va. Las recetas que creó la persona que se va permanecen en el recetario compartido del hogar, pero ya no muestran quién las creó. (round 4)
+- Si las dos personas del hogar piden borrar sus datos a la vez, ¿qué debe ocurrir con el hogar y con lo que contiene? -> Cuando se completa el borrado de la última persona del hogar, se borran también el hogar completo y todo lo que contiene. (round 4)
+- Si quien borra sus datos es la propietaria y está sola en el hogar, sin pareja, ¿se borra el hogar completo con todo su contenido? -> Si la propietaria está sola en el hogar, cuenta como la última persona del hogar. Al completarse su borrado se borran el hogar completo y todo lo que contiene. (round 6)
+
+## Out of scope (chosen by the user)
+
+- ¿Cómo es el recorrido de la persona que se va? ¿Dónde encuentra la opción? ¿Descargar y borrar son acciones separadas, de modo que se pueda descargar sin borrar, o se ofrecen juntas? ¿Hay que descargar antes de poder borrar? (round 2)
+- Cuando la persona borra sus datos, ¿qué pasa con su cuenta? ¿Se cierra su sesión y deja de poder entrar? ¿Sus datos desaparecen de inmediato o pasado un tiempo? (round 2)
+- ¿Qué ve la persona si la descarga falla o si el borrado falla a medias, además del caso en que el correo no coincide? ¿Qué mensaje recibe y qué opción de reintento tiene? (round 2)
+- ¿Puede la persona descargar sus datos y quedarse en la aplicación sin borrarlos? (round 3)
+- Si la propietaria se va mientras la invitación a su pareja sigue pendiente de aceptar, ¿qué debe ocurrir con el hogar y con esa invitación? (round 4)
+- Si las dos personas del hogar piden borrar sus datos casi a la vez, o una lo pide cuando la otra ya está en proceso de irse, ¿en qué orden se atienden y cuál de las dos cuenta como la última persona del hogar, la que provoca el borrado del hogar completo? (round 6)
+
+## Pending proposals and open questions
+
+None.

@@ -1,0 +1,11 @@
+- Either person in the household can adjust any recipe in the shared recipe book to a different number of people.
+- The adjusted quantities are only shown while viewing the recipe; the saved recipe and its original number of people never change.
+- Every ingredient with a quantity is changed in the same proportion as the number of people (for example, from 4 to 2 people halves every quantity).
+- An ingredient without a quantity, such as "sal al gusto", stays exactly as it is, without a number.
+- Units are never converted: 1500 g stays as 1500 g and is not shown as 1.5 kg.
+- Quantities are shown with at most one decimal, and ingredients counted in pieces, such as eggs, are rounded up to the next whole piece.
+- The number of people must be a whole number from 1 to 12; any other value shows an error message and the quantities are not changed.
+- If a recipe does not say how many people it serves, it cannot be adjusted, and the user sees a message asking them to add that number to the recipe first.
+- Cooking times and the text of the preparation steps are NOT adjusted in this story (out of scope).
+- Using the adjusted quantities in the weekly menu or the shopping list is out of scope for this story.
+- Success is: the two people no longer recalculate ingredient quantities by hand when they cook for guests or for just one person.

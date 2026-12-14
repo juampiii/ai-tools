@@ -1,0 +1,17 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": [
+        "If the same product is bought twice with different expiry dates, it is kept as two separate items, one per date.",
+        "An expiry date in the past can be entered, and the item is shown as expired right away."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q3: \"ingredients keep their quantity and unit exactly as written, nothing is converted\" (the PO only said ok)",
+        "Q3: \"An ingredient line without a number on the page (such as \"sal al gusto\") is imported with no quantity\"",
+        "Q3: \"The original web address is kept with the recipe so either person can open the source page later\""
+      ]
+    }
+  ]
+}

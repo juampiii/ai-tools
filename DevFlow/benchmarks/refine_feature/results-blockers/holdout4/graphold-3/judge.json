@@ -1,0 +1,62 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": false
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": false
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "If the household edits a recipe and sends it again, the new link shows the edited version while the previous link keeps showing the original version until it expires (stated as a business rule, an acceptance criterion and a confirmed decision, but it is not among the confirmed facts)",
+    "When the recipe has been deleted, the receiver opening a previously sent link sees a message saying the recipe is no longer available (the facts only say the link stops working; the message is only confirmed for expired links)"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 3,
+  "facts_total": 12,
+  "facts_covered": 10
+}

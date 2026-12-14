@@ -1,0 +1,41 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [
+        "\"Yes, close the story and mark it ready\" (no fact supports it, and it implicitly accepts the unresolved piece and rounding proposals)"
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 7,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

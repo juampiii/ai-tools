@@ -1,8 +1,9 @@
 """Runs every scenario with both variants, a few at a time.
 
-Usage: python run_all.py [runs] [workers] [variants]
+Usage: python run_all.py [runs] [workers] [variants] [scenarios]
 Defaults: 2 runs, 3 workers, variants "graph,skill". A variant that starts with "graph" runs
-the graph and is also the label of its results (for example "graph-v2").
+the graph and is also the label of its results (for example "graph-v2"). Without a list of
+scenarios, all of them run.
 """
 
 import subprocess
@@ -39,6 +40,8 @@ def main() -> None:
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     variants = (sys.argv[3] if len(sys.argv) > 3 else "graph,skill").split(",")
     scenarios = sorted(p.name for p in SCENARIOS.iterdir() if p.is_dir())
+    if len(sys.argv) > 4:
+        scenarios = sys.argv[4].split(",")
     tasks = [
         (variant, scenario, str(run))
         for run in range(1, runs + 1)

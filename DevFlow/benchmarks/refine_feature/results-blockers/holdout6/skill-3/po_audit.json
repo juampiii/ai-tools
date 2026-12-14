@@ -1,0 +1,48 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [
+        "Item 3 \"ok\" accepts proposal 2: reminder arrives the day before at an hour chosen by the household (facts: reminder is at the calculated time from hours before the meal)",
+        "Item 3 \"ok\" accepts proposal 4: in-app list of today's pending preparations (facts only say in-app notifications)",
+        "Item 3 \"ok\" accepts proposal 5: an unmarked reminder shows again until the meal time passes",
+        "Item 3 \"ok\" accepts proposal 1: this story does not define how steps are written in the recipe, and proposal 6 puts saving the preparation in the recipe out of scope (facts say steps are written in the recipe, and either person can add, edit or remove them)"
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": [
+        "Proposal 2 (meal moved with reminder time already passed): \"If the reminder time has already passed when the meal is planned, the reminder is sent immediately and says it is late\" (PO answered \"Out of scope for now\")"
+      ]
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [
+        "Item 3: \"Yes, close the story and mark it ready\" (no fact supports closing the story as ready)"
+      ],
+      "missed_facts": []
+    },
+    {
+      "round": 7,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

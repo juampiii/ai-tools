@@ -23,6 +23,12 @@ SCHEMA = {
 TOPICS = {
     "holdout1": "keeping a history of what the household cooked and rating those meals",
     "holdout2": "using the shopping list in the supermarket with no network connection",
+    "holdout3": "keeping track of what is in the pantry and when it expires",
+    "holdout4": "sending a recipe to someone who is not part of the household",
+    "holdout5": "importing a recipe from a web page",
+    "holdout6": "reminding someone to prepare something ahead for a planned meal",
+    "holdout7": "adjusting a recipe and its ingredients to a different number of people",
+    "holdout8": "downloading and deleting the data of a person who leaves the app",
 }
 
 
