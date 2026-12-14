@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "Story A leaves out the strict/preference rule (red warnings for allergies, yellow for diets), and its long, repetitive \"Confirmed decisions\" section hurts readability, though B adds a few rules the facts don't state (no \"not checked\" warning when there are no restrictions, tags read literally). B's rules and acceptance criteria are numbered, concrete and testable, and its open questions are clearly framed, so a developer could plan from it with fewer questions."
-}

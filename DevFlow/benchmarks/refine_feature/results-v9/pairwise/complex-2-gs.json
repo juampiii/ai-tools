@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "A follows the facts slightly more closely: B drops \"immediately\" and leaves notifications and audit history out of its out-of-scope list, while A only invents that a removed member's recipes stay. B is clearer and has concrete criteria (pending invitations, full household, expired link, handover) that a developer can plan from, so it is the better backlog item."
-}

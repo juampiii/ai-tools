@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "Story A covers every fact, including that generating or regenerating the list offline is blocked with a message saying it needs a connection. Story B leaves that rule out and asks whether an item can be unmarked offline, which the facts already imply, so A is more complete and easier to plan from."
-}

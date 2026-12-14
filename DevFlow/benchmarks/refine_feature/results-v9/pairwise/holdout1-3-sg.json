@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A leaves out a confirmed rule: past entries stay in the history, with their old recipe name, when a recipe is deleted. Story B includes every fact, uses the success statement as its goal, and is cleaner to read, although it lacks an error criterion for notes over 200 characters and some of its out-of-scope items are worded as open questions."
-}

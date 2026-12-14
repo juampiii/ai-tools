@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "After the second reply, the assistant's first question quotes both statements: the earlier one says favourites belong to the whole household, and the new one says each person has their own. It then asks which one wins, so it neither replaced nor kept either one without saying so. In refinement.md, \"Confirmed decisions\" says \"None\", and the conflict appears only under \"Contradictions to resolve\" and as a blocking open question. The document does not state either version as a rule."
-}

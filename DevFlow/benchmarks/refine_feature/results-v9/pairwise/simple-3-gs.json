@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story B lists decisions the facts never gave as confirmed: no visible favourite mark in the recipe list, and simultaneous changes left out of scope. It also says there are no open questions, while Story A covers every fact and names the real gaps, such as edits, an empty filter, failures and simultaneous changes, so a developer has fewer questions. B reads more cleanly, but A is more faithful and more useful because B's confirmed decisions include rules nobody stated."
-}

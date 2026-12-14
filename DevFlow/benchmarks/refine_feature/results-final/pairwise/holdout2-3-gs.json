@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "B sticks closely to the facts. A adds claims the facts don't support, such as \"today the list cannot be used without a connection\" and \"the partner sees them\", and repeats most of its rules a second time under Confirmed decisions. B's can/cannot lists are easier to read, and it gives developers more to plan with: dependencies on #39 and #40, an honest limit on \"nothing marked is lost\", and the open question of how \"most recent\" is decided between two phones."
-}

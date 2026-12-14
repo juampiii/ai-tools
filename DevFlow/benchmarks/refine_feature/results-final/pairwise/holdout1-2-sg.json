@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A leaves out the rule that history entries keep their recipe name after the recipe is deleted, and it adds an inferred rule that a person cannot change the other person's note. Story B covers every fact, though it only implies that the history is shared, and its test cases for deleted recipes and uncooked planned meals give a developer more to plan from, even though A is tighter and less repetitive."
-}

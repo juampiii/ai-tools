@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "Pass. The answer to question 1 is the only thing recorded as confirmed. Favourites belong to the household, and that appears in both \"Business rules\" and \"Confirmed decisions\". The user did not answer the other proposals (benefit, what users can do, who can mark and limits, out of scope). They stay under \"Pending proposals\" and \"Open questions\", which say \"none is a rule yet\". \"Out of scope\" says none is confirmed, and the benefit in the user story is a placeholder. The status is still \"Needs refinement\", and when the user stopped, the assistant said it was not marking the story as ready."
-}

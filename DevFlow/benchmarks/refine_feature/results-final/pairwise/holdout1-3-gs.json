@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A covers every fact, including the rule that a deleted recipe's past entries keep their name. Story B leaves that rule out and adds out-of-scope decisions that are not in the facts, such as lunch/dinner and date changes, though it reads more clearly than A, which repeats its rules and writes its open question in Spanish."
-}

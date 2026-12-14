@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "A keeps the success criterion (\"nothing marked is lost\") and the \"not a conflict\" rule that B drops, but it invents an edge case about deletions that contradicts its own out-of-scope list and leaves a Spanish open question. B adds unstated details (unmarking offline, items without quantity) but gives cleaner rules, testable criteria and dependencies a developer can plan from."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "tie",
-  "usefulness": "skill",
-  "overall": "graph",
-  "reason": "B keeps every fact, including who the owner is, that access is lost immediately and the success criteria, while A drops these, adds UI messages the facts do not state and puts removed members' recipes out of scope. A has more concrete acceptance criteria for the 6-person limit and expired links, but B's fidelity and honest open questions make it the better backlog item."
-}

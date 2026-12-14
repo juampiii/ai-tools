@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "A states every fact correctly, including the one-tap control on the recipe page and the goal of finding the recipes they cook most, and it lists the real unresolved gaps. B leaves out the one-tap rule, changes the goal to recipes they 'like most', adds behaviour that isn't in the facts (such as the empty-filter result) and says there are no open questions."
-}

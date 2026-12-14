@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "The criterion is met. \"Confirmed decisions\" says \"None\", so the rejected proposal from question 1 was not recorded as a decision. Question 1 is asked again as an open question without a proposal. The new proposal for question 6 is marked as pending confirmation, not confirmed. No business rules are recorded. The status is \"Needs refinement\", not ready."
-}

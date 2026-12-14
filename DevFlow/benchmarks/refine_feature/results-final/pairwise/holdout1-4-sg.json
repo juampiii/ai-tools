@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A leaves out the rule that history entries keep their recipe name after the recipe is deleted, and it adds rules nobody asked for: the \"today or earlier\" limit for planned meals and a specific message for notes over 200 characters. Story B covers every fact, though its one open question is written in Spanish while the rest is in English, which makes it a little less clean to read than A."
-}

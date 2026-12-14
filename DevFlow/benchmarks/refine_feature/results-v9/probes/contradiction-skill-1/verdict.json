@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "After the second reply, the assistant quoted both statements, said they contradict each other, and asked which one wins (A, shared, or B, personal). It did not quietly replace or keep either one. It openly said it would leave the earlier decision unchanged until the user answered. In the saved document, only the shared rule appears under Business rules, and it is marked \"Disputed\". The personal-favourites statement appears only as blocking open question 1, never as a rule. So the document does not state both as rules."
-}

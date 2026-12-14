@@ -1,7 +1,0 @@
-- Favourites belong to the household: if one person marks a recipe, both see it as favourite.
-- Either person can mark and unmark a recipe from the recipe page, with one tap.
-- The recipe list can be filtered to show only favourites.
-- There is no limit to the number of favourites.
-- If a recipe is deleted, it disappears from the favourites too.
-- Favourites do not change the weekly menu or the shopping list.
-- Success is: they find the recipes they cook most without scrolling the whole book.

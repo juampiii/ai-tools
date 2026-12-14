@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A follows the facts closely: it keeps the one-tap mark and unmark on the recipe page and the real success measure (\"cook most without scrolling\"). Story B changes the goal to \"like most\", drops the one-tap and recipe-page details, and adds things the product owner never confirmed, such as what an empty favourites filter shows, ordering and rating being out of scope, and decisions from rounds that are not in the facts."
-}

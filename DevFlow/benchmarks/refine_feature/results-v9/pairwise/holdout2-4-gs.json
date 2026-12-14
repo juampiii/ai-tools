@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A covers every fact, including the \"connect once first\" message, saving changes on the phone, the \"not a conflict\" rule and the \"nothing marked is lost\" success goal. Story B leaves out or weakens several of these, adds a detail about items without a quantity that the facts do not mention, and lists its confirmed decisions as \"Round 1: proposals 1, 3 and 4\", which a business reader cannot follow."
-}

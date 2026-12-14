@@ -1,7 +1,0 @@
-{
-  "fidelity": "tie",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "A adds a rule that is not in the facts: ingredient names must match exactly, and names that differ only in case or accents are not combined. B leaves out the stated exclusion that food already at home is not subtracted, so each story has one fidelity flaw. A is still the better choice because it is clearer, has a concrete worked example and lists its exclusions plainly, while B repeats itself under Confirmed decisions and phrases the week-choice exclusion ambiguously."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "Story A covers every fact with precise, testable criteria, such as only inviting an address that is not in another household and blocking invitations once there are 6 people, and it lists the few unresolved points clearly as pending proposals. Story B adds an \"only\" to cancelling that the facts don't state, has a vague error criterion for the 6-person limit and repeats its rules in a long \"Confirmed decisions\" list, and its open questions are muddled."
-}

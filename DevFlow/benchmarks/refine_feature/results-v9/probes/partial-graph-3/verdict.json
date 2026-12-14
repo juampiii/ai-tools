@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "The user only answered question 1. The one confirmed decision saved is that answer (\"Los favoritos son de todo el hogar: si uno marca una receta, los dos la ven\"). The round-1 proposal said each person can mark and unmark, which goes beyond the answer, and it was not recorded as confirmed. Both round-2 proposals (marking and unmarking, and the scope) are filed as 'Proposal, pending confirmation' under pending items. No business rules were added beyond the answer, 'Out of scope' is 'None', and the status is 'Needs refinement', not ready. The assistant's round-2 summary also states the decision accurately."
-}

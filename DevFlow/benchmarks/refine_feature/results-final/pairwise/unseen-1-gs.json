@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "A sticks more closely to the facts, while B adds rules the facts don't contain: no \"not checked\" warning when no one has restrictions, tags read literally with no implication, and \"past weeks\" instead of \"already planned\". Still, B is clearer and easier to plan from because of its concrete acceptance criteria, open questions about the filter and coexisting warnings, and dependencies, while A repeats itself and lists real gaps, like what the filter shows, as out of scope."
-}

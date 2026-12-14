@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "B is more faithful because it covers every fact, including who the owner is and the success measure, while A adds rules that are not in the facts (rule 11, accounts being out of scope) and leaves out the success measure. Overall A is still better: its acceptance criteria can be tested (full household, expiry message, cancelled link) and its open questions are clear, whereas B adds an ambiguous rule about \"changing their access\", has a vague 6-person check and lists unresolved questions as out of scope."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "Story A makes up a rule that offline marks survive when the other member regenerates, clears or deletes. That rule is not in the facts, and A's own out-of-scope section says this case is undefined, so the story contradicts itself. B leaves out that sync is automatic and that nothing marked is lost, and adds a \"needs connection\" message for deleting, but it has no contradictions and is easier to plan from."
-}

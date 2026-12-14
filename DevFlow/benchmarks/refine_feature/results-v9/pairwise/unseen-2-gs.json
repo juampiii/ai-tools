@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "B covers more of the facts, including red for strict allergies, yellow for diet preferences and guests being out of scope, but it adds rules the facts don't state, such as \"no tag implies another\" and no warnings while browsing. A leaves out the warning colours and the \"suitable for everyone in the household\" filter, but it reads more cleanly and states the core conflict rule, whereas B leaves that rule as a blocking open question and fills the story with notes about refinement rounds."
-}

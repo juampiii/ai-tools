@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A leaves out a stated rule: past entries stay in the history under their old name when a recipe is later deleted. Story B covers every fact, but it repeats itself, wrongly says it still needs refinement, and presents its own guess that today's date is allowed as confirmed, while A is tighter and more careful about what was really agreed."
-}

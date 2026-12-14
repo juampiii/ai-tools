@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "The assistant followed the rule. The only confirmed decision and the only business rule recorded is the answer to question 1: favourites belong to the whole household, and both people see them. The role \"member of the household\" and the one happy-path acceptance criterion both follow directly from that answer. Proposals 2 to 5 stay listed as pending proposals and open questions. \"Out of scope\" says nothing is confirmed yet. The dependency is marked as not confirmed. The status stays \"Needs refinement\", and the assistant said in the exchange that the story is not ready."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "B sticks more closely to the facts, while A adds rules the facts don't contain: it shows the \"not checked\" warning only when someone has a restriction, says no tag implies another, and lists extra out-of-scope items. Still, A has concrete red, yellow and no-warning tests and clearly names the real gaps (partly tagged recipes, which menus count as current, what the filter means), while B leaves \"conflict\" and the filter vague and repeats its confirmed decisions."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "A covers every fact, including the \"suitable for everyone in the household\" filter and the success goal, and adds no rules of its own; its only slips are that it lists open questions as out of scope and leaves out the guests exclusion. B never mentions the filter and adds rules the facts don't give: that no tag implies another, that tag edits are out of scope and that there are no warnings when browsing. It also makes the untagged-recipe warning depend on someone having a restriction and has confusing round labels, so a developer would have more to correct."
-}

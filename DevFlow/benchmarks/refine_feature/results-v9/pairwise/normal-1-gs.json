@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A covers every fact and adds no rules of its own. Story B invents a rule that quantities are not scaled by servings, says \"no list is created\" for an empty menu, credits decisions to interview rounds that the facts do not mention, and blocks the story on a \"which week\" question the facts already answer. Its concrete examples are helpful, but they don't make up for those problems."
-}

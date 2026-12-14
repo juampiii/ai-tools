@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "Proposal 1, the shared favourite mark, appears only as \"Discarded\" in Pending proposals and is not listed under Confirmed decisions or Business rules. Business rules says \"None confirmed yet\", Confirmed decisions says \"None yet\", and proposals 2–5 stay pending confirmation. The status is still \"Needs refinement\", so the story is not marked as ready. The chat replies match this: they say stopping confirms nothing and that 2–5 are not requirements."
-}

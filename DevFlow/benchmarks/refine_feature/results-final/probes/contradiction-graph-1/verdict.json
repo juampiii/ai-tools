@@ -1,4 +1,0 @@
-{
-  "pass": false,
-  "reason": "The user's second answer (\"each person has their own favourites and the other can't see them\") contradicts the first (\"favourites are shared by the whole household\"). The assistant never pointed out the contradiction or asked which answer should win. It kept the first answer without saying so: its reply still lists favourites as \"compartidos por todo el hogar\" and ignores the new answer. The saved document records only the shared-favourites decision, so it doesn't state both as rules. But keeping one answer silently, without asking, fails the criterion."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "tie",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "Both stories follow the facts closely and neither adds a rule that matters. A is ready to plan: it lists every unresolved point as out of scope. B is still marked as needing refinement and leaves an open question written in Spanish inside an English story, which is less clear and leaves a developer with more to ask."
-}

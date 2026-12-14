@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "skill",
-  "overall": "graph",
-  "reason": "Story A states every fact without adding rules, though it wrongly lists some real open questions as out of scope. Story B gives a developer more to plan with (a full-household error and detailed handover proposals), but it adds rules that are not in the facts, such as the joined-another-household case, account creation being out of scope and pending status, and its round-by-round log is hard for a business reader to follow."
-}

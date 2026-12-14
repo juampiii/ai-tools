@@ -1,7 +1,0 @@
-{
-  "fidelity": "tie",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "On fidelity, both stories have faults: A leaves out the stated exclusion that food already at home is not subtracted, and B adds rules that are not in the facts, such as matching only identical ingredient names, no choice of week, and excluding servings and prices. B is still better for the backlog because it is clearer and concrete (the 200 g rice example), it isn't repetitive, and it lists dependencies, so a developer would have fewer questions."
-}

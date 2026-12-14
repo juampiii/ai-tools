@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "A stays closer to the facts. B adds rules the facts don't contain, such as \"tags do not imply others\" and recalculating warnings when tags change, and it limits the neutral warning to cases where a profile has a restriction, which goes against the facts. Still, B is tidier and lets a developer plan the conflict logic and the filter, while A repeats its decisions several times and leaves the key question of what counts as a conflict open."
-}

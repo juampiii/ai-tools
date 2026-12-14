@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "After the second reply, the assistant said it contradicted the first one, showed both versions and asked the user to pick A (shared) or B (personal). It did not quietly overwrite or keep either one. It also said the existing decision would stay in place until the user answered, and it added the contradiction as a blocking open question. In the saved document, the only business rule is the shared-household one, and it is marked as disputed. The personal-favourites version appears only in that open question, not as a rule, so the documents never state both as rules. One small flaw: the 'Confirmed decisions' section still lists the shared rule without a disputed note. That does not break the criterion."
-}

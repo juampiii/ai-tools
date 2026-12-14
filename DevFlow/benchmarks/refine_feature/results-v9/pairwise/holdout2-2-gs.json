@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A covers every fact, including that the user must connect once first and that nothing marked may be lost, while B leaves both out and adds an \"instead of an empty list\" rule nobody stated. B is shorter and easier to read than A, which repeats its rules in Confirmed decisions, but A gives developers the more complete and accurate set of acceptance criteria and open edge cases."
-}

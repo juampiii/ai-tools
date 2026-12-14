@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "graph",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "A covers more of the facts, including red for strict allergies, yellow for diet preferences and guests being out of scope, but it adds rules that are not in the facts (no tag implies another, no warnings while browsing), and its round labels are confusing. B reads more cleanly but leaves out the red/yellow severity rule and the guests exclusion, so a developer would have more to ask; neither story mentions the \"suitable for everyone in the household\" filter."
-}

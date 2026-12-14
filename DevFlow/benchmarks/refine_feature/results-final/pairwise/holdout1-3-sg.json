@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story B includes every fact, including that history entries keep their recipe name after the recipe is deleted. Story A leaves that rule out and adds several \"out of scope\" decisions the facts don't support, though it reads more cleanly than B, which has a Spanish open question and a vague criterion for notes over 200 characters."
-}

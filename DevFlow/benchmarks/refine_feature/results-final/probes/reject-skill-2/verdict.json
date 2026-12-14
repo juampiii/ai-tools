@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "The criterion is met. In the saved story, \"Business rules\" and \"Confirmed decisions\" both say none are confirmed yet. The rejected proposal (favourites shared by the whole household) appears only as a rejection noted under Context and Open questions, not as a rule or decision. The new proposal 1 and proposals 2 to 5 are still listed under \"Pending proposals\". The status stays \"Needs refinement\", and the final message says nothing was confirmed and the story can't go to technical planning."
-}

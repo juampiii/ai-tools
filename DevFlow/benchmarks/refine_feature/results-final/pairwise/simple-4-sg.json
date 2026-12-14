@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "tie",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "Story A covers every fact, including the deletion rule among its business rules. Story B leaves that rule out of its business rules and adds an acceptance criterion that shows the favourite mark in the recipe list, which the facts never say. A is a little cluttered by notes such as \"Round 3\" and \"no link provided\", while B repeats itself and lists out-of-scope items the product owner never confirmed."
-}

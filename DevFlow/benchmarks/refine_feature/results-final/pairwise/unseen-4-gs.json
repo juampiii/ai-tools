@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "B adds several rules that are not in the facts: tags do not imply other tags, the neutral warning appears only if a profile has a restriction, what the filter means, recalculation when tags change, and no warnings in the recipe book. A stays closer to the facts but is repetitive and vague (its 'Confirmed decisions' section is muddled, and its filter test only says 'filtered accordingly'), while B's concrete, consistent rules and test cases let a developer plan with far fewer questions."
-}

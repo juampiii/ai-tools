@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "skill",
-  "overall": "graph",
-  "reason": "Story A follows the facts closely and only leaves out the \"guests are out of scope\" rule, while Story B adds rules the facts never state: the \"not checked\" warning appears only when someone has a restriction, each tag stands alone, and several extra out-of-scope items. B's acceptance criteria and dependencies are more concrete for a developer, but its invented rules and its account of each refinement round make it a riskier and noisier story to put in the backlog than A, even with A's repetitive decisions section."
-}

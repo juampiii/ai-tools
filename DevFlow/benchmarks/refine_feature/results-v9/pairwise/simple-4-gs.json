@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "tie",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A states every fact and adds no rules, and its out-of-scope list names real open gaps (failure, an empty filter, someone leaving the household, both people tapping at once). Story B adds scope decisions and claims the facts don't support, such as hiding the favourite state in the regular list and saying it doesn't overlap with sibling items, though its write-up is a little tidier than A's repetitive confirmed-decisions section."
-}

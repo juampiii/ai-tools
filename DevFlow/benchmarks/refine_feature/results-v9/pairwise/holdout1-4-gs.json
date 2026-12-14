@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A covers every fact, including that entries for deleted recipes keep their name. Story B leaves that rule out and adds rules that aren't in the facts: planned meals can only be marked cooked for today or earlier, and a specific error for notes over 200 characters. B is cleaner and easier to read, while A repeats its rules in a long Confirmed decisions section, but A is the safer and more complete one to put in the backlog."
-}

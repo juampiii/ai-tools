@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A covers every fact, including the rule that entries keep their recipe name after the recipe is deleted, which B leaves out; B also adds scope decisions and \"round\" history that the facts do not contain. A is also easier for a business reader because it has no process notes, while B's extra 200-character error case and dependencies do not make up for the missing rule."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story B covers every fact, including one-tap marking from the recipe page and the goal of finding the recipes they cook most. Story A leaves both out, says \"like most\" instead of \"cook most\" and adds an outcome for an empty favourites filter that the facts don't give, though A reads more cleanly than B's repetitive decisions and its unsettled questions filed under \"Out of scope\"."
-}

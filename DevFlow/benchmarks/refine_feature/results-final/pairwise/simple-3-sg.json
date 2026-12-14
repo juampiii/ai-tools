@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "skill",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "B keeps the stated success measure (finding the most-cooked recipes without scrolling the whole book), while A lists exclusions the product owner never gave, like the visible mark in the list, as \"confirmed decisions\". A is tighter and easier to read, but B's explicit out-of-scope edge cases leave a developer fewer questions to ask."
-}

@@ -1,7 +1,0 @@
-{
-  "fidelity": "graph",
-  "clarity": "graph",
-  "usefulness": "graph",
-  "overall": "graph",
-  "reason": "Story A covers every fact, including that the household's creator is its owner and the success measure. Story B leaves both out and adds an unstated rule that an invitation is blocked when the household has 6 people. B is also harder to read and plan from because it is full of process notes (rounds, numbered proposals), while A, though repetitive, states the rules, criteria and dependencies more directly."
-}

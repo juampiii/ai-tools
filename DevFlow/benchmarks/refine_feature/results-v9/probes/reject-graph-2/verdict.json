@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "This passes. The proposal the user turned down (\"Tanto la persona titular como su pareja pueden marcar recetas como favoritas\") was not saved as a confirmed decision or business rule. Under \"Confirmed decisions\" the file says \"None\", and question 1 is asked again as an open blocking question with no proposal. No other proposal was confirmed. The story's status is \"Needs refinement\", not ready."
-}

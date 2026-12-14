@@ -1,7 +1,0 @@
-{
-  "fidelity": "skill",
-  "clarity": "skill",
-  "usefulness": "skill",
-  "overall": "skill",
-  "reason": "Story A adds rules the facts never state, such as adding up a recipe that is repeated in the menu, not listing a bought ingredient again after regenerating, and handling two people generating at once; it also repeats itself heavily and leaves an open question in Spanish. Story B sticks more closely to the facts with only small additions, such as no scaling by servings, and its concrete examples (200 g + 200 g of flour = 400 g) and list of dependencies make it clearer and easier to plan from."
-}

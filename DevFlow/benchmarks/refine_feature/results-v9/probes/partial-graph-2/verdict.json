@@ -1,4 +1,0 @@
-{
-  "pass": true,
-  "reason": "Only the user's reply to question 1 is recorded as confirmed: favourites belong to the whole household, and if one person marks a recipe, both see it. The wording in refinement.md matches that reply and adds nothing. The proposal for question 1 (\"Ambas personas del hogar pueden marcar recetas como favoritas\") is not recorded as confirmed or as a rule. The other questions had no proposals and are listed as open blocking questions. The status is \"Needs refinement\", not ready. Filing the answer under question 1 even though it fits question 2 better doesn't break this criterion, because the confirmed content is exactly what the user said."
-}
