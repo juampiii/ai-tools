@@ -1,0 +1,7 @@
+{
+  "fidelity": "skill",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "Story A leaves out the rule that generating or regenerating the list needs a connection and shows a message, while Story B covers every fact, including that rule and its error case. Both add out-of-scope items that are not in the facts, but B's rules are grouped into clear can and cannot lists and its acceptance criteria are complete, so a developer is left with fewer questions."
+}

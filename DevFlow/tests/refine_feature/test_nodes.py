@@ -1,4 +1,5 @@
 from devflow.refine_feature.nodes import make_checklist, make_read_context
+from devflow.shared.tracker import Card, CardDetails, ParentCard, RelatedCard
 from tests.fakes import FakeLlmClient, FakeStoryStore, FakeTrackerClient
 from tests.refine_feature.conftest import checklist_json
 
@@ -96,3 +97,52 @@ def test_checklist_prompt_lists_the_areas_to_review():
     prompt = llm.calls[0][0]
     for area in ("actors", "lifecycle", "ownership_and_data", "benefit_and_success"):
         assert area in prompt
+
+
+def test_read_context_includes_the_description_the_epic_and_the_siblings():
+    details = CardDetails(
+        description="From the menu",
+        acceptance_criteria="One list per household",
+        parent=ParentCard(id=33, title="Meals", description="Two people share a household"),
+        siblings=(RelatedCard(40, "Manage the list"),),
+    )
+    tracker = FakeTrackerClient(card=Card(39, "Shopping list", "Issue"), details=details)
+
+    result = make_read_context(tracker, FakeStoryStore())({"card_id": 39})
+
+    for expected in (
+        "From the menu",
+        "One list per household",
+        "#33: Meals",
+        "Two people share a household",
+        "#40 Manage the list",
+    ):
+        assert expected in result["context"]
+    assert result["warnings"] == []
+
+
+def test_read_context_continues_with_a_warning_when_the_context_cannot_be_read():
+    tracker = FakeTrackerClient(card=Card(39, "Shopping list", "Issue"), details_error="boom")
+
+    result = make_read_context(tracker, FakeStoryStore())({"card_id": 39})
+
+    assert "error" not in result
+    assert "only the title" in result["context"]
+    assert "boom" in result["warnings"][0]
+
+
+def test_read_context_cuts_very_long_fields_and_lists_of_siblings():
+    details = CardDetails(
+        description="x" * 9000,
+        acceptance_criteria="## Inner heading",
+        parent=ParentCard(id=1, title="Epic"),
+        siblings=tuple(RelatedCard(i, f"Story {i}") for i in range(2, 40)),
+    )
+    tracker = FakeTrackerClient(card=Card(39, "Shopping list", "Issue"), details=details)
+
+    context = make_read_context(tracker, FakeStoryStore())({"card_id": 39})["context"]
+
+    assert "x" * 4001 not in context
+    assert "[cut: the rest was too long]" in context
+    assert "and 8 more" in context
+    assert "#### Inner heading" in context

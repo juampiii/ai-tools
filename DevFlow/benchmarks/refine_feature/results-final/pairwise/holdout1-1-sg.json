@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A leaves out three confirmed rules: no future dates (with its message), the recipe must exist in the recipe book, and entries keep their name when a recipe is deleted. It also adds out-of-scope items that are not in the facts. Story B covers every fact and gives developers more to plan from, though its note-limit criterion is a little vague, its open question is in Spanish, and some 'Deciding…' items in its out-of-scope list read more like open questions."
+}

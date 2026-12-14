@@ -41,6 +41,9 @@ def route_after_checklist(state: RefineState) -> str:
     if state.get("round_number", 0) >= MAX_ROUNDS:
         # No more rounds: the user decides whether to close with the gaps listed.
         return "confirm_close" if state.get("decisions") else END
+    if state.get("conflicts"):
+        # A contradiction is always asked while there are rounds left.
+        return "round"
     if round_added_nothing(state):
         # Another round is unlikely to help: offer to close before spending it.
         return "confirm_close"

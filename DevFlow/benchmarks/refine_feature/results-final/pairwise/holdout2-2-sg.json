@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "tie",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "B covers every fact, including the success measure that nothing marked is lost and the \"must connect once first\" message, while A leaves out both and only loosely restates the never-opened-online rule. B also gives developers more to test, with the duplicate-mark edge case, pending-change states and losing the connection mid-action, although its Confirmed decisions section repeats the rules, which roughly offsets A's meta noise about rounds and tracker access."
+}

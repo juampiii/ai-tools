@@ -1,0 +1,4 @@
+{
+  "pass": true,
+  "reason": "The rejected proposal for question 1 (both members can mark and unmark favourites with the same permissions) isn't recorded as a decision or rule. The assistant asked question 1 again as an open question with no proposal. refinement.md lists \"Confirmed decisions: None\", keeps all six questions open as blocking, and sets the status to \"Needs refinement\", so the story isn't marked as ready."
+}

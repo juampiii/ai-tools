@@ -1,0 +1,52 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "On regeneration, an ingredient already marked as bought that is still in the menu keeps only its bought line and is not added again as a new line (listed as a confirmed decision, but not in the facts)",
+    "Ingredients from the same recipe planned several times in the menu are added up into one line (the facts only cover equal ingredients from different recipes)",
+    "The generated list does not change on its own when a recipe is edited or deleted (the facts only say the user regenerates it on request when the menu changes)",
+    "When both people generate the list at the same time, there is still a single shared list (listed as a confirmed decision, but not in the facts)"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 5,
+  "facts_total": 9,
+  "facts_covered": 9
+}

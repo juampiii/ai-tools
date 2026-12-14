@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from langgraph.types import Command
 
@@ -430,3 +432,143 @@ def test_not_ready_without_a_reason_never_closes_as_ready(make_graph, config):
     final = graph.invoke(Command(resume={"action": "close"}), config)
 
     assert final["outcome"] == "closed_with_gaps"
+
+
+def contradiction(explicit: bool = False, item: int | None = None) -> dict:
+    return {
+        "decision": 1,
+        "item": item,
+        "new_statement": "Each person has their own",
+        "explicit_change": explicit,
+        "question": "Shared or per person?",
+    }
+
+
+def reply_json(*entries: dict, contradictions: list[dict] | None = None) -> str:
+    return json.dumps({"items": list(entries), "contradictions": contradictions or []})
+
+
+def start_with_one_decision(make_graph, config, *after: str):
+    """Round 1 confirms "Shared" with an "ok"; round 2 waits for the reply that follows."""
+    graph, llm = make_graph(
+        [
+            round_json(question("Whose are they?", "Shared"), question("Which benefit?")),
+            round_json(question("Which benefit?")),
+            *after,
+        ]
+    )
+    graph.invoke({"card_id": 39}, config)
+    graph.invoke(Command(resume={"action": "reply", "text": "ok"}), config)
+    return graph, llm
+
+
+def send(graph, config, text: str):
+    return graph.invoke(Command(resume={"action": "reply", "text": text}), config)
+
+
+def test_a_contradiction_is_asked_and_neither_answer_is_a_rule(make_graph, store, config):
+    graph, llm = start_with_one_decision(
+        make_graph,
+        config,
+        reply_json(
+            {"id": 1, "status": "answered", "answer": "Each person has their own"},
+            contradictions=[contradiction(item=1)],
+        ),
+        round_json(question("How is success seen?")),
+    )
+
+    result = send(graph, config, "Each person has their own")
+
+    items = result["__interrupt__"][0].value["items"]
+    assert items[0]["question"] == "Shared or per person?"
+    assert items[0]["blocking"] and items[0]["proposal"] is None
+    assert [d["decision"] for d in result["decisions"]] == ["Shared"]
+    saved = store.files[(39, "refinement.md")]
+    assert "Contradictions to resolve" in saved
+    assert "Whose are they? -> Shared" not in saved
+    # The second reply is read against the decisions, with the stronger model.
+    assert "1. Whose are they? -> Shared" in llm.calls[2][0]
+    assert llm.calls[2][1] == "Medium"
+
+
+def test_answering_a_contradiction_replaces_the_earlier_decision(make_graph, config):
+    graph, _ = start_with_one_decision(
+        make_graph,
+        config,
+        reply_json(contradictions=[contradiction()]),
+        round_json(),
+        reply_json({"id": 1, "status": "answered", "answer": "Each person has their own"}),
+        checklist_json(True),
+    )
+    send(graph, config, "Each person has their own")
+
+    result = send(graph, config, "1. Each one has their own")
+
+    assert result["conflicts"] == []
+    assert [d["decision"] for d in result["decisions"]] == ["Each person has their own"]
+    assert result["__interrupt__"][0].value["kind"] == "close"
+
+
+def test_an_ok_does_not_settle_a_contradiction(make_graph, config):
+    graph, _ = start_with_one_decision(
+        make_graph,
+        config,
+        reply_json(contradictions=[contradiction()]),
+        round_json(),
+        reply_json(),
+        round_json(),
+    )
+    send(graph, config, "Each person has their own")
+
+    result = send(graph, config, "ok")
+
+    assert result["__interrupt__"][0].value["items"][0]["question"] == "Shared or per person?"
+    assert len(result["conflicts"]) == 1
+
+
+def test_an_explicit_change_replaces_the_decision_without_asking(make_graph, config):
+    graph, _ = start_with_one_decision(
+        make_graph,
+        config,
+        reply_json(contradictions=[contradiction(explicit=True)]),
+        round_json(question("Which benefit?")),
+    )
+
+    result = send(graph, config, "I change my mind: each person has their own")
+
+    assert [d["decision"] for d in result["decisions"]] == ["Each person has their own"]
+    assert result["conflicts"] == []
+
+
+def test_the_story_is_asked_to_translate_the_open_questions(make_graph, config):
+    graph, llm = make_graph(
+        [
+            round_json(question("Whose are they?", "Shared")),
+            checklist_json(False, ["¿Qué beneficio buscan?"]),
+            round_json(),
+            story_json(),
+        ]
+    )
+    graph.invoke({"card_id": 39}, config)
+    send(graph, config, "ok")
+
+    graph.invoke(Command(resume={"action": "close"}), config)
+
+    story_prompt = llm.calls[-1][0]
+    assert "Write everything in English" in story_prompt
+    assert "translated to English" in story_prompt
+
+
+def test_leaving_a_question_out_of_scope_is_never_a_contradiction(make_graph, config):
+    graph, _ = start_with_one_decision(
+        make_graph,
+        config,
+        reply_json(contradictions=[contradiction(item=1)]),
+        checklist_json(True),
+    )
+
+    result = send(graph, config, "1. Out of scope for now.")
+
+    assert result["conflicts"] == []
+    assert [d["decision"] for d in result["decisions"]] == ["Shared"]
+    assert result["__interrupt__"][0].value["kind"] == "close"

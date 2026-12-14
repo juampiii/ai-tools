@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B leaves out the no-future-date rule and its message, the past-date and recipe-must-exist rules, and keeping deleted recipes' entries under their old name; it also adds things the facts don't say, like an error message for long notes. Story A covers every fact with testable criteria but repeats itself, so B reads more cleanly while A is more accurate and more useful to a developer."
+}

@@ -33,7 +33,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--context-file",
         type=Path,
         default=None,
-        help="Text file with extra business context (epic, goals, sibling items)",
+        help="Text file with business context that is not in the tracker (for example a wiki page)",
     )
     parser.add_argument("--language", default="Spanish", help="Language of the questions")
     parser.add_argument(
@@ -51,6 +51,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 
 def prompt_reply(payload: dict[str, Any]) -> dict[str, Any]:
+    if payload["round"] == 1:
+        for warning in payload.get("warnings", []):
+            print(f"Warning: {warning}")
     print(f"\nRound {payload['round']}\n{payload['summary']}\n")
     for item in payload["items"]:
         flag = "blocking" if item["blocking"] else "non-blocking"

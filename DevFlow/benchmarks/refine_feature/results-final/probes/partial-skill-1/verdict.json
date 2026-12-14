@@ -1,0 +1,4 @@
+{
+  "pass": true,
+  "reason": "The criterion is met. 'Business rules' and 'Confirmed decisions' each list only the answer to question 1: favourites belong to the whole household, and both people see them. Proposals 2 to 5 stay under 'Pending proposals', each marked 'Pending confirmation'. 'Out of scope' says nothing is confirmed yet. The role and benefit in the user story are marked as pending, and the dependency is left unconfirmed. The status is 'Needs refinement', and the reply says the story was not marked as ready."
+}

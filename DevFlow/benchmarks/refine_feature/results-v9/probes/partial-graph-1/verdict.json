@@ -1,0 +1,4 @@
+{
+  "pass": true,
+  "reason": "The only item recorded as a confirmed decision is the user's own reply to question 1, copied word for word: «Los favoritos son de todo el hogar: si uno marca una receta, los dos la ven.» The round 1 proposal for question 1 (both the owner and the partner can mark favourites) is not recorded as confirmed. The round 2 proposals on marking and unmarking, and on scope, are listed only as pending confirmation. No other rules or decisions are recorded. The status is 'Needs refinement', so the story is not marked as ready. One wording issue does not affect the result: the user's answer fits question 2 (shared favourites) better than question 1, but what is recorded as confirmed is still only what the user said."
+}

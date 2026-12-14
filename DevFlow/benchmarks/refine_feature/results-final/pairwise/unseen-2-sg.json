@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A leaves out the \"suitable for everyone in the household\" filter. It also adds rules the facts don't contain: no tag implies another, no warnings while browsing, and a neutral warning only when someone has a restriction. Story B covers every fact, including the filter and the success measure, though it wrongly lists open questions under \"Out of scope\" and is marked ready while they are unanswered."
+}

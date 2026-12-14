@@ -1,0 +1,11 @@
+- Either person in the household can open the shopping list and mark items as bought while the phone has no network connection.
+- The list available without connection is the last version the phone received while it was online.
+- Changes made without connection are kept on the phone and sent to the household automatically when the connection comes back, without the user doing anything.
+- While offline, the user sees a clear notice that they are working without connection and that changes are pending to be sent.
+- If both people mark the same item as bought while offline, it simply stays bought once; this is not treated as a conflict.
+- If one person marks an item as bought and the other unmarks it, the most recent change wins when both are back online.
+- Generating or regenerating the list from the weekly menu is not possible without connection; the user sees a message saying it needs a connection.
+- Adding items by hand is allowed offline, but deleting items and clearing the list are only allowed with connection.
+- If the phone has never opened the list while online, the user sees a message saying the list is not available yet and must connect once first.
+- Changing the weekly menu or the recipes without connection is out of scope for this story.
+- Success is: the household can finish their shopping even when the supermarket has no signal, and nothing marked is lost.

@@ -10,13 +10,17 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from common import HERE, SCENARIOS
+from common import HERE, RESULTS, SCENARIOS
 
 
 def run_task(task: tuple[str, str, str]) -> str:
     variant, scenario, run = task
-    script = HERE / ("run_graph.py" if variant.startswith("graph") else "run_skill.py")
-    args = [scenario, run] + ([variant] if variant.startswith("graph") else [])
+    if (RESULTS / scenario / f"{variant}-{run}" / "summary.json").exists():
+        return "already done"
+    script = HERE / (
+        "run_graph.py" if variant.startswith(("graph", "titleonly")) else "run_skill.py"
+    )
+    args = [scenario, run] + ([variant] if variant.startswith(("graph", "titleonly")) else [])
     done = subprocess.run(
         [sys.executable, str(script), *args],
         capture_output=True,

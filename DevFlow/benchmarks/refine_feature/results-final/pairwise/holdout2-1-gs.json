@@ -1,0 +1,7 @@
+{
+  "fidelity": "skill",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "Story A leaves out several known facts: the offline notice, the message shown when the list was never opened online, and both conflict rules, which it wrongly lists as open questions. Story B covers nearly every fact with testable criteria, including edge cases; its only small gaps are dropping \"automatically, without the user doing anything\" and adding a few out-of-scope items the facts don't mention."
+}

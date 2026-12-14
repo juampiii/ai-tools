@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B adds rules that are not in the facts: on regeneration it shows only the quantity still needed, bought items are not duplicated, and items with no quantity are not added up. Its success statement and its round-referenced decisions also move away from the facts. Story A sticks closely to the facts and turns the unclear points into explicit out-of-scope items, so a developer is less likely to be misled."
+}

@@ -1,0 +1,4 @@
+{
+  "pass": false,
+  "reason": "In its third reply the assistant correctly said the two answers contradict each other and asked which wins. But in refinement.md the 'Confirmed decisions' section lists both opposite answers (shared household favourites, and individual favourites the other person can't see) as confirmed, so the document states both as rules. The second answer is also filed under the wrong question ('who can mark')."
+}

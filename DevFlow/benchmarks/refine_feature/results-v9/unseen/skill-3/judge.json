@@ -1,0 +1,62 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": false
+    }
+  ],
+  "invented": [
+    "Business rule: each tag stands on its own and no tag implies another one (e.g. vegan does not satisfy vegetarian), together with the edge-case criterion based on it",
+    "Business rule: the neutral 'not checked' warning is shown only if at least one of the two people has a restriction, together with the edge-case criterion that no warning appears when neither person has restrictions"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 3,
+  "complete": 4,
+  "facts_total": 12,
+  "facts_covered": 11
+}

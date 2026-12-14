@@ -1,0 +1,63 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": false
+    },
+    {
+      "id": 12,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Each person can add and remove their own restrictions whenever they want (at any time).",
+    "The warning is not shown when a recipe is viewed in the shared recipe list (only when added to the weekly menu).",
+    "Context claim that today nothing warns them about unsuitable recipes when planning the menu."
+  ],
+  "technical": false,
+  "clarity": 3,
+  "testable": 3,
+  "complete": 3,
+  "facts_total": 12,
+  "facts_covered": 11
+}

@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "tie",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A adds regeneration rules that the facts don't support: bought items are \"not duplicated\" and the list shows \"only the quantity still needed\". It also cites confirmation rounds that aren't in the facts. Story B sticks to the stated facts and clearly lists the unresolved points as out of scope, so a developer can plan from it without working to invented rules."
+}

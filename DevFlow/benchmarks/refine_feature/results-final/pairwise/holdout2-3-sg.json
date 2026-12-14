@@ -1,0 +1,7 @@
+{
+  "fidelity": "skill",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "A sticks closely to the facts. It keeps both the \"not a conflict\" rule and the offline condition in its conflict criteria, and it flags how \"most recent\" will be decided. B adds claims the facts don't support, such as \"today the list cannot be used offline\" and \"the partner sees them\", and its conflict criteria leave out that the changes happened offline, which makes them less precise."
+}

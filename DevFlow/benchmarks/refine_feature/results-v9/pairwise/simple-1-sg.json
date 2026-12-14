@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B covers every fact, including the one tap from the recipe page and the real success goal (finding the recipes they cook most without scrolling), while A drops both, says \"like most\" instead of \"cook most\", and adds a ranking/rating exclusion that isn't in the facts. B's out-of-scope list holds unresolved questions that should have been open questions, but A's gaps and invented decisions are worse."
+}

@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "A sticks closer to the facts: its \"so that\" clause states the actual success criterion. B adds small details the facts don't give, such as invitations showing as \"pending\" and members not being able to cancel invitations. B is still the better backlog item: it is consistent, written entirely in English and marked ready, and its out-of-scope list names the gaps a developer will hit (whether pending invitations count toward the 6-person limit, a full household at the moment of acceptance, how the ownership handover works), while A leaves an open question written in Spanish."
+}

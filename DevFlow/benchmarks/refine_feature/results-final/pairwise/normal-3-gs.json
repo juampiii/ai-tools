@@ -1,0 +1,7 @@
+{
+  "fidelity": "skill",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "A omits the fact that home stock is not subtracted and invents rules (recipe edits not affecting the list, detailed bought-item handling), while B covers every fact though it also adds unstated rules (no scaling, exact-name matching). B's concrete examples and dependencies make it clearer and easier to plan from, whereas A repeats itself heavily."
+}

@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B includes every fact. Story A leaves out \"must connect once first\", that offline changes are stored on the phone, \"not treated as a conflict\" and the \"nothing marked is lost\" success goal. A reads a little cleaner, but B's acceptance criteria are more exact (changes saved on the phone, notice shown when an item is marked), so a developer would have fewer questions, even though its \"Confirmed decisions\" repeat the rules."
+}

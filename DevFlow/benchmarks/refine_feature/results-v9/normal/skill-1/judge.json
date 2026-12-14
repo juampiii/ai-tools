@@ -1,0 +1,50 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Business rule: quantities are taken as written in the recipes (no scaling by servings). It is stated as a rule, but no confirmed fact supports it.",
+    "Error criterion: with an empty menu, no list is created. Fact 8 only covers the message."
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 5,
+  "complete": 5,
+  "facts_total": 9,
+  "facts_covered": 9
+}

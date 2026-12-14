@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B adds rules the facts never state: on regeneration it shows only the quantity still needed, replaces unbought items and avoids duplicates, and it puts prices and per-person quantities out of scope. Its \"round N\" decisions are also hard to follow, while Story A sticks to the facts and lists real open questions, although it misses that home stock is not subtracted."
+}

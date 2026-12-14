@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Both stories add some rules: B sets the \"current week\" scope for recalculation and says a partly tagged recipe conflicts, while A adds that the \"not checked\" warning appears only if someone has a restriction and that no tag implies another. A also leaves out the success criterion. B is cleaner and gives more complete, testable criteria, while A is weighed down by round-by-round history, though B wrongly lists several undecided questions under \"out of scope\"."
+}

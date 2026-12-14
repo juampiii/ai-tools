@@ -1,0 +1,57 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": false
+    },
+    {
+      "id": 5,
+      "covered": false
+    },
+    {
+      "id": 6,
+      "covered": false
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": false
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Both household members have 'the same permissions' while offline (business rule adds an equal-permissions claim not stated in context or facts)"
+  ],
+  "technical": false,
+  "clarity": 3,
+  "testable": 4,
+  "complete": 2,
+  "facts_total": 11,
+  "facts_covered": 7
+}

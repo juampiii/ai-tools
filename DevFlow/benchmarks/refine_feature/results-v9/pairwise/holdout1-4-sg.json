@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "tie",
+  "overall": "graph",
+  "reason": "Story A leaves out the rule that past entries keep their recipe name after the recipe is deleted, and it adds rules not in the facts (planned meals for a later day can't be marked as cooked, and a note over 200 characters gets an error message). Story B covers every fact but is wordy and repeats itself in Confirmed decisions, while A is cleaner and has more testable edge cases."
+}

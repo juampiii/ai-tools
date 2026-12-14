@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "skill",
+  "overall": "graph",
+  "reason": "A adds rules and a blocking question that the facts don't contain (no scaling by servings, no list created, which week), while B covers every fact cleanly and puts its extras only under out of scope. A's worked examples and extra edge cases help developers more, but B reads more clearly and is the one to put in the backlog."
+}

@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B includes every fact, including marking with one tap from the recipe page and the success measure of finding the recipes they cook most without scrolling. Story A leaves out both of those and changes the goal to finding the recipes they \"like most\", although it does add a useful case for when the household has no favourites."
+}

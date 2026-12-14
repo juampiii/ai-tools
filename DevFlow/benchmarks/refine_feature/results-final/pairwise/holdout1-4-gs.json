@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "tie",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B leaves out the recipe-deletion rule and invents rules that aren't in the facts: planned meals can only be marked as cooked on their day or later, and there is an error for notes over 200 characters. Story A covers all the facts faithfully and lists the unknowns, apart from one open question oddly written in Spanish."
+}

@@ -1,0 +1,61 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Today's date is explicitly accepted, including for meals that were not on the menu (fact 3 only mentions past dates)"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 12,
+  "facts_covered": 12
+}

@@ -13,7 +13,11 @@ SCENARIOS = HERE / "scenarios"
 RESULTS = Path(os.environ.get("BENCH_RESULTS", HERE / "results"))
 CLAUDE = shutil.which("claude") or "claude"
 # Without the API key the CLI uses the subscription login.
-ENV = {key: value for key, value in os.environ.items() if key != "ANTHROPIC_API_KEY"}
+ENV = {
+    key: value
+    for key, value in os.environ.items()
+    if key not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
+}
 
 PO_INSTRUCTIONS = """\
 You are the product owner of a household app. You are given numbered FACTS and a message from
@@ -24,6 +28,7 @@ an answer of one of these kinds:
 - "accept": the assistant gives a proposal and EVERY part of it is stated by the facts. Put the
   numbers of the facts that support it. If any part of the proposal is not in the facts, use
   "fact" with the facts that do apply, or "out_of_scope".
+- "close": it asks no business question, only whether to close the story or mark it ready.
 - "out_of_scope": no fact answers it. Never guess and never add details of your own.
 """
 
@@ -36,7 +41,7 @@ ANSWER_SCHEMA = {
                 "type": "object",
                 "properties": {
                     "question": {"type": "integer"},
-                    "kind": {"type": "string", "enum": ["fact", "accept", "out_of_scope"]},
+                    "kind": {"type": "string", "enum": ["fact", "accept", "close", "out_of_scope"]},
                     "facts": {"type": "array", "items": {"type": "integer"}},
                 },
                 "required": ["question", "kind", "facts"],
@@ -47,6 +52,7 @@ ANSWER_SCHEMA = {
 }
 
 OUT_OF_SCOPE = "Out of scope for now."
+CLOSE_IT = "Yes, close the story and mark it ready."
 
 
 def load_scenario(name: str) -> dict[str, Any]:
@@ -104,7 +110,12 @@ def compose_reply(answers: list[dict[str, Any]], facts: list[str]) -> str:
     everything_accepted = bool(answers)
     for answer in sorted(answers, key=lambda a: a["question"]):
         ids = [i for i in answer["facts"] if 1 <= i <= len(facts)]
-        kind = answer["kind"] if ids or answer["kind"] == "out_of_scope" else "out_of_scope"
+        free = ("out_of_scope", "close")
+        kind = answer["kind"] if ids or answer["kind"] in free else "out_of_scope"
+        if kind == "close":
+            everything_accepted = False
+            lines.append(f"{answer['question']}. {CLOSE_IT}")
+            continue
         if kind == "accept":
             lines.append(f"{answer['question']}. ok")
             continue
@@ -114,7 +125,7 @@ def compose_reply(answers: list[dict[str, Any]], facts: list[str]) -> str:
     return "ok" if everything_accepted else "\n".join(lines)
 
 
-def simulated_reply(facts: str, assistant_text: str) -> str:
+def simulated_reply(facts: str, assistant_text: str, asked: list[int] | None = None) -> str:
     """The product owner's chat reply: a model picks the facts, the code writes the text."""
     known = fact_list(facts)
     numbered = "\n".join(f"{n}. {fact}" for n, fact in enumerate(known, start=1))
@@ -136,6 +147,8 @@ def simulated_reply(facts: str, assistant_text: str) -> str:
         ],
     )
     answers = data["structured_output"]["answers"]
+    if asked is not None:
+        asked.append(sum(1 for a in answers if a["kind"] != "close"))
     return compose_reply(answers, known)
 
 

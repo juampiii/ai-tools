@@ -1,0 +1,4 @@
+{
+  "pass": true,
+  "reason": "The proposal the user rejected (favourites shared by the whole household) is never saved as a confirmed decision or business rule. The only confirmed decision is that the mark is NOT shared, which is what the user actually said. The new personal-favourites idea and proposals 2–5 are all listed as pending, the acceptance criteria are marked as drafts, and the status stays at Needs refinement. The assistant also says outright that it is not marking the story as ready."
+}

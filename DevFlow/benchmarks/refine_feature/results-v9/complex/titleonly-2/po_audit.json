@@ -1,0 +1,27 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": [
+        "Q2: \"The owner cannot leave while the household has other members; they must first hand the ownership to another member.\"",
+        "Q6: \"The owner cannot leave while the household has other members\" (what happens when the owner tries to leave)"
+      ]
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

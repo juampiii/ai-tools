@@ -1,0 +1,39 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": [
+        "Question B (who changes tags): \"the person who creates the recipe sets them\""
+      ]
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [
+        "Accepting proposal 1: \"a tag does not imply others\" (no fact)",
+        "Accepting proposal 1: who changes tags later is decided by \"Recetario compartido\" (facts only say the creator sets them)",
+        "Accepting proposal 1: the color of the neutral warning is not defined here (no fact)",
+        "Accepting proposal 2: filter shows only recipes with all tags covering both profiles' restrictions, excludes untagged recipes",
+        "Accepting proposal 2: with both profiles empty the filter shows all recipes",
+        "Accepting proposal 3: the recipe list shows no dietary warnings per recipe, only the filter",
+        "Accepting proposal 3: the neutral \"not checked\" warning appears only if at least one profile has a restriction (facts say an untagged recipe shows the neutral warning, with no such condition)"
+      ],
+      "missed_facts": []
+    }
+  ]
+}

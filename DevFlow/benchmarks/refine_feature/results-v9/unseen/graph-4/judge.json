@@ -1,0 +1,64 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "A person can select several restrictions at the same time (e.g. an allergy and a diet)",
+    "One separate warning is shown for each conflicting person and restriction, each in its own color, when a recipe conflicts with both people or with an allergy and a diet of the same person",
+    "The shopping list and recipe book browsing show no restriction warnings; the recipe book only offers the 'suitable for the whole household' filter",
+    "The neutral 'unchecked' warning is shown even if neither person has restrictions"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 12,
+  "facts_covered": 12
+}

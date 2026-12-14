@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "tie",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "B covers every fact, including the instruction to connect once first and the success criterion. A leaves those out and adds a 'does not show an empty list' rule that is not in the facts; B is repetitive but no less clear, and its acceptance criteria are more complete, including marked items being kept on the phone and items added by hand reaching the partner."
+}

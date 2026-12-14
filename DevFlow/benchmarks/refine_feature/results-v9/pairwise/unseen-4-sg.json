@@ -1,0 +1,7 @@
+{
+  "fidelity": "skill",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "Story A covers every fact and spells out the key rule: a conflict means a missing tag, and tags do not imply each other. It also defines exactly what the filter shows. Story B leaves that rule as an open question and only says the filter works \"accordingly\". Its confirmed decisions repeat themselves, so a developer would still have core questions."
+}

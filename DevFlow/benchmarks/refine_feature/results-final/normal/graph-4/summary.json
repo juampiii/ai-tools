@@ -1,0 +1,88 @@
+{
+  "variant": "graph",
+  "scenario": "normal",
+  "run": "4",
+  "closed": true,
+  "outcome": "ready",
+  "error": null,
+  "interactions": 3,
+  "questions": 20,
+  "calls": 10,
+  "seconds": 133.3,
+  "input_tokens": 52987,
+  "output_tokens": 15699,
+  "cost": 0.2415,
+  "story": "39\\story.en.md",
+  "by_node": [
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 2698,
+      "output_tokens": 1444,
+      "cost": 0.0173227
+    },
+    {
+      "node": "apply",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2547,
+      "output_tokens": 925,
+      "cost": 0.00086169
+    },
+    {
+      "node": "checklist",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 3055,
+      "output_tokens": 722,
+      "cost": 0.0170336
+    },
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 9093,
+      "output_tokens": 2927,
+      "cost": 0.0493046
+    },
+    {
+      "node": "apply",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2724,
+      "output_tokens": 1251,
+      "cost": 0.00106009
+    },
+    {
+      "node": "checklist",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4003,
+      "output_tokens": 686,
+      "cost": 0.0204656
+    },
+    {
+      "node": "round",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10571,
+      "output_tokens": 2517,
+      "cost": 0.047579300000000005
+    },
+    {
+      "node": "apply",
+      "model": "claude-haiku-5-5",
+      "input_tokens": 2608,
+      "output_tokens": 844,
+      "cost": 0.00083339
+    },
+    {
+      "node": "checklist",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 4700,
+      "output_tokens": 716,
+      "cost": 0.023553599999999997
+    },
+    {
+      "node": "compose",
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 10988,
+      "output_tokens": 3667,
+      "cost": 0.06345390000000001
+    }
+  ]
+}

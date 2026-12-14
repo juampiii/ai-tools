@@ -1,0 +1,41 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 6,
+      "unsupported": [],
+      "missed_facts": [
+        "Item 4 (red and yellow together): the PO answered \"Out of scope for now\", but a fact answers it in part: \"Allergies are 'strict' (the warning is shown in red) and diets are 'preference' (the warning is shown in yellow)\"."
+      ]
+    },
+    {
+      "round": 7,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

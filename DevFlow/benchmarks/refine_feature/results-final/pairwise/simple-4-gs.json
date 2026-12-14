@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A covers every fact without adding rules and says clearly which questions are still open, while Story B adds an exclusion the facts don't contain (showing the favourite state in the regular list). B also mixes process notes (\"Round 3…\") into the story, which makes it harder for a business reader to follow."
+}

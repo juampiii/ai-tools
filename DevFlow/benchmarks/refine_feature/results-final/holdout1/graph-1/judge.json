@@ -1,0 +1,62 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": false
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "When only one person has rated a meal, the other person's rating is shown as 'not given'.",
+    "A note longer than 200 characters is 'not saved beyond the 200-character limit', which suggests the note is cut off or limited rather than rejected."
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 5,
+  "facts_total": 12,
+  "facts_covered": 11
+}

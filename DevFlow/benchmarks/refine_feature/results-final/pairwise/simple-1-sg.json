@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "B covers every fact, including the one-tap action on the recipe page and the real success measure, while A leaves those out and adds things that aren't in the facts: an empty-filter result, ranking and rating listed as out of scope, and decisions credited to \"proposals\" and \"rounds\". A is the cleaner read, since B repeats itself under Confirmed decisions and lists unanswered questions as out of scope, but B gives a developer more of what was actually decided."
+}

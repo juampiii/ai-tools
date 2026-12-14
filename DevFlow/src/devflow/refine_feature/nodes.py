@@ -10,18 +10,23 @@ from devflow.refine_feature.prompts import (
     build_story_prompt,
 )
 from devflow.refine_feature.rules import (
+    MAX_QUESTIONS,
     apply_classification,
     classify_trivial,
     confirm_proposals,
+    conflict_items,
     drop_repeated,
     exclude_all,
+    format_context,
     has_free_text,
     is_plain_ok,
     is_plain_out_of_scope,
     is_valid_story,
     normalize_questions,
+    out_of_scope_ids,
     parse_json,
     parse_numbered,
+    read_contradictions,
     render_refinement,
     uncovered_questions,
 )
@@ -29,7 +34,7 @@ from devflow.refine_feature.state import RefineState
 from devflow.shared.errors import ClientError
 from devflow.shared.llm_client import LlmClient, LlmResponse
 from devflow.shared.story_store import StoryStore
-from devflow.shared.tracker import TrackerClient
+from devflow.shared.tracker import CardDetails, TrackerClient
 
 Node = Callable[[RefineState], dict[str, Any]]
 
@@ -74,9 +79,23 @@ APPLY_SCHEMA: dict[str, Any] = {
                 },
                 "required": ["id", "status", "answer"],
             },
-        }
+        },
+        "contradictions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "decision": {"type": "integer"},
+                    "item": {"type": ["integer", "null"]},
+                    "new_statement": {"type": "string"},
+                    "explicit_change": {"type": "boolean"},
+                    "question": {"type": "string"},
+                },
+                "required": ["decision", "item", "new_statement", "explicit_change", "question"],
+            },
+        },
     },
-    "required": ["items"],
+    "required": ["items", "contradictions"],
 }
 STORY_ATTEMPTS = 2
 
@@ -134,14 +153,17 @@ def make_read_context(tracker: TrackerClient, store: StoryStore) -> Node:
             card = tracker.get_card(state["card_id"])
         except ClientError as exc:
             return {"error": str(exc)}
+        # The context helps but is not required: without it the questions are only poorer.
+        try:
+            details = tracker.get_card_details(state["card_id"])
+        except ClientError as exc:
+            details = CardDetails(warnings=(f"The context could not be read: {exc}",))
 
-        parts = [
-            f"Work item #{card.id}: {card.title} (type: {card.type}). "
-            "The tracker client gives only the title and the type."
-        ]
-        if extra := state.get("extra_context", "").strip():
-            parts.append(extra)
-        return {"card_title": card.title, "context": "\n\n".join(parts)}
+        return {
+            "card_title": card.title,
+            "context": format_context(card, details, state.get("extra_context", "")),
+            "warnings": list(details.warnings),
+        }
 
     return read_context
 
@@ -156,6 +178,12 @@ def make_round(llm: LlmClient, language: str) -> Node:
                 state.get("decisions", []),
                 state.get("out_of_scope", []),
             )
+            # The open contradictions go first and are written by the application.
+            asked = conflict_items(state.get("conflicts", []))
+            items = asked + [
+                {**item, "id": len(asked) + number}
+                for number, item in enumerate(items[: MAX_QUESTIONS - len(asked)], start=1)
+            ]
         except ClientError as exc:
             return {"error": str(exc)}
 
@@ -190,6 +218,7 @@ def human_reply(state: RefineState) -> dict[str, Any]:
         {
             "kind": "reply",
             "round": state["round_number"],
+            "warnings": state.get("warnings", []),
             "summary": state.get("summary", ""),
             "items": state.get("items", []),
         }
@@ -197,7 +226,7 @@ def human_reply(state: RefineState) -> dict[str, Any]:
     return {"reply": reply}
 
 
-def make_apply(llm: LlmClient, store: StoryStore) -> Node:
+def make_apply(llm: LlmClient, store: StoryStore, language: str = "Spanish") -> Node:
     def apply(state: RefineState) -> dict[str, Any]:
         update = interpret(state)
         if "items" not in update:
@@ -251,26 +280,67 @@ def make_apply(llm: LlmClient, store: StoryStore) -> Node:
 
         usage: list[dict[str, Any]] = []
         classified = list(entries.values())
+        raw_contradictions: object = []
         if need_model:
             try:
-                response = llm.complete(build_apply_prompt(to_ask, text), "Low", APPLY_SCHEMA)
+                # Comparing with earlier decisions needs more than the cheapest model.
+                response = llm.complete(
+                    build_apply_prompt(to_ask, text, decisions, language),
+                    "Medium" if decisions else "Low",
+                    APPLY_SCHEMA,
+                )
                 data = parse_json(response.response)
             except ClientError as exc:
                 return {"error": str(exc)}
             model_entries = data.get("items")
+            raw_contradictions = data.get("contradictions")
             if isinstance(model_entries, list):
                 classified += [
                     e for e in model_entries if not (isinstance(e, dict) and e.get("id") in entries)
                 ]
             usage.append(usage_entry("apply", response))
 
-        confirmed, exclusions, remaining = apply_classification(
-            items, classified, decisions, excluded, round_number
+        new_conflicts, changes, disputed = read_contradictions(
+            raw_contradictions, decisions, ignored_items=out_of_scope_ids(classified)
         )
+        # An answer that contradicts an earlier one is not confirmed until the user chooses.
+        classified = [
+            e for e in classified if not (isinstance(e, dict) and e.get("id") in disputed)
+        ]
+        asked = [item for item in items if "conflict" in item]
+        confirmed, exclusions, remaining = apply_classification(
+            [item for item in items if "conflict" not in item],
+            classified,
+            decisions,
+            excluded,
+            round_number,
+        )
+        answers = {
+            e["id"]: str(e.get("answer") or "").strip()
+            for e in classified
+            if isinstance(e, dict)
+            and isinstance(e.get("id"), int)
+            and e.get("status") == "answered"
+        }
+        settled: set[int] = set(changes)
+        for item in asked:
+            if answer := answers.get(item["id"]):
+                changes[item["conflict"]] = answer
+                settled.add(item["conflict"])
+            else:
+                remaining.append(item)
+        for index, decision in changes.items():
+            confirmed[index] = {**confirmed[index], "decision": decision, "round": round_number}
+        conflicts = {
+            c["decision"]: c for c in state.get("conflicts", []) if c["decision"] not in settled
+        }
+        conflicts.update({c["decision"]: c for c in new_conflicts})
+
         result: dict[str, Any] = {
             "decisions": confirmed,
             "out_of_scope": exclusions,
             "items": remaining,
+            "conflicts": list(conflicts.values()),
         }
         if usage:
             result["usage"] = usage
@@ -281,6 +351,8 @@ def make_apply(llm: LlmClient, store: StoryStore) -> Node:
 
 def make_checklist(llm: LlmClient) -> Node:
     def checklist(state: RefineState) -> dict[str, Any]:
+        if conflicts := state.get("conflicts"):
+            return {"ready": False, "missing": [c["question"] for c in conflicts]}
         blocking = [item["question"] for item in state.get("items", []) if item["blocking"]]
         if blocking:
             return {"ready": False, "missing": blocking}

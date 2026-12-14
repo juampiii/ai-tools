@@ -1,12 +1,150 @@
 # Refine-feature: LangGraph graph vs skill
 
-Status: measured in two rounds with two different simulated product owners. Branch:
-`feature/devflow-refine-feature-graph`. Date: 2026-12-11.
+Branch: `feature/devflow-refine-feature-graph`. Final evaluation: 2026-12-13, graph at commit
+`c52a28d` against the user-level `refine-feature` skill.
 
 This report compares two ways of running the business refinement of a story: the
-`refine-feature` skill used through Claude Code, and the `refine-feature` graph of
-DevFlow (see [the proposal](refine-feature-graph-proposal.md)). Everything needed to
-repeat it is in [`benchmarks/refine_feature/`](../benchmarks/refine_feature/README.md).
+`refine-feature` skill used through Claude Code, and the `refine-feature` graph of DevFlow
+(see [the proposal](refine-feature-graph-proposal.md)). Everything needed to repeat it is in
+[`benchmarks/refine_feature/`](../benchmarks/refine_feature/README.md).
+
+## Update 2026-12-14: after fixing the two defects
+
+The two defects below (contradictions and mixed languages) were fixed, and the graph also
+reads the work item, epic and sibling titles from the tracker. The graph ran again on the same
+six scenarios, four times each; the skill runs are the ones of the table further down
+([full output](../benchmarks/refine_feature/results-v9/verdict.md)).
+
+| Dimension | Graph before | Graph now | Skill | Result now |
+| --- | --- | --- | --- | --- |
+| Product owner facts in the story | 96 % | 97 % | 88 % | Graph |
+| Invented rules per story | 1.2 | 0.7 | 2.0 | Graph |
+| Contradicting reply | 0/3 | 3/3 | 3/3 | Tie |
+| Stories that mix languages | 8/24 | 0/24 | 0/24 | Tie |
+| Closed as ready | 14/24 | 8/24 | 17/24 | Skill |
+| Blind head-to-head, overall (judgements) | | 29 | 19 | Tie by the interval |
+| Clarity, testability, completeness | | | | Tie |
+| Cost per story | 0.31 $ | 0.31 $ | 0.36 $ | Tie |
+| Wait per turn | 34 s | 28 s | 30 s | Tie |
+
+Read it with these limits:
+
+- The fixes were made after seeing these scenarios, and the contradiction probe is exactly
+  what was fixed. The two holdout scenarios have now been used once too.
+- The graph's advantage in coverage was a tie before with almost the same value, and it is a
+  tie again without the runs where the product owner gave a wrong answer. The advantage in
+  invented rules holds in that case.
+- Fewer runs close as ready. Most graph runs that do not close spend the six rounds and end
+  with one or two new edge-case questions of the checklist. The cause of the drop from 14 to
+  8 was not isolated.
+- One run showed false contradictions: "out of scope" answers were read as contradicting
+  three decisions. It is fixed and tested; only the contradiction probes were run again after
+  that change (3/3).
+
+**What the tracker context adds.** The fixed graph was also run with only the title of the
+work item. Coverage (96 % against 97 %) and invented rules (0.5 against 0.7) did not change
+measurably, and the context made each story cost 27 % more and take 32 s longer. The test is
+weak for this question: the epic of each scenario is a few lines, and the simulated product
+owner answers every question it has facts for.
+
+## Verdict before the fixes
+
+**No: the graph is not better than the skill in every sense.** By the criteria fixed before
+the run, it wins on one measure (fewer invented rules, and that win is fragile), loses on
+contradictions and waiting time, and ties on the rest. The skill also does things that the
+graph does not do at all.
+
+| Dimension | Graph | Skill | Result |
+| --- | --- | --- | --- |
+| Invented rules per story | 1.2 | 2.0 | Graph (fragile, see below) |
+| Product owner facts in the story | 96 % | 88 % | Tie (interval starts at zero) |
+| Clarity / testable / complete (1-5) | 4.2 / 3.9 / 4.2 | 4.3 / 4.0 / 4.0 | Tie |
+| Blind head-to-head, overall | | | Tie |
+| Cost per story | 0.31 $ | 0.36 $ | Tie |
+| Total time per story | 170 s | 156 s | Tie |
+| Wait per turn | 34 s | 30 s | Skill |
+| Replies / questions asked of the user | 4.0 / 19 | 4.1 / 17 | Tie |
+| Closed as ready | 14/24 | 17/24 | Tie (new scenarios: 3/8 against 7/8, skill) |
+| Partial reply, then stop | 3/3 | 3/3 | Tie |
+| Rejected proposal | 3/3 | 3/3 | Tie |
+| **Contradicting reply** | **0/3** | **3/3** | **Skill** |
+
+## How it was measured
+
+- Six scenarios, four runs per cell: 48 runs, plus 18 behaviour probes. `holdout1` (#52, meal
+  history) and `holdout2` (#47, offline shopping list) were written by a model that never saw
+  the graph. The other four had been used while the graph was developed.
+- Equal conditions: same simulated product owner, up to six replies each, Spanish
+  conversation and English story, both get a "yes" when they ask to close, and the skill gets
+  a final "close now" when its replies run out (the graph closes by itself).
+- A variant wins a measure only if the 95 % paired bootstrap interval of the difference does
+  not include zero ([criteria](../benchmarks/refine_feature/results-final/criteria.md)). All
+  numbers are in [verdict.md](../benchmarks/refine_feature/results-final/verdict.md).
+- Judges are Opus and do not know which variant wrote a story. The head-to-head judges every
+  pair twice, swapping the order (48 judgements).
+
+## Where each one is better
+
+**Contradictions (the clearest difference).** The user first says that favourites are shared
+and then that each person has their own. The skill asked which one wins, three times out of
+three. The graph kept the first answer without saying so in two runs; in the third it asked,
+but saved both answers as confirmed decisions. This is a defect of the graph.
+
+**Head-to-head by criterion.** The graph is preferred on fidelity (+0.42 on a scale from -1
+to +1) and the skill on clarity (-0.42). Both intervals include zero, so they are trends.
+`usefulness` and `overall` are even, and vary a lot by scenario: the graph took every
+judgement of `holdout1`, the skill most of `holdout2`, `normal` and `complex`.
+
+**Language.** 8 of the 24 graph stories are in English with their open questions in Spanish.
+No skill story mixes languages. This is a second defect of the graph.
+
+**Capabilities that the benchmark does not measure** (from the code and the skill, not run):
+
+| | Skill | Graph |
+| --- | --- | --- |
+| Reads the work item, parent epic and wiki | Yes | Title and type only when evaluated (see note) |
+| Resumes a stopped refinement | Yes, from the saved document | No (no persistent checkpointer) |
+| Story branch, commit, pull request, publishing to the work item | Yes | No |
+| Story in other languages | Yes | English only |
+| Rules enforced in code and covered by tests | No | Yes |
+| Cost and tokens per step | No | Yes |
+
+Note: after this evaluation the graph learned to read from the tracker the description of the
+work item, its parent (epic) and the titles of the sibling items. It still does not read the
+wiki (use `--context-file`). The numbers above do not change: in the benchmark both variants
+received the same context.
+
+## How far to trust it
+
+- **The product owner was still wrong sometimes**, mostly in skill runs: 12 unsupported
+  statements in 5 skill runs against 1 in 1 graph run. Accepted proposals count as invented
+  rules of the story. Without the 6 pairs with a wrong answer, the invented difference is
+  -0.89 with an interval that includes zero; also without the 2 pairs where it missed three
+  or more facts, it is -1.25 and does not. Coverage goes the other way: in those two subsets
+  the graph's advantage (about 9 points) does clear zero. These subsets were chosen after
+  seeing the data ([sensitivity.py](../benchmarks/refine_feature/sensitivity.py)).
+- **"Ready" leans slightly to the skill**: in 3 skill runs the product owner answered "close
+  it and mark it ready", and 2 ended as ready. The graph never marks a story with gaps as ready.
+- Four runs and six scenarios. Product owner and judges are models of the same family as the
+  variants, and no story was checked by a person.
+- The skill ran without tracker or shell access, in a temporary folder outside git. Its
+  transcripts show no access to the facts or the results.
+- Costs are at list price.
+
+## Recommendation
+
+1. Keep the skill as the daily tool.
+2. Before offering the graph as an alternative, fix the two defects: detect contradictions,
+   and write the open questions in the language of the story.
+3. After that, the graph needs a persistent checkpointer and the wiki to do the same
+   job. Without them it is a learning project with good rules in code, not a replacement.
+
+---
+
+# History: earlier rounds (superseded)
+
+The rounds below compared the two variants under unequal conditions. Keep them for the
+history of the graph, not as evidence.
 
 ## Summary
 
@@ -284,13 +422,3 @@ and the product owner does not volunteer.
 - The questions of each run are kept only from `graph-v4` on (`log.json`); the causes given
   for the earlier versions were inferred from the final documents.
 - Costs are at list price and depend on the models of the day.
-
-## Recommendation
-
-1. Do not choose the graph for cost: on average it costs the same as the skill.
-2. The graph is worth it for what the skill cannot give: rules in code and, once it has a
-   persistent checkpointer (not built yet), a flow that can pause for days.
-3. Before claiming better coverage: give both variants the same budget and a close question
-   the product owner can answer, run more than three runs per cell, and check stories by hand.
-4. To lower the cost, try a lower maximum of rounds, and ask the user once, at the start,
-   for the points they already know.

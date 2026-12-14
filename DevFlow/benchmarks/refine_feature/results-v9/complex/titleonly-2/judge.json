@@ -1,0 +1,65 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    },
+    {
+      "id": 13,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "When a member is removed by the owner, the recipes they created stay in the household (the facts only confirm this for members who leave; the success goal only implies it)"
+  ],
+  "technical": false,
+  "clarity": 3,
+  "testable": 3,
+  "complete": 4,
+  "facts_total": 13,
+  "facts_covered": 13
+}

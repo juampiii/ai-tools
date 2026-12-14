@@ -1,0 +1,17 @@
+[
+  {
+    "round": 1,
+    "questions": "1. ¿Quién puede marcar una receta como favorita: tanto la persona titular como su pareja, con los mismos permisos? | proposal: Tanto la persona titular como su pareja pueden marcar recetas como favoritas.\n2. ¿Las favoritas son una única lista compartida por el hogar o cada persona tiene las suyas, que la otra no ve? | proposal: none\n3. ¿Qué debe poder hacer exactamente cada persona con las favoritas? Por ejemplo, marcar y desmarcar una receta, ver solo sus favoritas, o ambas cosas. | proposal: none\n4. ¿Qué beneficio buscan al marcar una receta como favorita? Por ejemplo, encontrarla más rápido, o elegirla con más facilidad al planificar el menú semanal. | proposal: none\n5. ¿Cómo sabrán el hogar y el equipo de producto que la función cumple su objetivo? ¿Qué resultado concreto se debe poder comprobar? | proposal: none\n6. ¿Qué entra en el alcance de esta historia? ¿Solo marcar recetas del recetario compartido, o también usar las favoritas al planificar el menú? ¿Qué queda fuera? | proposal: none",
+    "reply": "1. ok\n2. Favourites belong to the household: if one person marks a recipe, both see it as favourite.\n3. Either person can mark and unmark a recipe from the recipe page, with one tap. The recipe list can be filtered to show only favourites.\n4. Success is: they find the recipes they cook most without scrolling the whole book. Favourites do not change the weekly menu or the shopping list.\n5. Success is: they find the recipes they cook most without scrolling the whole book.\n6. Either person can mark and unmark a recipe from the recipe page, with one tap. The recipe list can be filtered to show only favourites. Favourites do not change the weekly menu or the shopping list."
+  },
+  {
+    "round": 2,
+    "questions": "1. ¿Hay un número máximo de recetas favoritas, o se puede marcar como favorita cualquier cantidad de recetas del recetario? | proposal: none\n2. ¿Qué pasa con la marca de favorita cuando se edita una receta? Y cuando se elimina una receta, ¿desaparece también de las favoritas? | proposal: none\n3. Si la pareja deja el hogar o el hogar se deshace, ¿qué ocurre con las recetas favoritas? ¿Se conservan para la persona titular? | proposal: none\n4. Si no se puede marcar o desmarcar una receta (por un fallo, o porque la otra persona la acaba de eliminar), ¿qué debe ver la persona usuaria? | proposal: none\n5. Si las dos personas marcan o desmarcan la misma receta a la vez, ¿qué resultado debe verse? Y al filtrar por favoritas cuando no hay ninguna, ¿qué se debe mostrar? | proposal: none",
+    "reply": "1. There is no limit to the number of favourites.\n2. If a recipe is deleted, it disappears from the favourites too.\n3. Out of scope for now.\n4. Out of scope for now.\n5. Out of scope for now."
+  },
+  {
+    "round": 3,
+    "questions": "1. ¿Qué pasa con la marca de favorita cuando alguien edita una receta (por ejemplo, cambia su nombre o sus ingredientes)? ¿Se conserva siempre como favorita? | proposal: none",
+    "reply": "1. Out of scope for now."
+  }
+]

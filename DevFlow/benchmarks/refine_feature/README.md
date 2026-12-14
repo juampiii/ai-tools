@@ -19,3 +19,19 @@ uv run python benchmarks/refine_feature/aggregate.py     # Markdown tables
   owner knows) and `scenario.json`.
 - `run_graph.py` and `run_skill.py <scenario> <run>`: one run of each variant.
 - `results/<scenario>/<variant>-<run>/`: `summary.json`, the generated story and `judge.json`.
+
+## Final evaluation
+
+The last comparison adds two scenarios written without seeing the graph, a blind head-to-head,
+probes of the behaviour rules and a paired bootstrap. Its results are in `results-final/`.
+
+```powershell
+$env:BENCH_RESULTS = "$PWD\benchmarks\refine_feature\results-final"
+uv run python benchmarks/refine_feature/run_all.py 4 4     # skips finished runs
+uv run python benchmarks/refine_feature/probes.py 3 4
+uv run python benchmarks/refine_feature/judge.py
+uv run python benchmarks/refine_feature/pairwise.py
+uv run python benchmarks/refine_feature/audit_po.py
+uv run python benchmarks/refine_feature/verdict.py
+uv run python benchmarks/refine_feature/sensitivity.py
+```

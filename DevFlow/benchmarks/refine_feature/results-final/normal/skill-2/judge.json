@@ -1,0 +1,49 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Business rule: ingredients are treated as the same only when their names are identical as written, with the matching edge-case criterion that names differing only in upper/lower case or accents are not combined"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 5,
+  "facts_total": 9,
+  "facts_covered": 9
+}

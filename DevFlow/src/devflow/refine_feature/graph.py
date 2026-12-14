@@ -39,7 +39,7 @@ def build_graph(
     builder.add_node("round", make_round(llm, language))
     builder.add_node("save_progress", make_save_progress(store))
     builder.add_node("human_reply", human_reply)
-    builder.add_node("apply", make_apply(llm, store))
+    builder.add_node("apply", make_apply(llm, store, language))
     builder.add_node("checklist", make_checklist(llm))
     builder.add_node("confirm_close", confirm_close)
     builder.add_node("compose", make_compose(llm, store))

@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A covers every fact, including that past entries stay in the history after their recipe is deleted, while Story B leaves that rule out and says how today's date is handled is undefined. Story B is cleaner and less repetitive, but these gaps leave a developer with more open questions than Story A's duplicated rules do."
+}

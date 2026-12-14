@@ -1,0 +1,66 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    },
+    {
+      "id": 10,
+      "covered": true
+    },
+    {
+      "id": 11,
+      "covered": true
+    },
+    {
+      "id": 12,
+      "covered": true
+    },
+    {
+      "id": 13,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Managing access means revoking access only (\"Access is managed only by revoking it\" / \"Revoking access only\" listed as a confirmed decision)",
+    "Recipes created by a member who is removed (not only one who leaves) stay in the household"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 3,
+  "complete": 4,
+  "facts_total": 13,
+  "facts_covered": 13
+}

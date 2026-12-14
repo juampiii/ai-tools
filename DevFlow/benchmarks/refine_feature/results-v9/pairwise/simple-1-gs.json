@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A covers every fact, including the one-tap control on the recipe page and the exact success measure, while B leaves out the one-tap rule, changes \"cook most\" to \"like most\", and adds an empty-filter result and rating/ordering decisions that the facts never mention. A also names the open edge cases (failure, simultaneous edits, empty filter, renaming) so a developer can plan around them, even though it lists them under out of scope instead of open questions."
+}

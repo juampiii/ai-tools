@@ -1,0 +1,22 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": [
+        "Q1: \"An ingredient without quantity ('sal al gusto') appears once, without a number.\" Equal ingredients are added up in one line when the unit is the same.",
+        "Q2: \"The list covers every recipe of the whole planned week.\""
+      ]
+    }
+  ]
+}

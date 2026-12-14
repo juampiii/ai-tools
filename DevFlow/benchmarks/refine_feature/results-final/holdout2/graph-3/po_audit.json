@@ -1,0 +1,31 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": [
+        "Q1 answered \"Out of scope\", but the fact \"nothing marked is lost\" (and changes made offline are kept and sent automatically on reconnection) answers whether marked items are kept."
+      ]
+    }
+  ]
+}

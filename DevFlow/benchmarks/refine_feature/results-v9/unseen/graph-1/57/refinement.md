@@ -1,0 +1,32 @@
+# Refinement of #57: Record dietary restrictions per person and warn about conflicting recipes
+
+**Status:** Needs refinement
+**Round:** 6
+
+## Confirmed decisions
+
+- ¿Quién puede registrar y modificar las restricciones alimentarias de cada persona: cada una solo las suyas, o cualquiera de las dos puede editar las de ambas? -> Cada persona del hogar tiene su propio perfil de restricciones alimentarias y solo puede editar el suyo. (round 1)
+- ¿Qué tipos de restricción se deben poder registrar por persona? -> Se pueden registrar alergias y dietas para cada persona. (round 1)
+- ¿Cuál es el beneficio principal que se busca con esta función? -> Que nadie cocine una receta que no puede comer sin haber sido avisado antes. Si una receta añadida al menú semanal entra en conflicto con el perfil de cualquiera de las dos personas, el usuario ve un aviso que nombra a la persona y la restricción; la receta puede añadirse igualmente, porque el aviso nunca bloquea. (round 1)
+- ¿En qué momentos debe aparecer el aviso de conflicto: al consultar una receta del libro de recetas compartido, al añadirla al menú semanal, o en ambos? -> En el momento de añadir una receta al menú semanal: si entra en conflicto con el perfil de cualquiera de las dos personas, se muestra un aviso que nombra a la persona y la restricción (el aviso nunca bloquea). Además, la lista de recetas puede filtrarse por «apta para todos en el hogar». (round 1)
+- Ante una receta en conflicto, ¿el sistema solo avisa y deja continuar, o debe impedir añadirla al menú? -> Solo avisa y deja continuar: el aviso nunca bloquea, así que la receta puede añadirse igualmente al menú semanal. (round 1)
+- ¿Cómo se decide que una receta entra en conflicto con la restricción de una persona? Por ejemplo, ¿según lo que la persona que guarda la receta indique en ella, o de otra manera? -> Una receta lleva etiquetas con las restricciones que respeta, y las define la persona que crea la receta. Una receta sin etiquetas se considera «no comprobada» y muestra un aviso neutro indicando que no se ha comprobado. Detectar restricciones a partir de los ingredientes queda fuera del alcance: solo cuentan las etiquetas. (round 1)
+- ¿Cómo sabrán las personas usuarias que la función cumple su objetivo? Indica qué debería poder comprobarse, por ejemplo, que al planificar el menú se ve qué recetas no convienen y a quién. -> Que nadie cocine una receta que no puede comer sin haber sido avisado antes. Al añadir al menú semanal una receta en conflicto con el perfil de cualquiera de las dos personas, el usuario ve un aviso que nombra a la persona y la restricción, y la receta puede añadirse igualmente. (round 1)
+- ¿Qué queda dentro y fuera del alcance de este elemento? Por ejemplo, ¿se avisa también en la lista de la compra (#39), o solo en el libro de recetas y el menú semanal? -> Dentro del alcance: perfiles con restricciones elegidas de una lista fija (vegetariana, vegana, sin gluten, sin lactosa, alergia a frutos secos y alergia a marisco). Fuera del alcance: el texto libre, detectar restricciones a partir de los ingredientes (solo cuentan las etiquetas) y los invitados o las comidas con personas ajenas al hogar. (round 1)
+- ¿Una persona puede tener varias restricciones a la vez (por ejemplo, sin gluten y alergia a marisco)? ¿Las etiquetas de las recetas usan la misma lista fija de seis restricciones? -> Cada persona puede registrar varias restricciones de la lista fija de seis, y las etiquetas de las recetas usan esa misma lista. (round 2)
+- Si una persona cambia su perfil, o se cambian las etiquetas de una receta que ya está en el menú semanal, ¿se avisa de nuevo o el aviso solo aparece al añadir la receta? ¿Quién puede modificar las etiquetas de una receta ya creada: solo quien la creó o cualquiera de las dos personas? -> Cuando se cambia un perfil, los avisos del menú actual se recalculan la próxima vez que se abre el menú; los menús ya planificados no se modifican. (round 2)
+- Si una persona no ha registrado ninguna restricción, ¿nunca se avisa por ella? Si una receta entra en conflicto con ambas personas o con varias restricciones de una, ¿se muestran todos los avisos? -> Al añadir una receta al menú semanal, si entra en conflicto con el perfil de cualquiera de las dos personas, se muestra un aviso que nombra a la persona y la restricción; la receta puede añadirse igualmente (el aviso nunca bloquea). Un perfil nuevo está vacío, por lo que no produce avisos. (round 2)
+- Una receta sin etiquetas muestra un aviso neutro de «no comprobada»: ¿aparece siempre al añadirla al menú? ¿Esas recetas aparecen o no en el filtro «apta para todos en el hogar»? -> Una receta sin etiquetas cuenta como «no comprobada» y muestra un aviso neutro indicando que no se ha comprobado. Al añadir una receta al menú semanal, si entra en conflicto con el perfil de cualquiera de las dos personas, se muestra un aviso que nombra a la persona y la restricción; la receta puede añadirse igualmente (el aviso nunca bloquea). (round 2)
+- ¿Debe mostrarse algún aviso en la lista de la compra (#39) o al consultar una receta del libro de recetas, o esos casos quedan fuera de este elemento? -> Quedan fuera. Solo hay aviso al añadir la receta al menú semanal, además del filtro en la lista de recetas. (round 2)
+
+## Out of scope (chosen by the user)
+
+- ¿Una receta etiquetada como vegana cuenta también como apta para vegetarianos y sin lactosa, o cada etiqueta se marca por separado? (round 2)
+- Si una persona deja el hogar o se elimina su perfil, ¿se conservan o se borran sus restricciones y las etiquetas de las recetas que creó? (round 2)
+- Si las etiquetas de una receta cambian cuando ya está en el menú semanal, ¿el aviso de esa receta se actualiza o se mantiene como estaba al añadirla? (round 3)
+- ¿Las recetas sin etiquetas («no comprobadas») aparecen o no en el filtro «apta para todos en el hogar»? (round 3)
+- Una vez creada una receta, ¿quién puede cambiar sus etiquetas de restricciones: solo la persona que la creó o cualquiera de las dos personas del hogar? (round 5)
+
+## Pending proposals and open questions
+
+1. [blocking] Cuando una receta añadida al menú semanal entra en conflicto con las dos personas, o con varias restricciones de una misma persona, ¿se muestran todos los avisos por separado, cada uno con la persona y la restricción? Proposal, pending confirmation: Se muestra un aviso por cada conflicto, cada uno nombrando a la persona y la restricción afectada, y la receta puede añadirse igualmente.

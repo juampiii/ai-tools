@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "tie",
+  "usefulness": "skill",
+  "overall": "graph",
+  "reason": "Story A adds rules the facts do not support: on regeneration, items not yet bought are replaced, bought items are not duplicated, and only the quantity still needed is shown. B follows the facts more closely, though it leaves out that stock at home is not subtracted and marks several undecided points as out of scope, while A's fuller regeneration rules would leave a developer with fewer questions."
+}

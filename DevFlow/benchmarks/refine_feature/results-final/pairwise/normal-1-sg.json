@@ -1,0 +1,7 @@
+{
+  "fidelity": "skill",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "Story B adds rules that are not in the facts, such as adding up a repeated recipe, not listing a bought ingredient again, and two people generating at the same time; it also repeats itself and asks its open question in Spanish. Story A has one rule that is not in the facts (no scaling by servings) but keeps everything else as undefined or out of scope, and its concrete examples give a developer clear criteria to test against."
+}

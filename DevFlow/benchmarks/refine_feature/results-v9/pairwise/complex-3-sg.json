@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "B states the facts more fully, including that the creator is the owner and the success criterion, and is cleaner to read, but it pushes key behaviours (the 6-person limit error, expired or invalid links, non-owner attempts) out of scope and lists odd items such as \"defining the main benefit\". A clutters the story with refinement-round notes, but its acceptance criteria cover those error cases and it flags the remaining gaps as open questions, so a developer could plan from it more easily."
+}

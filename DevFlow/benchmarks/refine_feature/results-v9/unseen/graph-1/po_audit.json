@@ -1,0 +1,43 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q2 (types of restriction): the PO only said \"ok\" and left out \"restrictions chosen from a fixed list: vegetarian, vegan, gluten-free, lactose-free, nut allergy and shellfish allergy\"",
+        "Q2: left out \"Allergies are 'strict' (red) and diets are 'preference' (yellow)\""
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [
+        "Q1 \"ok\": accepts that each person can register several restrictions and that recipe tags use the same fixed list of six. The facts only give the fixed list for profiles. They say nothing about several restrictions per person or that tags use the same list."
+      ],
+      "missed_facts": [
+        "Q3 (who modifies a recipe's tags): left out \"the person who creates the recipe sets them\""
+      ]
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 5,
+      "unsupported": [],
+      "missed_facts": [
+        "Q1 (who changes a recipe's tags): answered \"Out of scope\", but the facts say \"the person who creates the recipe sets them\""
+      ]
+    },
+    {
+      "round": 6,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

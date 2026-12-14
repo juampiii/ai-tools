@@ -52,7 +52,7 @@ def numbered_facts(facts: str) -> list[str]:
 
 
 def main() -> None:
-    llm = ClaudeCliLlmClient()
+    llm = ClaudeCliLlmClient(timeout=600)
     for summary_path in sorted(RESULTS.glob("*/*/summary.json")):
         folder = summary_path.parent
         judge_path = folder / "judge.json"
@@ -68,7 +68,7 @@ def main() -> None:
             f"{RUBRIC}\n# Context\n{scenario['context']}\n\n# Facts\n{listing}\n\n"
             f"# Story\n{story}\n\nAnswer with JSON only."
         )
-        response = llm.complete(prompt, "Medium", SCHEMA)
+        response = llm.complete(prompt, "VeryHigh", SCHEMA)
         data = json.loads(response.response)
         covered = sum(1 for f in data["facts"] if f["covered"])
         data["facts_total"] = len(facts)

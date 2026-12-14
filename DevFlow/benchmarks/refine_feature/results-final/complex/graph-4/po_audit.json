@@ -1,0 +1,21 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q4 (benefit): \"Members and the owner see the same recipes, menu and shopping list\" / \"Success is: a new person can join with one link and the household can change without losing recipes\" were not given; the PO said \"Out of scope for now.\""
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    }
+  ]
+}

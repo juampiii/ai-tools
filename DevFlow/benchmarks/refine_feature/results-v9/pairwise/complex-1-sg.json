@@ -1,0 +1,7 @@
+{
+  "fidelity": "tie",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "Both stories cover all the facts without inventing rules, so they tie on fidelity. A wins on clarity and usefulness: its acceptance criteria can be tested (for example \"the link stops working\" and \"a seventh person cannot join\", where B's 6-person criterion is circular), and its gaps are listed as explicit exclusions, while B leaves the ownership handover open and marks the story \"Needs refinement\"."
+}

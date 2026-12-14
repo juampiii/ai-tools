@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A adds rules that aren't in the facts: no scaling, exact-name matching such as \"tomate\" vs \"tomates\", and keeping the list unchanged until regenerated. Story B sticks closer to the facts, lists what is out of scope and flags the open regeneration questions, though A is tighter and repeats itself less."
+}

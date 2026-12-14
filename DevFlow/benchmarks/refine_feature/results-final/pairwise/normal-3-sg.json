@@ -1,0 +1,7 @@
+{
+  "fidelity": "skill",
+  "clarity": "skill",
+  "usefulness": "tie",
+  "overall": "skill",
+  "reason": "A covers every fact, though it adds no-scaling and exact-name matching rules; B leaves out that home stock is not subtracted and adds unconfirmed rules about how regeneration and recipe edits behave. A is also tighter and has concrete examples, while B repeats its rules and its extra acceptance criteria only roughly offset A's clearer examples."
+}

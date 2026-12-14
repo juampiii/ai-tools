@@ -13,7 +13,11 @@ from pathlib import Path
 
 from common import RESULTS, claude, load_scenario, simulated_reply, token_counts, write_summary
 
-MAX_TURNS = 6
+MAX_REPLIES = 6  # the same budget as the six rounds of the graph
+CLOSE_NOW = (
+    "Quiero parar aquí: guarda ya la historia final con lo confirmado y deja lo demás como "
+    "preguntas abiertas."
+)
 SKILL_FLAGS = [
     "--model",
     "sonnet",
@@ -27,6 +31,7 @@ SKILL_FLAGS = [
 def first_prompt(scenario: dict) -> str:
     return (
         f"/refine-feature {scenario['card_id']} {scenario['title']}\n\n"
+        "Háblame en español y escribe la historia en inglés.\n\n"
         "Notes for this run: the repository does not use story branches, so save in the "
         "current folder (docs/stories). Run only the refinement; do not commit, push or open "
         "pull requests. There is no tracker access; this is the tracker information:\n\n"
@@ -54,7 +59,9 @@ def main(scenario_name: str, run: str) -> None:
     prompt = first_prompt(scenario)
     started = time.time()
     closed = False
-    for turn in range(1, MAX_TURNS + 1):
+    asked: list[int] = []
+    replies = 0
+    for turn in range(1, MAX_REPLIES + 3):
         extra = SKILL_FLAGS + (["--resume", session_id] if session_id else [])
         data = claude(prompt, work, extra)
         session_id = data["session_id"]
@@ -72,10 +79,17 @@ def main(scenario_name: str, run: str) -> None:
         if story and "Ready for technical planning" in story.read_text(encoding="utf-8"):
             closed = True
             break
-        if turn < MAX_TURNS:
-            question = str(data.get("result", ""))
-            prompt = simulated_reply(scenario["facts"], question)
-            log.append({"round": turn, "questions": question, "reply": prompt})
+        if turn == MAX_REPLIES + 2:
+            break
+        question = str(data.get("result", ""))
+        if replies < MAX_REPLIES:
+            prompt = simulated_reply(scenario["facts"], question, asked)
+            replies += 1
+        elif prompt != CLOSE_NOW:
+            prompt = CLOSE_NOW
+        else:
+            break
+        log.append({"round": turn, "questions": question, "reply": prompt})
 
     if (work / "docs").exists():
         shutil.copytree(work / "docs", out / "docs")
@@ -89,7 +103,8 @@ def main(scenario_name: str, run: str) -> None:
             "scenario": scenario_name,
             "run": run,
             "closed": closed,
-            "interactions": len(turns) - 1 if closed else len(turns),
+            "interactions": replies,
+            "questions": sum(asked),
             "calls": len(turns),
             "seconds": round(time.time() - started, 1),
             "input_tokens": sum(t["input_tokens"] for t in turns),

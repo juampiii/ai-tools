@@ -1,0 +1,7 @@
+{
+  "fidelity": "tie",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "B states the success goal and the exact never-loaded message more faithfully, but it adds an edge case (offline changes survive the partner deleting, clearing or regenerating the list) that contradicts its own out-of-scope list, and it treats unmarking inconsistently. A is internally consistent and ready to plan from; it only leaves out \"connect once first\" and the stated success goal."
+}

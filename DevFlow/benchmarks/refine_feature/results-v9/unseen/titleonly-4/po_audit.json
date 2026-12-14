@@ -1,0 +1,28 @@
+{
+  "replies": [
+    {
+      "round": 1,
+      "unsupported": [],
+      "missed_facts": [
+        "Q7 (scope): \"The recipe list can be filtered by 'suitable for everyone in the household'\" is in scope and was not mentioned."
+      ]
+    },
+    {
+      "round": 2,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 3,
+      "unsupported": [],
+      "missed_facts": []
+    },
+    {
+      "round": 4,
+      "unsupported": [],
+      "missed_facts": [
+        "Q2: \"When a profile changes, the warnings of the current menu are recalculated the next time the menu is opened; menus already planned are not changed.\" The PO answered \"Out of scope for now\" instead of giving this fact."
+      ]
+    }
+  ]
+}

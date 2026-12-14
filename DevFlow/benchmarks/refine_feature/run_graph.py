@@ -17,7 +17,7 @@ from langgraph.types import Command
 from devflow.refine_feature.graph import build_graph
 from devflow.shared.claude_cli_client import ClaudeCliLlmClient
 from devflow.shared.story_store import FileStoryStore
-from devflow.shared.tracker import Card
+from devflow.shared.tracker import Card, CardDetails
 
 MAX_INTERRUPTS = 12
 
@@ -28,6 +28,10 @@ class StaticTracker:
 
     def get_card(self, card_id: int) -> Card:
         return Card(id=card_id, title=self._title, type="Issue")
+
+    def get_card_details(self, card_id: int) -> CardDetails:
+        # The scenarios give the tracker context as extra text, the same as to the skill.
+        return CardDetails()
 
 
 def main(scenario_name: str, run: str, label: str = "graph") -> None:
@@ -47,13 +51,15 @@ def main(scenario_name: str, run: str, label: str = "graph") -> None:
     result = graph.invoke(
         {
             "card_id": scenario["card_id"],
-            "extra_context": scenario["context"],
+            # "titleonly" measures the graph with nothing but the title of the work item.
+            "extra_context": "" if label.startswith("titleonly") else scenario["context"],
             "overwrite": True,
         },
         config,
     )
 
     replies = 0
+    asked: list[int] = []
     log: list[dict] = []
     for _ in range(MAX_INTERRUPTS):
         if "__interrupt__" not in result:
@@ -66,7 +72,7 @@ def main(scenario_name: str, run: str, label: str = "graph") -> None:
             f"{i['id']}. {i['question']} | proposal: {i['proposal'] or 'none'}"
             for i in payload["items"]
         )
-        text = simulated_reply(scenario["facts"], listing)
+        text = simulated_reply(scenario["facts"], listing, asked)
         log.append({"round": payload["round"], "questions": listing, "reply": text})
         replies += 1
         result = graph.invoke(Command(resume={"action": "reply", "text": text}), config)
@@ -84,6 +90,7 @@ def main(scenario_name: str, run: str, label: str = "graph") -> None:
             "outcome": result.get("outcome"),
             "error": result.get("error"),
             "interactions": replies,
+            "questions": sum(asked),
             "calls": len(usage),
             "seconds": round(time.time() - started, 1),
             "input_tokens": sum(u["input_tokens"] for u in usage),

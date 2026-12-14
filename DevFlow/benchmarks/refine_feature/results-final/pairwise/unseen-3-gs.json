@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Both stories go beyond the facts. A narrows recalculation to the current week, while B adds more rules that the facts don't support: the \"not checked\" warning appears only when someone has a restriction, tags never imply each other, and several extra out-of-scope items. A is also cleaner and ready to plan, while B is cluttered with round-by-round history and leaves the story blocked on open questions."
+}

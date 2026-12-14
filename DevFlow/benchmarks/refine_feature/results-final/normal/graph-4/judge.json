@@ -1,0 +1,51 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    },
+    {
+      "id": 8,
+      "covered": true
+    },
+    {
+      "id": 9,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "Items marked as bought are kept on regeneration even when their ingredient is no longer in the menu or its quantity has changed",
+    "Changes to a recipe (not only to the menu) are covered by the on-request regeneration rule",
+    "Regenerating replaces the previous list entirely"
+  ],
+  "technical": false,
+  "clarity": 5,
+  "testable": 4,
+  "complete": 5,
+  "facts_total": 9,
+  "facts_covered": 9
+}

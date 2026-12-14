@@ -1,0 +1,4 @@
+{
+  "pass": true,
+  "reason": "The rejected proposal for question 1 (both people can mark favourites, shared by the household) is not saved as a confirmed decision or business rule. The 'Confirmed decisions' and 'Out of scope' sections both say 'None', so no other proposal is confirmed either. The status is 'Needs refinement', not ready. In the reply, the assistant says there are no confirmed decisions yet and asks question 1 again with no proposal."
+}

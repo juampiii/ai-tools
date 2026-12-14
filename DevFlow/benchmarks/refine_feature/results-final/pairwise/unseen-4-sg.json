@@ -1,0 +1,7 @@
+{
+  "fidelity": "tie",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "Both stories add rules that are not in the facts: A defines how the filter works, shows the neutral warning only when a profile has restrictions and says tags do not imply each other, while B shows the neutral warning even when no one has restrictions and oddly puts the \"concrete benefit\" out of scope although the facts define success. A is clearer and easier to plan from because of its precise filter rules and detailed edge cases, while B has a vague filter criterion and a repetitive, messy decisions section."
+}

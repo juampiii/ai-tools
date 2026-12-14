@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "skill",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story A adds rules that are not in the facts: no implication between restrictions, no \"not checked\" warning when no one has restrictions, and the untagged-recipe warning only when someone has a restriction. It also leaves the filter and coexisting warnings as blocking questions, while B stays closer to the facts, covers them and is ready to plan, even though its confirmed decisions repeat each other and its filter criterion is vague."
+}

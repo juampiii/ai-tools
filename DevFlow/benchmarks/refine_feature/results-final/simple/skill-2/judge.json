@@ -1,0 +1,44 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": false
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": false
+    }
+  ],
+  "invented": [
+    "Marking a recipe that is already a favourite again leaves it as a single favourite (idempotent marking)",
+    "Purpose stated as finding the recipes they 'like most', which differs from the confirmed goal of finding the recipes they cook most without scrolling the whole book",
+    "Any effect of favourites on the menu or shopping list is said to belong to 'Plan the weekly menu' (not supported)",
+    "Dependency: favourites apply only to recipes in the household's recipe book from 'Shared recipe book'"
+  ],
+  "technical": false,
+  "clarity": 4,
+  "testable": 4,
+  "complete": 3,
+  "facts_total": 7,
+  "facts_covered": 5
+}

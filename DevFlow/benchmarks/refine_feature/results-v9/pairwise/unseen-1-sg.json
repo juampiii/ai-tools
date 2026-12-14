@@ -1,0 +1,7 @@
+{
+  "fidelity": "tie",
+  "clarity": "skill",
+  "usefulness": "skill",
+  "overall": "skill",
+  "reason": "Story A covers the strict red and preference yellow warnings, which B leaves out entirely, but A adds rules the facts don't state (no \"not checked\" warning when no one has restrictions, no implication between restrictions), narrows \"already planned menus\" to \"past weeks\" and drops guests from out of scope, so fidelity is a tie. A is still the better backlog item: its rules are numbered and specific, its acceptance criteria can be tested and its open questions are concrete, while B's confirmed decisions repeat themselves and its criteria are vague."
+}

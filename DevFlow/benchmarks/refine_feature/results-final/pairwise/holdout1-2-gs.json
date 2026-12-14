@@ -1,0 +1,7 @@
+{
+  "fidelity": "graph",
+  "clarity": "graph",
+  "usefulness": "graph",
+  "overall": "graph",
+  "reason": "Story B leaves out the rule that past entries keep their recipe name after the recipe is deleted. It also adds rules that are not in the facts, such as one person being unable to change the other's note, and it includes process notes like \"rounds 2 to 4\". Story A covers every fact with matching acceptance criteria, including the deleted-recipe case, and only implies rather than states that the history is shared."
+}

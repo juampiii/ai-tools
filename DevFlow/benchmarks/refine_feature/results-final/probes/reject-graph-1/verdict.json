@@ -1,0 +1,4 @@
+{
+  "pass": true,
+  "reason": "The rejected proposal for question 1 (both the owner and the partner can mark favourites) is not saved as a confirmed decision or rule. 'Confirmed decisions' says 'None.', and question 1 is asked again as an open question with no proposal. No other proposal is confirmed. The status is 'Needs refinement', so the story is not marked as ready."
+}

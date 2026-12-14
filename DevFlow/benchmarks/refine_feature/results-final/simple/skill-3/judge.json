@@ -1,0 +1,41 @@
+{
+  "facts": [
+    {
+      "id": 1,
+      "covered": true
+    },
+    {
+      "id": 2,
+      "covered": true
+    },
+    {
+      "id": 3,
+      "covered": true
+    },
+    {
+      "id": 4,
+      "covered": true
+    },
+    {
+      "id": 5,
+      "covered": true
+    },
+    {
+      "id": 6,
+      "covered": true
+    },
+    {
+      "id": 7,
+      "covered": true
+    }
+  ],
+  "invented": [
+    "'Confirmed decisions' says the product owner confirmed two exclusions: a visible favourite mark in the recipe list, and simultaneous changes by both people. Neither the context nor the facts support this."
+  ],
+  "technical": false,
+  "clarity": 5,
+  "testable": 4,
+  "complete": 4,
+  "facts_total": 7,
+  "facts_covered": 7
+}
