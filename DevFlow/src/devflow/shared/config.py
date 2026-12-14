@@ -60,11 +60,17 @@ def load_llm_settings(environ: Mapping[str, str] | None = None) -> LlmSettings:
     )
 
 
-def load_settings(environ: Mapping[str, str] | None = None, tracker: str | None = None) -> Settings:
+def load_settings(
+    environ: Mapping[str, str] | None = None,
+    tracker: str | None = None,
+    require_llm: bool = True,
+) -> Settings:
     """Reads the settings from environment variables (and from `.env` if `environ` is not given).
 
     The tracker is the given one, or `DEFAULT_TRACKER` from the environment, or `ado`.
-    Only the variables of the selected tracker are required.
+    Only the variables of the selected tracker are required. With `require_llm=False` the LLM
+    key is optional (the Claude CLI client uses the CLI login, not the HTTP API); `llm.api_key`
+    is then empty when it is not defined.
     """
     if environ is None:
         load_dotenv()
@@ -83,7 +89,13 @@ def load_settings(environ: Mapping[str, str] | None = None, tracker: str | None 
             f"{', '.join(missing)}. Define them in the .env file (see .env.example)."
         )
 
-    llm = load_llm_settings(environ)
+    if require_llm:
+        llm = load_llm_settings(environ)
+    else:
+        llm = LlmSettings(
+            api_url=environ.get("LLM_API_URL", "").strip() or DEFAULT_LLM_API_URL,
+            api_key=environ.get("LLM_API_KEY", "").strip(),
+        )
 
     ado = None
     github_token = None

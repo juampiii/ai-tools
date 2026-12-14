@@ -1,10 +1,11 @@
 import json
+from pathlib import Path
 from typing import Any
 
 from devflow.shared.errors import ClientError
 from devflow.shared.git_client import FileChange
 from devflow.shared.llm_client import Complexity, LlmResponse
-from devflow.shared.tracker import Card
+from devflow.shared.tracker import Card, CardDetails
 
 
 def slug_json(slug: str) -> str:
@@ -16,7 +17,15 @@ def message_json(commit_type: str, description: str) -> str:
 
 
 class FakeTrackerClient:
-    def __init__(self, card: Card | None = None, error: str | None = None) -> None:
+    def __init__(
+        self,
+        card: Card | None = None,
+        error: str | None = None,
+        details: CardDetails | None = None,
+        details_error: str | None = None,
+    ) -> None:
+        self.details = details or CardDetails()
+        self.details_error = details_error
         self.card = card
         self.error = error
         self.calls: list[int] = []
@@ -27,6 +36,11 @@ class FakeTrackerClient:
             raise ClientError(self.error)
         assert self.card is not None, "FakeTrackerClient needs a card or an error"
         return self.card
+
+    def get_card_details(self, card_id: int) -> CardDetails:
+        if self.details_error:
+            raise ClientError(self.details_error)
+        return self.details
 
 
 class FakeLlmClient:
@@ -133,3 +147,18 @@ class FakeClipboardClient:
         if self.error:
             raise ClientError(self.error)
         self.copied.append(text)
+
+
+class FakeStoryStore:
+    def __init__(self, error: str | None = None) -> None:
+        self.error = error
+        self.files: dict[tuple[int, str], str] = {}
+
+    def exists(self, work_item_id: int, filename: str) -> bool:
+        return (work_item_id, filename) in self.files
+
+    def save(self, work_item_id: int, filename: str, content: str) -> Path:
+        if self.error:
+            raise ClientError(self.error)
+        self.files[(work_item_id, filename)] = content
+        return Path("docs") / "stories" / str(work_item_id) / filename
